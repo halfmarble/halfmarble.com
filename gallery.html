@@ -31,25 +31,34 @@
         <h1 class="text-3xl md:text-5xl font-extrabold text-cyan-500 mb-2">SteadyHandTool</h1>
         <p class="text-zinc-500 mb-12">High-stability SMD soldering aid — tremor compensation through mass dampening</p>
 
-        <div class="grid gap-6">
-            <div class="border border-zinc-800 overflow-hidden">
-                <img src="img/hero-shot.jpg" alt="SteadyHandTool in use — hand holding the tool" class="w-full" style="filter: grayscale(100%) contrast(1.1);">
-            </div>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="border border-zinc-800 overflow-hidden">
-                    <img src="img/hero-shot2.jpg" alt="SteadyHandTool — profile view" class="w-full" style="filter: grayscale(100%) contrast(1.1);">
-                </div>
-                <div class="border border-zinc-800 overflow-hidden">
-                    <img src="img/hero-shot3.jpg" alt="SteadyHandTool — top down view" class="w-full" style="filter: grayscale(100%) contrast(1.1);">
-                </div>
-            </div>
+        <div class="border border-zinc-800 overflow-hidden" style="max-width:720px;margin:0 auto;">
+            <video class="loop-vid" autoplay muted loop playsinline preload="metadata"
+                   poster="img/steadyhandtool/animation-poster.jpg"
+                   src="img/steadyhandtool/animation.mp4"
+                   aria-label="SteadyHandTool turning, coming apart into its parts and going back together, playing silently on a loop"
+                   style="display:block;width:100%;height:auto;aspect-ratio:1/1;">
+                <a href="img/steadyhandtool/animation.gif">See the SteadyHandTool animation (GIF)</a>
+            </video>
         </div>
-    </div>
-
-    <div class="max-w-6xl mx-auto px-6 pt-8 pb-4">
-        <div class="border-t border-zinc-800 pt-6">
-            <p class="mono text-xs text-zinc-600">Photography: Hero images provided by Crowd Supply.</p>
-        </div>
+        <script>
+            /* Motion is opt-out: this is a PD-facing page, so a reader who asks their OS
+               for reduced motion gets the still poster instead of the loop. Runs inline
+               (not on DOMContentLoaded) to stop autoplay before the first frame paints. */
+            (function () {
+                var v = document.querySelector('.loop-vid');
+                if (!v) return;
+                var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+                var hold = function () {
+                    if (!mq.matches) return;
+                    v.autoplay = false;
+                    v.pause();
+                    v.currentTime = 0;
+                    v.load();            /* drops back to the poster frame */
+                };
+                hold();
+                mq.addEventListener ? mq.addEventListener('change', hold) : mq.addListener(hold);
+            })();
+        </script>
     </div>
 
     <footer class="py-20 text-center border-t border-zinc-900">
