@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>halfmarble | CADReflect, your 3D model as one web page</title>
+<title>halfmarble | CADReflect: show off your model without giving it away</title>
 <meta name="description" content="CADReflect turns a 3D scene into one self-contained web page: turn it, zoom, pull it apart, step through the assembly. Your viewer double-clicks a single file; no server, no account, no install. In development.">
-<meta property="og:title" content="CADReflect, your 3D model as one web page">
+<meta property="og:title" content="CADReflect: show off your model without giving it away">
 <meta property="og:description" content="Turn a 3D scene into one self-contained HTML page that anyone can open by double-clicking it. In development.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -54,6 +54,17 @@
   .btn.ghost { border: 1px solid #333; color: #d1d5db; }
   .btn.ghost:hover { border-color: #555; background: #16161a; }
   .hero p.req { font-size: 12px; color: #666; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 20px; }
+
+  /* demos */
+  .demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .demo { background: #101012; border: 1px solid #1f1f23; border-top: 3px solid var(--acc); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; }
+  .demo .demo-kind { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+  .demo h3 { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 14px; }
+  .demo h4 { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9aa0a6; font-weight: 700; margin: 4px 0 6px; }
+  .demo p { font-size: 14px; color: #8a9096; margin-bottom: 14px; }
+  .demo p b { color: #cbd0d5; font-weight: 600; }
+  .demo .btn { margin-top: auto; text-align: center; }
+  .demos-note { text-align: center; color: #7d838a; font-size: 13.5px; max-width: 600px; margin: 18px auto 0; }
 
   /* section scaffolding */
   section.block { margin: 64px 0; }
@@ -115,25 +126,43 @@
 
   <header class="hero">
     <div class="label"><span class="accent">CADREFLECT</span> &middot; 3D model to web page</div>
-    <h1>Your 3D model,<br><span class="hl">as one web page.</span></h1>
-    <p class="sub">CADReflect turns a 3D scene into a single HTML file. Send it to a client, a supplier or a friend: they double-click it and can turn the model, zoom in, pull it apart and, if you have set the steps, go through how it goes together. There is no server, no account and nothing to install.</p>
+    <h1>Show off your model<br><span class="hl">without giving it&nbsp;away.</span></h1>
+    <p class="sub">CADReflect turns your 3D model into one web page, a single HTML file. You choose what goes inside: the 3D model, or only pictures of it. Send it to a client, a supplier or a friend: they double-click it and can turn the model and pull it apart. With the 3D model inside, they can also zoom in and, if you have set the steps, go through how it goes together. There is no server, no account and nothing to install.</p>
     <div class="chips">
       <span class="chip soon">In development &middot; not for sale yet</span>
     </div>
     <div class="ctas">
-      <a class="btn solid" href="demo/SteadyHandTool.html">Open the live demo</a>
+      <a class="btn solid" href="#demos">See the two demos &darr;</a>
       <a class="btn ghost" href="#how">How it works &darr;</a>
     </div>
-    <p class="req">The demo is one 36&nbsp;MB file &middot; best on a computer</p>
+    <p class="req">Each demo is one file, 36&nbsp;MB and 26&nbsp;MB &middot; best on a computer</p>
   </header>
 
-  <!-- ============ DEMO ============ -->
-  <section class="block">
-    <div class="callout">
-      <h2>Try it: our SteadyHandTool, made with CADReflect</h2>
-      <p>The <a href="demo/SteadyHandTool.html">demo</a> is a real CADReflect page of <a href="../gallery.html">SteadyHandTool</a>, our soldering aid. Drag to turn it, and scroll or use + and &minus; to zoom. Move the <b style="color:#cbd0d5;font-weight:600;">Exploded view</b> slider to pull it apart, and switch parts on and off under <b style="color:#cbd0d5;font-weight:600;">Sections</b>.</p>
-      <p>Everything it needs is inside that one file. Save it, and it opens the same way from your own disk, with no internet connection.</p>
+  <!-- ============ DEMOS ============ -->
+  <section class="block" id="demos">
+    <div class="section-label">Two demos <span class="accent">//</span> side by side</div>
+    <p class="section-sub">The same <a href="../gallery.html" style="color:var(--acc);text-decoration:none;border-bottom:1px solid var(--acc-dim);">SteadyHandTool</a>, our soldering aid, made into two CADReflect pages. Open both and compare.</p>
+    <div class="demos">
+      <div class="demo">
+        <div class="demo-kind">3D model inside</div>
+        <h3>The live 3D model</h3>
+        <h4>What it shows off</h4>
+        <p>Drag to turn it, and scroll or use + and &minus; to zoom in on any detail. Move the <b>Exploded view</b> slider to pull it apart, and switch parts on and off under <b>Sections</b>.</p>
+        <h4>What it gives away</h4>
+        <p>A 3D model is inside the file, and someone who knows how can take it out. This one is made with the optional settings that change its shapes and sizes: it looks right, but it is not the real part.</p>
+        <a class="btn solid" href="demo/SteadyHandTool.html">Open the 3D demo &middot; 36&nbsp;MB</a>
+      </div>
+      <div class="demo">
+        <div class="demo-kind">No 3D model inside</div>
+        <h3>Pictures only</h3>
+        <h4>What it shows off</h4>
+        <p>Drag to turn it all the way round, and pull it apart in steps. Every view is a picture rendered from the model.</p>
+        <h4>What it gives away</h4>
+        <p>Only what the pictures show: each part from the outside, from one ring of angles. There is no 3D model in the file to take out.</p>
+        <a class="btn ghost" href="demo/SteadyHandTool-pictures.html">Open the pictures demo &middot; 26&nbsp;MB</a>
+      </div>
     </div>
+    <p class="demos-note">Each demo is one file with everything it needs inside. Save it, and it opens the same way from your own disk, with no internet connection.</p>
   </section>
 
   <!-- ============ HOW ============ -->
@@ -191,7 +220,7 @@
   <section class="block">
     <div class="callout">
       <h2>Not for sale yet</h2>
-      <p>CADReflect is in development. We use it for our own hardware, and the demo above is made with it. It is not yet available to buy or download.</p>
+      <p>CADReflect is in development. We use it for our own hardware, and both demos above are made with it. It is not yet available to buy or download.</p>
       <p>Want to hear when it is? Write to <a href="mailto:support@halfmarble.com">support@halfmarble.com</a>. It works on your own computer and keeps your files there: the same local-first stance behind everything halfmarble builds; see the <a href="../glass-box/data.html">Glass Box</a>.</p>
     </div>
   </section>
