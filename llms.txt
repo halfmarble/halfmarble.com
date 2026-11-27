@@ -1,0 +1,30 @@
+# halfmarble
+
+> halfmarble makes apps for iPhone, iPad and Mac that work when your hands don't: touch designed so a tremor cannot spoil it, or your voice instead. Two cofounders, Gerard and Anya Ziemski, build them and use everything they ship. Everything runs on your device by default, and the site itself loads nothing from third parties on load.
+
+Products are positioned under the FDA 2019 General Wellness Policy. None of them is a medical device, and none replaces a clinician.
+
+## Apps
+
+- [SteadyHeartBeat](https://halfmarble.com/steadyheartbeat/): SteadyHeartBeat is a free iOS app that speaks your live heart rate from AirPods Pro 3 — no watch, no chest strap, no screen. Everything runs on-device; halfmarble never receives your data.
+- [ViroFlick](https://halfmarble.com/viroflick/): ViroFlick is a casual flick-and-defend arcade type game for iPhone and iPad. Read the invading pathogen, arm the cell that counters it, and flick a homing cell to hold the line. See the real game in action.
+- [StringFusor](https://halfmarble.com/stringfusor/): StringFusor is a casual color-matching puzzle game for iPhone and iPad, set in deep space and built for unsteady hands: no timers, no rush, unlimited undo. Drop strings, build patterns, release their energy.
+- [cpuTopBars](https://halfmarble.com/cputopbars/): cpuTopBars is a free, open-source menu-bar monitor for the Mac: live bars for CPU, cores, GPU, Neural Engine, memory, disk, battery and Wi-Fi, and your top processes one click away. Everything is read on your Mac; nothing is sent.
+- [devTopBars](https://halfmarble.com/devtopbars/): devTopBars is the paid Mac menu-bar app built on cpuTopBars: everything cpuTopBars shows, plus usage bars for an AI coding plan's limits and live sessions, LAN, WAN and VPN address rows, and keep-awake for a chosen process.
+- [DashTales](https://halfmarble.com/dashtales/): Offline entertainment for family road trips. Books, games, stories and simple conversation, hands-free — and it works with zero bars, because everything lives on your phone. In development; nothing is for sale yet.
+- [CADReflect](https://halfmarble.com/cadreflect/): CADReflect turns a 3D scene into one self-contained web page: turn it, zoom, pull it apart, step through the assembly. Your viewer double-clicks a single file; no server, no account, no install. In development.
+- [All apps](https://halfmarble.com/apps/): halfmarble's apps for iPhone, iPad and Mac: SteadyHeartBeat speaks your live heart rate from AirPods Pro 3, two casual games — ViroFlick and StringFusor — built to be playable with unsteady hands, and the cpuTopBars and devTopBars menu-bar monitors for the Mac.
+
+## Parkinson's research and Glass Box
+
+- [Parkinson's, sensing and the open record](https://halfmarble.com/pd/): halfmarble's Parkinson's work: the research, the sensing hardware still in design, and the ideas we have published so no one can fence them off.
+- [For researchers](https://halfmarble.com/research/): For researchers: what halfmarble measures in Parkinson's, how the data is governed, and how to work with us. Glass Box tools, with their limits stated up front.
+- [Glass Box data sharing](https://halfmarble.com/glass-box/data.html): Glass Box: every piece of data you could share, every transformation halfmarble applies and every promise we make, in plain language. Local by default.
+- [UnSteadyRing](https://halfmarble.com/blog/unsteady-ring.html): UnSteadyRing: ten chipless passive rings and two wrist-worn hubs, designed for continuous, objective measurement in daily life. Early R&D; no hardware built yet.
+
+## Optional
+
+- [SteadyDoseTracker demo](https://halfmarble.com/steady_dose_tracker_demo.html): SteadyDoseTracker demo: a Bateman-model visualizer of the levodopa schedule your doctor already prescribed. It visualizes; it does not prescribe. Not medical advice.
+- [SteadyFastingTracker demo](https://halfmarble.com/steady_fasting_tracker_demo.html): SteadyFastingTracker demo: illustrative, modeled activity curves over a fast, with every source paper listed. It does not prescribe. Not medical advice.
+- [UnSteadyRing gait simulation](https://halfmarble.com/unsteadyring/gait/): A simulated UnSteadyRing ankle-hub readout: the published Freeze Index computed on synthetic gait data, every step shown. Illustrative only; no hardware is built yet.
+- [SteadyHandTool](https://halfmarble.com/gallery.html): SteadyHandTool: a high-stability SMD soldering aid that uses mass damping to steady a hand with a tremor, designed and built by halfmarble.
