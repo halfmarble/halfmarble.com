@@ -73,6 +73,9 @@
   .demo p { font-size: 14px; color: #8a9096; margin-bottom: 14px; }
   .demo p b { color: #cbd0d5; font-weight: 600; }
   .demo .btn { margin-top: auto; text-align: center; }
+  .demo .btn .size { display: block; font-weight: 400; opacity: 0.8; margin-top: 2px; }
+  .demo video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid #1f1f23; background: #ececec; cursor: pointer; }
+  .demo .vid-hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #7d838a; margin: 6px 0 16px; }
   .demos-note { text-align: center; color: #7d838a; font-size: 13.5px; max-width: 600px; margin: 18px auto 0; }
 
   /* section scaffolding */
@@ -136,21 +139,21 @@
   <header class="hero">
     <div class="label"><span class="accent">CADREFLECT</span> &middot; 3D model to web page</div>
     <h1>Show off your model<br><span class="hl">without giving it&nbsp;away.</span></h1>
-    <p class="sub">CADReflect turns your 3D model into one web page, a single HTML file. You choose what goes inside: the 3D model, or only pictures of it. Send it to a client, a supplier or a friend: they double-click it and can turn the model and pull it apart. With the 3D model inside, they can also zoom in, and your own pages can show off how it goes together, step by step. There is no server, no account and nothing to install.</p>
+    <p class="sub">CADReflect turns your 3D model into one web page, a single HTML file. You choose what goes inside: the 3D model, or only pictures of it. Send it to a client, a supplier or a friend: they double-click it and can turn the model and pull it apart. With the 3D model inside, they can also zoom in, and your own pages can show off how it goes together, step by step. There is no server, no account and nothing to install. Or save a short movie of your model instead.</p>
     <div class="chips">
       <span class="chip soon">In development &middot; not for sale yet</span>
     </div>
     <div class="ctas">
-      <a class="btn solid" href="#demos">See the two demos &darr;</a>
+      <a class="btn solid" href="#demos">See the three demos &darr;</a>
       <a class="btn ghost" href="#how">How it works &darr;</a>
     </div>
-    <p class="req">Each demo is one file, 36&nbsp;MB and 26&nbsp;MB &middot; best on a computer</p>
+    <p class="req">Each demo is one file, 36&nbsp;MB, 26&nbsp;MB and 5&nbsp;MB &middot; the two pages are best on a computer</p>
   </header>
 
   <!-- ============ DEMOS ============ -->
   <section class="block" id="demos">
-    <div class="section-label">Two demos <span class="accent">//</span> side by side</div>
-    <p class="section-sub">The same <a href="../gallery.html" style="color:var(--acc);text-decoration:none;border-bottom:1px solid var(--acc-dim);">SteadyHandTool</a>, our soldering aid, made into two CADReflect pages. Open both and compare.</p>
+    <div class="section-label">Three demos <span class="accent">//</span> one model</div>
+    <p class="section-sub">The same <a href="../gallery.html" style="color:var(--acc);text-decoration:none;border-bottom:1px solid var(--acc-dim);">SteadyHandTool</a>, our soldering aid, made into two CADReflect pages and a movie. Open them and compare.</p>
     <div class="demos">
       <div class="demo">
         <div class="demo-kind">3D model inside</div>
@@ -159,7 +162,7 @@
         <p>Drag to turn it, and scroll or use + and &minus; to zoom in on any detail. Move the <b>Exploded view</b> slider to pull it apart, and switch parts on and off under <b>Sections</b>.</p>
         <h4>What it gives away</h4>
         <p>A 3D model is inside the file, and someone who knows how can take it out. This one is made with the optional settings that change its shapes and sizes: it looks right, but it is not the real part.</p>
-        <a class="btn solid" href="demo/SteadyHandTool.html">Open the 3D demo &middot; 36&nbsp;MB</a>
+        <a class="btn solid" href="demo/SteadyHandTool.html">Open the 3D demo<span class="size">36&nbsp;MB</span></a>
       </div>
       <div class="demo">
         <div class="demo-kind">No 3D model inside</div>
@@ -168,9 +171,57 @@
         <p>Drag to turn it all the way round, and pull it apart in steps. Every view is a picture rendered from the model.</p>
         <h4>What it gives away</h4>
         <p>Only what the pictures show: each part from the outside, from one ring of angles. There is no 3D model in the file to take out.</p>
-        <a class="btn ghost" href="demo/SteadyHandTool-pictures.html">Open the pictures demo &middot; 26&nbsp;MB</a>
+        <a class="btn ghost" href="demo/SteadyHandTool-pictures.html">Open the pictures demo<span class="size">26&nbsp;MB</span></a>
+      </div>
+      <div class="demo">
+        <div class="demo-kind">Only a movie</div>
+        <h3>A movie</h3>
+        <video class="loop-vid" autoplay muted loop playsinline preload="metadata"
+               poster="demo/SteadyHandTool-poster.jpg"
+               src="demo/SteadyHandTool.mp4"
+               tabindex="0" aria-describedby="vid-hint"
+               aria-label="SteadyHandTool turning, pulling apart and going back together, playing silently on a loop"></video>
+        <p class="vid-hint" id="vid-hint" aria-live="polite">Tap or click the movie to pause or play it.</p>
+        <h4>What it shows off</h4>
+        <p>The model turns, pulls apart and goes back together, as a silent movie that loops. It plays on any web page or phone, with nothing to open.</p>
+        <h4>What it gives away</h4>
+        <p>Only what the movie shows, from the one path the camera takes. There is no 3D model in it, and a viewer cannot turn it.</p>
+        <a class="btn ghost" href="demo/SteadyHandTool.mp4">Open the movie<span class="size">5&nbsp;MB</span></a>
       </div>
     </div>
+    <script>
+      /* A reader who asks their OS for reduced motion gets the still poster instead of the loop.
+         Runs inline, before the first frame paints. */
+      (function () {
+        var v = document.querySelector('.loop-vid');
+        if (!v) return;
+        var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        /* The hint says whether the reader has the movie paused; a screen reader hears it change.
+           It changes only on the reader's own action or the reduced-motion hold, never when the
+           browser pauses the loop because it scrolled out of view. */
+        var hint = document.getElementById('vid-hint');
+        var say = function () {
+          hint.textContent = v.paused ? 'Paused. Tap or click the movie to play it.'
+                                      : 'Tap or click the movie to pause or play it.';
+        };
+        var hold = function () {
+          if (!mq.matches) return;
+          v.autoplay = false;
+          v.pause();
+          v.currentTime = 0;
+          v.load();
+          say();
+        };
+        hold();
+        mq.addEventListener ? mq.addEventListener('change', hold) : mq.addListener(hold);
+        /* A tap, a click, Enter or Space pauses the loop or plays it again. */
+        var toggle = function () { if (v.paused) { v.play(); } else { v.pause(); } say(); };
+        v.addEventListener('click', toggle);
+        v.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+      })();
+    </script>
     <p class="demos-note">Each demo is one file with everything it needs inside. Save it, and it opens the same way from your own disk, with no internet connection.</p>
   </section>
 
@@ -189,7 +240,7 @@
       </div>
       <div class="step">
         <h3>Send one file</h3>
-        <p>The result is one HTML file. Put it on your website, share it as a download, or hand it over on a USB stick; a small one can go by email. It opens in a web browser.</p>
+        <p>The result is one HTML file. Put it on your website, share it as a download, or hand it over on a USB stick; a small one can go by email. It opens in a web browser. A movie is saved instead as an MP4 or GIF file.</p>
       </div>
     </div>
   </section>
@@ -229,7 +280,7 @@
   <section class="block">
     <div class="callout">
       <h2>Not for sale yet</h2>
-      <p>CADReflect is in development. We use it for our own hardware, and both demos above are made with it. It is not yet available to buy or download.</p>
+      <p>CADReflect is in development. We use it for our own hardware, and all three demos above are made with it. It is not yet available to buy or download.</p>
       <p>Want to hear when it is? Write to <a href="mailto:support@halfmarble.com">support@halfmarble.com</a>. It works on your own computer and keeps your files there: the same local-first stance behind everything halfmarble builds; see the <a href="../glass-box/data.html">Glass Box</a>.</p>
     </div>
   </section>
