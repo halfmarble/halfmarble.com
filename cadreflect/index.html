@@ -76,6 +76,8 @@
   .demo .btn .size { display: block; font-weight: 400; opacity: 0.8; margin-top: 2px; }
   .demo video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid #1f1f23; background: #ececec; cursor: pointer; }
   .demo .vid-hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #7d838a; margin: 6px 0 16px; }
+  .row-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9aa0a6; font-weight: 700; margin: 0 0 12px; }
+  .demos + .row-label { margin-top: 30px; }
   .demos-note { text-align: center; color: #7d838a; font-size: 13.5px; max-width: 600px; margin: 18px auto 0; }
 
   /* section scaffolding */
@@ -144,17 +146,18 @@
       <span class="chip soon">In development &middot; not for sale yet</span>
     </div>
     <div class="ctas">
-      <a class="btn solid" href="#demos">See the three demos &darr;</a>
+      <a class="btn solid" href="#demos">See the demos &darr;</a>
       <a class="btn ghost" href="#how">How it works &darr;</a>
     </div>
-    <p class="req">Each demo is one file, 40&nbsp;MB, 26&nbsp;MB and 5&nbsp;MB &middot; the first two are best on a computer</p>
+    <p class="req">Each demo is one file, from 5&nbsp;MB to 45&nbsp;MB &middot; the 3D and pictures demos are best on a computer</p>
   </header>
 
   <!-- ============ DEMOS ============ -->
   <section class="block" id="demos">
-    <div class="section-label">Three demos <span class="accent">//</span> one model</div>
-    <p class="section-sub">The same <a href="../gallery.html" style="color:var(--acc);text-decoration:none;border-bottom:1px solid var(--acc-dim);">SteadyHandTool</a>, our soldering aid, made into two CADReflect pages and a movie. Open them and compare.</p>
-    <div class="demos">
+    <div class="section-label">Six demos <span class="accent">//</span> one model</div>
+    <p class="section-sub">The same <a href="../gallery.html" style="color:var(--acc);text-decoration:none;border-bottom:1px solid var(--acc-dim);">SteadyHandTool</a>, our soldering aid, made into two CADReflect pages and a movie, twice: put together, and packed in its foam box. Open them and compare.</p>
+    <div class="row-label" id="row-together">Put together</div>
+    <div class="demos" role="group" aria-labelledby="row-together">
       <div class="demo">
         <div class="demo-kind">3D model inside</div>
         <h3>The live 3D model</h3>
@@ -171,7 +174,7 @@
         <p>Drag to turn it all the way round, and pull it apart in steps. Every view is a picture rendered from the model.</p>
         <h4>What it gives away</h4>
         <p>Only what the pictures show: each part from the outside, from one ring of angles. There is no 3D model in the file to take out.</p>
-        <a class="btn ghost" href="demo/SteadyHandTool-pictures.html">Open the pictures demo<span class="size">26&nbsp;MB</span></a>
+        <a class="btn ghost" href="demo/SteadyHandTool-pictures.html">Open the pictures demo<span class="size">33&nbsp;MB</span></a>
       </div>
       <div class="demo">
         <div class="demo-kind">Only a movie</div>
@@ -179,9 +182,9 @@
         <video class="loop-vid" autoplay muted loop playsinline preload="metadata"
                poster="demo/SteadyHandTool-poster.jpg"
                src="demo/SteadyHandTool.mp4"
-               tabindex="0" aria-describedby="vid-hint"
+               tabindex="0" aria-describedby="vid-hint-1"
                aria-label="SteadyHandTool turning, pulling apart and going back together, playing silently on a loop"></video>
-        <p class="vid-hint" id="vid-hint" aria-live="polite">Tap or click the movie to pause or play it.</p>
+        <p class="vid-hint" id="vid-hint-1" aria-live="polite">Tap or click the movie to pause or play it.</p>
         <h4>What it shows off</h4>
         <p>The model turns, pulls apart and goes back together, as a silent movie that loops. It plays on any web page or phone, with nothing to open.</p>
         <h4>What it gives away</h4>
@@ -189,17 +192,52 @@
         <a class="btn ghost" href="demo/SteadyHandTool-movie.html">Open the movie<span class="size">5&nbsp;MB</span></a>
       </div>
     </div>
+    <div class="row-label" id="row-packing">Packed in its foam box</div>
+    <div class="demos" role="group" aria-labelledby="row-packing">
+      <div class="demo">
+        <div class="demo-kind">3D model inside</div>
+        <h3>The live 3D model</h3>
+        <h4>What it shows off</h4>
+        <p>Drag to turn it, and scroll or use + and &minus; to zoom in. Move the <b>Exploded view</b> slider: the foam sheets lift and the parts slide out of their pockets. Switch parts on and off under <b>Sections</b>.</p>
+        <h4>What it gives away</h4>
+        <p>A 3D model is inside the file, and someone who knows how can take it out. Like the one above, it is made with the optional settings that change its shapes and sizes: it looks right, but it is not the real part.</p>
+        <a class="btn solid" href="demo/SteadyHandTool-packing.html">Open the 3D demo<span class="size">35&nbsp;MB</span></a>
+      </div>
+      <div class="demo">
+        <div class="demo-kind">No 3D model inside</div>
+        <h3>Pictures only</h3>
+        <h4>What it shows off</h4>
+        <p>Drag to turn the box all the way round, and unpack it in steps. Every view is a picture rendered from the model.</p>
+        <h4>What it gives away</h4>
+        <p>Only what the pictures show: each part from the outside, from one ring of angles. There is no 3D model in the file to take out.</p>
+        <a class="btn ghost" href="demo/SteadyHandTool-packing-pictures.html">Open the pictures demo<span class="size">45&nbsp;MB</span></a>
+      </div>
+      <div class="demo">
+        <div class="demo-kind">Only a movie</div>
+        <h3>A movie</h3>
+        <video class="loop-vid" autoplay muted loop playsinline preload="metadata"
+               poster="demo/SteadyHandTool-packing-poster.jpg"
+               src="demo/SteadyHandTool-packing.mp4"
+               tabindex="0" aria-describedby="vid-hint-2"
+               aria-label="SteadyHandTool in its foam box, the sheets lifting and the parts moving out and back, playing silently on a loop"></video>
+        <p class="vid-hint" id="vid-hint-2" aria-live="polite">Tap or click the movie to pause or play it.</p>
+        <h4>What it shows off</h4>
+        <p>The box turns, the foam sheets lift and the parts move out and go back in, as a silent movie that loops. It plays on any web page or phone, with nothing to open.</p>
+        <h4>What it gives away</h4>
+        <p>Only what the movie shows, from the one path the camera takes. There is no 3D model in it, and a viewer cannot turn it.</p>
+        <a class="btn ghost" href="demo/SteadyHandTool-packing-movie.html">Open the movie<span class="size">5&nbsp;MB</span></a>
+      </div>
+    </div>
     <script>
-      /* A reader who asks their OS for reduced motion gets the still poster instead of the loop.
+      /* A reader who asks their OS for reduced motion gets the still posters instead of the loops.
          Runs inline, before the first frame paints. */
       (function () {
-        var v = document.querySelector('.loop-vid');
-        if (!v) return;
         var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        Array.prototype.forEach.call(document.querySelectorAll('.loop-vid'), function (v) {
         /* The hint says whether the reader has the movie paused; a screen reader hears it change.
            It changes only on the reader's own action or the reduced-motion hold, never when the
            browser pauses the loop because it scrolled out of view. */
-        var hint = document.getElementById('vid-hint');
+        var hint = document.getElementById(v.getAttribute('aria-describedby'));
         var say = function () {
           hint.textContent = v.paused ? 'Paused. Tap or click the movie to play it.'
                                       : 'Tap or click the movie to pause or play it.';
@@ -219,6 +257,7 @@
         v.addEventListener('click', toggle);
         v.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
         });
       })();
     </script>
@@ -280,7 +319,7 @@
   <section class="block">
     <div class="callout">
       <h2>Not for sale yet</h2>
-      <p>CADReflect is in development. We use it for our own hardware, and all three demos above are made with it. It is not yet available to buy or download.</p>
+      <p>CADReflect is in development. We use it for our own hardware, and all six demos above are made with it. It is not yet available to buy or download.</p>
       <p>Want to hear when it is? Write to <a href="mailto:support@halfmarble.com">support@halfmarble.com</a>. It works on your own computer and keeps your files there: the same local-first stance behind everything halfmarble builds; see the <a href="../glass-box/data.html">Glass Box</a>.</p>
     </div>
   </section>
