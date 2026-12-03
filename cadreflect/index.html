@@ -78,6 +78,7 @@
   .demo .vid-hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #7d838a; margin: 6px 0 16px; }
   .row-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9aa0a6; font-weight: 700; margin: 0 0 12px; }
   .demos + .row-label { margin-top: 30px; }
+  .row-note { font-size: 13.5px; color: #7d838a; margin: -6px 0 14px; }
   .demos-note { text-align: center; color: #7d838a; font-size: 13.5px; max-width: 600px; margin: 18px auto 0; }
 
   /* section scaffolding */
@@ -193,23 +194,18 @@
       </div>
     </div>
     <div class="row-label" id="row-packing">Packed in its foam box</div>
-    <div class="demos" role="group" aria-labelledby="row-packing">
+    <p class="row-note" id="row-packing-note">The same three kinds as above. Each shows off and gives away the same; only the scene changes.</p>
+    <div class="demos" role="group" aria-labelledby="row-packing" aria-describedby="row-packing-note">
       <div class="demo">
         <div class="demo-kind">3D model inside</div>
         <h3>The live 3D model</h3>
-        <h4>What it shows off</h4>
-        <p>Drag to turn it, and scroll or use + and &minus; to zoom in. Move the <b>Exploded view</b> slider: the foam sheets lift and the parts slide out of their pockets. Switch parts on and off under <b>Sections</b>.</p>
-        <h4>What it gives away</h4>
-        <p>A 3D model is inside the file, and someone who knows how can take it out. Like the one above, it is made with the optional settings that change its shapes and sizes: it looks right, but it is not the real part.</p>
+        <p>Move the <b>Exploded view</b> slider: the foam sheets lift and the parts slide out of their pockets. Hide the foam under <b>Sections</b>.</p>
         <a class="btn solid" href="demo/SteadyHandTool-packing.html">Open the 3D demo<span class="size">35&nbsp;MB</span></a>
       </div>
       <div class="demo">
         <div class="demo-kind">No 3D model inside</div>
         <h3>Pictures only</h3>
-        <h4>What it shows off</h4>
-        <p>Drag to turn the box all the way round, and unpack it in steps. Every view is a picture rendered from the model.</p>
-        <h4>What it gives away</h4>
-        <p>Only what the pictures show: each part from the outside, from one ring of angles. There is no 3D model in the file to take out.</p>
+        <p>Turn the box all the way round, and unpack it in steps.</p>
         <a class="btn ghost" href="demo/SteadyHandTool-packing-pictures.html">Open the pictures demo<span class="size">45&nbsp;MB</span></a>
       </div>
       <div class="demo">
@@ -221,10 +217,7 @@
                tabindex="0" aria-describedby="vid-hint-2"
                aria-label="SteadyHandTool in its foam box, the sheets lifting and the parts moving out and back, playing silently on a loop"></video>
         <p class="vid-hint" id="vid-hint-2" aria-live="polite">Tap or click the movie to pause or play it.</p>
-        <h4>What it shows off</h4>
-        <p>The box turns, the foam sheets lift and the parts move out and go back in, as a silent movie that loops. It plays on any web page or phone, with nothing to open.</p>
-        <h4>What it gives away</h4>
-        <p>Only what the movie shows, from the one path the camera takes. There is no 3D model in it, and a viewer cannot turn it.</p>
+        <p>The box turns, the sheets lift and the parts move out and go back in.</p>
         <a class="btn ghost" href="demo/SteadyHandTool-packing-movie.html">Open the movie<span class="size">5&nbsp;MB</span></a>
       </div>
     </div>
