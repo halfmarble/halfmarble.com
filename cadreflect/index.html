@@ -75,6 +75,9 @@
   .demo .btn { margin-top: auto; text-align: center; }
   .demo .btn .size { display: block; font-weight: 400; opacity: 0.8; margin-top: 2px; }
   .demo video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid #1f1f23; background: #ececec; cursor: pointer; }
+  .demo .shot { display: block; border-radius: 8px; }
+  .demo .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid #1f1f23; background: #ececec; transition: border-color 0.2s; }
+  .demo .shot:hover img, .demo .shot:focus-visible img { border-color: var(--acc); }
   .demo .vid-hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #7d838a; margin: 6px 0 16px; }
   .row-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9aa0a6; font-weight: 700; margin: 0 0 12px; }
   .demos + .row-label { margin-top: 30px; }
@@ -162,6 +165,9 @@
       <div class="demo">
         <div class="demo-kind">3D model inside</div>
         <h3>The live 3D model</h3>
+        <a class="shot" href="demo/SteadyHandTool.html"><img src="demo/SteadyHandTool-3d-poster.jpg" width="960" height="540" loading="lazy"
+             alt="The 3D demo page: the assembled SteadyHandTool beside its Exploded view slider and Sections list"></a>
+        <p class="vid-hint">Tap or click to open the 3D demo&nbsp;(40&nbsp;MB).</p>
         <h4>What it shows off</h4>
         <p>Drag to turn it, and scroll or use + and &minus; to zoom in on any detail. Move the <b>Exploded view</b> slider to pull it apart, and switch parts on and off under <b>Sections</b>.</p>
         <h4>What it gives away</h4>
@@ -171,6 +177,9 @@
       <div class="demo">
         <div class="demo-kind">No 3D model inside</div>
         <h3>Pictures only</h3>
+        <a class="shot" href="demo/SteadyHandTool-pictures.html"><img src="demo/SteadyHandTool-pictures-poster.jpg" width="960" height="540" loading="lazy"
+             alt="The pictures demo page: a rendered view of the assembled SteadyHandTool beside its Exploded view slider"></a>
+        <p class="vid-hint">Tap or click to open the pictures demo&nbsp;(33&nbsp;MB).</p>
         <h4>What it shows off</h4>
         <p>Drag to turn it all the way round, and pull it apart in steps. Every view is a picture rendered from the model.</p>
         <h4>What it gives away</h4>
@@ -199,12 +208,18 @@
       <div class="demo">
         <div class="demo-kind">3D model inside</div>
         <h3>The live 3D model</h3>
+        <a class="shot" href="demo/SteadyHandTool-packing.html"><img src="demo/SteadyHandTool-packing-3d-poster.jpg" width="960" height="540" loading="lazy"
+             alt="The packing 3D demo page: SteadyHandTool packed in its foam box, beside its Exploded view slider and Sections list"></a>
+        <p class="vid-hint">Tap or click to open the 3D demo&nbsp;(35&nbsp;MB).</p>
         <p>Move the <b>Exploded view</b> slider: the foam sheets lift and the parts slide out of their pockets. Hide the foam under <b>Sections</b>.</p>
         <a class="btn solid" href="demo/SteadyHandTool-packing.html">Open the 3D demo<span class="size">35&nbsp;MB</span></a>
       </div>
       <div class="demo">
         <div class="demo-kind">No 3D model inside</div>
         <h3>Pictures only</h3>
+        <a class="shot" href="demo/SteadyHandTool-packing-pictures.html"><img src="demo/SteadyHandTool-packing-pictures-poster.jpg" width="960" height="540" loading="lazy"
+             alt="The packing pictures demo page: a rendered view of SteadyHandTool packed in its foam box, beside its Exploded view slider"></a>
+        <p class="vid-hint">Tap or click to open the pictures demo&nbsp;(45&nbsp;MB).</p>
         <p>Turn the box all the way round, and unpack it in steps.</p>
         <a class="btn ghost" href="demo/SteadyHandTool-packing-pictures.html">Open the pictures demo<span class="size">45&nbsp;MB</span></a>
       </div>
