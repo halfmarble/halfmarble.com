@@ -78,6 +78,7 @@
   .demo .shot { display: block; border-radius: 8px; }
   .demo .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid #1f1f23; background: #ececec; transition: border-color 0.2s; }
   .demo .shot:hover img, .demo .shot:focus-visible img { border-color: var(--acc); }
+  @media (min-width: 614px) and (max-width: 859px) { .demo .shot + .vid-hint { min-height: 3.4em; } }
   .demo .vid-hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #7d838a; margin: 6px 0 16px; }
   .row-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9aa0a6; font-weight: 700; margin: 0 0 12px; }
   .demos + .row-label { margin-top: 30px; }
