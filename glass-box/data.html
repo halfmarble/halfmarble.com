@@ -167,7 +167,7 @@
       We are building the halfmarble AI engine to run natively on your device's silicon &mdash; zero cloud inference, zero network requests. It is designed to work completely offline, and to be strictly yours.
     </p>
     <p>
-      Because we refuse to monetize your disease, our upcoming mobile apps will carry a transparent price tag. You pay for elite engineering, so you never have to pay with your privacy.
+      We never sell your data, and nothing is shared unless you switch it on. Our upcoming mobile apps will carry a transparent price tag: you pay for elite engineering, so you never have to pay with your privacy.
     </p>
   </section>
 
@@ -324,7 +324,7 @@
         <tr>
           <td class="field">Ketone / glucose readings</td>
           <td><span class="yes">YES</span></td>
-          <td><span class="yes">YES</span></td>
+          <td><span class="maybe">BINNED</span></td>
           <td>Aggregated with time band</td>
         </tr>
         <tr>
@@ -385,6 +385,30 @@
           <td><span class="yes">YES</span></td>
           <td><span class="yes">YES</span></td>
           <td>Composite computed from tap-rate decay, DP-protected aggregate</td>
+        </tr>
+        <tr>
+          <td class="field">Cadence (ankle hub)</td>
+          <td><span class="yes">YES</span></td>
+          <td><span class="maybe">BINNED</span></td>
+          <td>Step-rate bands (e.g., 110&ndash;120/min), never an exact trace</td>
+        </tr>
+        <tr>
+          <td class="field">Postural sway (ankle hub)</td>
+          <td><span class="yes">YES</span></td>
+          <td><span class="maybe">BINNED</span></td>
+          <td>Low-frequency band power, aggregated</td>
+        </tr>
+        <tr>
+          <td class="field">Freeze Index (ankle hub)</td>
+          <td><span class="yes">YES</span></td>
+          <td><span class="maybe">AGGREGATE</span></td>
+          <td>Contributes only to a DP-protected aggregate</td>
+        </tr>
+        <tr>
+          <td class="field">Freeze episodes (ankle hub)</td>
+          <td><span class="yes">YES</span></td>
+          <td><span class="maybe">BINNED</span></td>
+          <td>Binned count / duration, DP-protected aggregate</td>
         </tr>
         <tr>
           <td class="field">Per-finger motion vectors (raw)</td>
@@ -602,8 +626,8 @@
         <tr>
           <td class="field">Bowel movement event</td>
           <td><span class="yes">YES</span></td>
-          <td><span class="yes">YES</span></td>
-          <td>Boolean with timestamp &mdash; constipation is a major PD complaint and prodrome marker</td>
+          <td><span class="maybe">BINNED</span></td>
+          <td>Boolean, 2-hour bin; the exact time stays on device &mdash; constipation is a major PD complaint and prodrome marker</td>
         </tr>
         <tr>
           <td class="field">Bowel movement consistency</td>
@@ -1003,9 +1027,9 @@
 
   <section class="block">
     <h2><span class="num">04</span>How It Is Anonymized</h2>
-    <div class="h2-sub">four-stage transformation on your device</div>
+    <div class="h2-sub">four stages: the first three on your device, the fourth across contributors</div>
     <p>
-      Before any byte leaves your phone, your data goes through four stages of transformation. The raw data never leaves. Here is a concrete example for a single dose log:
+      Before any byte leaves your phone, it goes through three stages of transformation on the device itself. What is sent is the stage-3 result, never the raw record. The tables above say which, field by field. The fourth stage happens after that: your contribution is combined with other people's under differential privacy. Here is a concrete example for a single dose log:
     </p>
 
     <div class="pipeline">
@@ -1021,11 +1045,11 @@
       <div class="pipeline-arrow">&darr;</div>
       <div class="pipeline-step">
         <span class="pipeline-num">3</span><span class="pipeline-label">Binned</span>
-        <div class="pipeline-content">"bin: 7-9 AM, levodopa IR, fasting, tremor band 6-7, fast band 15-18h"</div>
+        <div class="pipeline-content">"bin: 7-9 AM, levodopa IR, fasting, tremor band 6-7, fast band 16-20h"</div>
       </div>
       <div class="pipeline-arrow">&darr;</div>
       <div class="pipeline-step">
-        <span class="pipeline-num">4</span><span class="pipeline-label">Aggregated with others (DP)</span>
+        <span class="pipeline-num">4</span><span class="pipeline-label">Aggregated with others (DP) &mdash; not on your device</span>
         <div class="pipeline-content">"7-9 AM bin, levodopa IR, fasting, ~1,200 users, tremor median 5.8 · &epsilon;-budgeted"</div>
       </div>
     </div>
@@ -1067,7 +1091,7 @@
     <h2><span class="num">06</span>You Can Always Leave</h2>
     <div class="h2-sub">revocation and deletion</div>
     <p>
-      Changing your mind is a one-tap operation. Settings &rarr; My Contributions &rarr; "Delete my shared data." Your records are marked for deletion immediately, and removed on the next aggregation cycle (at most 7 days).
+      Changing your mind is a one-tap operation. Settings &rarr; My Contributions &rarr; "Delete my shared data." Deletion covers the contributions you chose to share. They are marked for deletion at once, and removed on the next aggregation cycle, at most 7 days. Nothing further of yours enters a release. One thing deletion cannot do is recall an aggregate that is already published. A released statistic stays released. That is one reason we account the privacy budget (&epsilon;) across every release we ever make, rather than afresh each time.
     </p>
     <p>
       You can opt out of individual categories (e.g., keep sharing PK data but stop sharing AI feedback) without losing access to any app features. Opt-in is never required.
@@ -1081,7 +1105,7 @@
     <h2><span class="num">07</span>Why This Matters</h2>
     <div class="h2-sub">the data moat is the users, not the company</div>
     <p>
-      There is a version of this app that could quietly collect raw data, sell it to the highest bidder, and burn trust later. We are not building that version. halfmarble's commercial engine is Real-World Evidence (RWE) &mdash; anonymized Home Usage Data that helps researchers understand how chronic-disease patients actually live and manage day-to-day at home. That only works if it is transparent, opt-in, and defensible to both patients and regulators.
+      There is a version of this app that could quietly collect raw data, sell it to the highest bidder, and burn trust later. We are not building that version. We never sell your data, raw or otherwise. halfmarble's commercial engine is Real-World Evidence (RWE) &mdash; anonymized Home Usage Data, built only from what people choose to share, that helps researchers understand how chronic-disease patients actually live and manage day-to-day at home. Those aggregates may earn revenue, and that revenue funds the work. It only works if it is transparent, opt-in, and defensible to both patients and regulators.
     </p>
     <p>
       The people fighting the same fight as us are the ones who make this work. Without their explicit, informed contribution, there is no model, no data, no research. Which is why every decision here starts from the same place: <strong>the default is local, contribution is a choice, and the choice is fully informed.</strong>
