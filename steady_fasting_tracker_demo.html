@@ -52,6 +52,7 @@
   .hour-slider { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; outline: none; position: relative; z-index: 10;
     background: linear-gradient(to right, #333 0%, #333 20%, #16a34a 20%, #16a34a 60%, #d97706 60%, #d97706 83%, #dc2626 83%, #dc2626 100%); }
   .hour-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 0 8px rgba(255,255,255,0.4); }
+  .hour-slider:focus-visible { outline: 2px solid #eab308; outline-offset: 4px; }
   .hour-info { display: flex; align-items: baseline; gap: 10px; height: 28px; overflow: hidden; justify-content: center; }
   .hour-value { font-size: 18px; font-weight: 700; color: #eab308; font-family: 'JetBrains Mono', monospace; }
   .hour-stage { font-size: 11px; color: #666; font-family: 'JetBrains Mono', monospace; }
@@ -67,6 +68,18 @@
   .tier-btn[data-tier="tier2"].active { background: rgba(255,255,255,0.08); }
   .tier-btn[data-tier="tier3"] { border-color: #555; color: #555; background: rgba(255,255,255,0.01); }
   .tier-btn[data-tier="tier3"].active { background: rgba(255,255,255,0.04); }
+
+  /* Play / Pause */
+  .play-btn { align-self: center; padding: 5px 14px; border-radius: 0; font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid #888; color: #888; background: rgba(255,255,255,0.03); font-family: 'JetBrains Mono', monospace; }
+
+  /* Toggles are real buttons: undo the browser button look, show keyboard focus */
+  .tier-btn { text-align: left; line-height: inherit; }
+  .legend-item { background: none; border: 0; text-align: left; line-height: inherit; }
+  .tier-btn:focus-visible, .legend-item:focus-visible, .play-btn:focus-visible { outline: 2px solid #eab308; outline-offset: 2px; }
+
+  /* Citation rows wrap on narrow screens */
+  .cite-row { flex-wrap: wrap; }
+  .cite-row > a { max-width: calc(100% - 30px); }
 
   /* Threshold lines legend */
   .threshold-legend { display: flex; flex-direction: column; gap: 6px; padding: 12px 20px 0; }
@@ -108,9 +121,9 @@
         </div>
 
         <div class="hour-control">
-          <label>Your position:</label>
+          <label for="hourSlider">Your position:</label>
           <div class="hour-slider-wrap">
-            <input type="range" class="hour-slider" id="hourSlider" min="0" max="120" value="72" oninput="updatePosition()">
+            <input type="range" class="hour-slider" id="hourSlider" min="0" max="120" value="72" aria-label="Hours into the fast" oninput="updatePosition()">
             <div style="display:flex;justify-content:space-between;padding:2px 2px 0;">
               <span style="font-size:9px;color:#444">0h</span>
               <span style="font-size:9px;color:#444">24h</span>
@@ -120,6 +133,7 @@
               <span style="font-size:9px;color:#444">120h</span>
             </div>
           </div>
+          <button type="button" class="play-btn" id="playBtn">Play</button>
         </div>
 
         <div class="tier-toggles" id="tierToggles"></div>
@@ -144,7 +158,7 @@ const biomarkers = [
     source:'Extensive human clinical data, Long-Term Fasting-Induced Ketosis study (1610 subjects)',
     curve: h => h < 10 ? 0.02 : Math.min(0.95, 0.02 + Math.pow((h-10)/50, 0.8)*0.93) },
 
-  { id:'hgh', name:'Human Growth Hormone', note:'tissue repair, surges 1300-2000% during sleep', color:'#f472b6', category:'hormonal', confidence:'high', dataSource:'estimated', direction:'increases', importance:'tier3',
+  { id:'hgh', name:'Human Growth Hormone', note:'tissue repair, surges 1300-2000% during 24h fasts', color:'#f472b6', category:'hormonal', confidence:'high', dataSource:'estimated', direction:'increases', importance:'tier3',
     desc:'HGH surges up to 1,300% in women and 2,000% in men during 24h fasts. Peaks around 24-48h, then plateaus — further fasting yields minimal additional HGH benefit.',
     parkinsons:'HGH supports tissue repair and may help maintain muscle mass, important for managing motor symptoms.',
     source:'Hartman et al., J Clin Invest (1992)',
@@ -223,11 +237,16 @@ function buildTierToggles() {
     { id: 'tier3', label: 'Secondary — HGH \u00b7 Senescent Cells', style: 'dotted' },
   ];
   tiers.forEach(t => {
-    const btn = document.createElement('div');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', tierVisible[t.id]);
     btn.className = 'tier-btn ' + (tierVisible[t.id] ? 'active' : 'inactive');
     btn.dataset.tier = t.id;
     btn.textContent = t.label;
-    btn.onclick = () => toggleTier(t.id);
+    btn.onclick = () => {
+      toggleTier(t.id);
+      el.querySelector(`[data-tier="${t.id}"]`).focus(); // the rebuild drops focus
+    };
     el.appendChild(btn);
   });
 }
@@ -367,10 +386,12 @@ function drawChart() {
   function labelWithBg(text, x, y, font, color) {
     ctx.font = font;
     const tw = ctx.measureText(text).width;
+    // Kept inside the plot area, or a long label is clipped by the right edge on a phone
+    const cx = Math.max(a.x + tw/2 + 4, Math.min(x, a.x + a.w - tw/2 - 4));
     ctx.fillStyle = 'rgba(0,0,0,0.7)';
-    ctx.fillRect(x - tw/2 - 4, y - 11, tw + 8, 16);
+    ctx.fillRect(cx - tw/2 - 4, y - 11, tw + 8, 16);
     ctx.fillStyle = color;
-    ctx.fillText(text, x, y);
+    ctx.fillText(text, cx, y);
   }
 
   // Optimal window
@@ -379,7 +400,7 @@ function drawChart() {
 
   // Diminishing returns
   labelWithBg('DIMINISHING RETURNS', (hourToX(72) + hourToX(100)) / 2, midY + 20, 'bold 11px Inter, -apple-system, sans-serif', 'rgba(245, 158, 11, 0.7)');
-  labelWithBg('Biomarkers plateau, risks grow', (hourToX(72) + hourToX(100)) / 2, midY + 34, '10px Inter, -apple-system, sans-serif', 'rgba(245, 158, 11, 0.4)');
+  labelWithBg('Core biomarkers plateau, risks grow', (hourToX(72) + hourToX(100)) / 2, midY + 34, '10px Inter, -apple-system, sans-serif', 'rgba(245, 158, 11, 0.4)');
 
   // Danger
   labelWithBg('DANGER', (hourToX(100) + hourToX(120)) / 2, midY + 54, 'bold 11px Inter, -apple-system, sans-serif', 'rgba(239, 68, 68, 0.8)');
@@ -487,7 +508,10 @@ function drawChart() {
     ctx.roundRect(tx - 6, ty - 14, tw + 12, 22, 6);
     ctx.fill();
     ctx.fillStyle = biomarker.color;
+    const prevAlign = ctx.textAlign;
+    ctx.textAlign = 'left';
     ctx.fillText(text, tx, ty);
+    ctx.textAlign = prevAlign;
   }
 }
 
@@ -566,7 +590,7 @@ function updatePosition() {
 
   let stage = 'Not fasting', stageColor = '#666', hourColor = '#666';
   if (val >= 100) { stage = 'DANGER ZONE — medical refeeding required'; stageColor = '#ef4444'; hourColor = '#ef4444'; }
-  else if (val >= 72) { stage = 'Diminishing returns — benefits plateauing'; stageColor = '#f59e0b'; hourColor = '#f59e0b'; }
+  else if (val >= 72) { stage = 'Diminishing returns — core benefits plateauing'; stageColor = '#f59e0b'; hourColor = '#f59e0b'; }
   else if (val >= 48) { stage = 'Deep autophagy — modeled peak zone'; stageColor = '#22c55e'; hourColor = '#22c55e'; }
   else if (val >= 24) { stage = 'Peak-activity window — autophagy active'; stageColor = '#22c55e'; hourColor = '#22c55e'; }
   else if (val >= 16) { stage = 'Ketosis onset'; stageColor = '#888'; hourColor = '#aaa'; }
@@ -604,7 +628,9 @@ function buildLegend() {
 
     // Each biomarker on its own row
     tierBiomarkers.forEach(b => {
-      const item = document.createElement('div');
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.setAttribute('aria-pressed', visible[b.id]);
       item.className = 'legend-item' + (visible[b.id] ? '' : ' dimmed');
       item.style.cssText = 'padding:2px 0;';
       const lineStyle = tier.id === 'tier1'
@@ -613,10 +639,11 @@ function buildLegend() {
         ? `background:repeating-linear-gradient(90deg,${b.color} 0,${b.color} 6px,transparent 6px,transparent 10px);height:2px;opacity:0.7`
         : `background:repeating-linear-gradient(90deg,${b.color} 0,${b.color} 2px,transparent 2px,transparent 5px);height:1.5px;opacity:0.45`;
       const noteHtml = b.note ? `<span class="legend-note">(${b.note})</span>` : '';
-      item.innerHTML = `<div class="legend-line" style="${lineStyle};flex-shrink:0;"></div><span class="legend-name">${b.name}</span>${noteHtml}`;
+      item.innerHTML = `<span class="legend-line" style="${lineStyle};flex-shrink:0;"></span><span class="legend-name">${b.name}</span>${noteHtml}`;
       item.onclick = () => {
         visible[b.id] = !visible[b.id];
         item.classList.toggle('dimmed');
+        item.setAttribute('aria-pressed', visible[b.id]);
         drawChart();
       };
       el.appendChild(item);
@@ -681,38 +708,31 @@ function buildCards() {
 let animInterval = null;
 function stopAnimation() {
   if (animInterval) { clearInterval(animInterval); animInterval = null; }
+  document.getElementById('playBtn').textContent = 'Play';
 }
+// One pass to 120h, then stop. Play at the end starts over from 0h.
 function startAnimation() {
   const slider = document.getElementById('hourSlider');
-  slider.value = 0;
+  if (parseInt(slider.value) >= 120) slider.value = 0;
   updatePosition();
+  document.getElementById('playBtn').textContent = 'Pause';
   animInterval = setInterval(() => {
     let val = parseInt(slider.value) + 1;
-    if (val > 120) val = 0;
     slider.value = val;
     updatePosition();
+    if (val >= 120) stopAnimation();
   }, 167);
 }
 
-// Stop on any user interaction
+document.getElementById('playBtn').addEventListener('click', () => {
+  if (animInterval) stopAnimation();
+  else startAnimation();
+});
+
+// Stop on any user interaction with the slider
 document.getElementById('hourSlider').addEventListener('input', stopAnimation);
 document.getElementById('hourSlider').addEventListener('mousedown', stopAnimation);
 document.getElementById('hourSlider').addEventListener('touchstart', stopAnimation);
-
-// ==================== KEYBOARD ====================
-document.addEventListener('keydown', (e) => {
-  stopAnimation();
-  const slider = document.getElementById('hourSlider');
-  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-    e.preventDefault();
-    slider.value = Math.min(120, parseInt(slider.value) + 1);
-    updatePosition();
-  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-    e.preventDefault();
-    slider.value = Math.max(0, parseInt(slider.value) - 1);
-    updatePosition();
-  }
-});
 
 // ==================== INIT ====================
 window.addEventListener('resize', () => { resizeCanvas(); drawChart(); });
@@ -720,7 +740,13 @@ window.addEventListener('load', () => { resizeCanvas(); drawChart(); });
 resizeCanvas();
 buildTierToggles();
 buildLegend();
-startAnimation();
+// Autoplay only if the visitor has not asked for reduced motion
+document.getElementById('hourSlider').value = 0;   // everyone starts at 0h, animated or not
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  updatePosition();
+} else {
+  startAnimation();
+}
 </script>
 
     <div class="chart-section" style="padding:28px 0;margin-bottom:0;">
@@ -753,74 +779,74 @@ startAnimation();
 
         <div class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Foundational Papers</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">01</span>
                 <a href="https://doi.org/10.1002/mds.27390" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Low-fat versus ketogenic diet in Parkinson's disease: A pilot randomized controlled trial</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Phillips et al. — Movement Disorders, 2018</span>
+                <span style="color:#555;margin-left:8px;">Phillips et al. — Movement Disorders, 2018</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">02</span>
                 <a href="https://doi.org/10.1038/s41422-025-01203-7" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Mitophagy in the pathogenesis and management of disease</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Cell Research, 2026</span>
+                <span style="color:#555;margin-left:8px;">Cell Research, 2026</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">03</span>
                 <a href="https://doi.org/10.3389/fcell.2025.1518991" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Canonical and noncanonical autophagy: involvement in Parkinson's disease</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Frontiers in Cell and Developmental Biology, 2025</span>
+                <span style="color:#555;margin-left:8px;">Frontiers in Cell and Developmental Biology, 2025</span>
             </div>
         </div>
 
         <div class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Supplementary Research</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">04</span>
                 <a href="https://doi.org/10.1172/JCI194745" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">The promise of GLP-1 receptor agonists for neurodegenerative diseases</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Journal of Clinical Investigation</span>
+                <span style="color:#555;margin-left:8px;">Journal of Clinical Investigation</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">05</span>
                 <a href="https://doi.org/10.1073/pnas.2421886122" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Autophagic stress activates distinct compensatory secretory pathways in neurons</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Palumbos et al. — PNAS, 2025</span>
+                <span style="color:#555;margin-left:8px;">Palumbos et al. — PNAS, 2025</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">06</span>
                 <a href="https://doi.org/10.1111/cns.70503" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Autophagy and Cellular Senescence in Alzheimer's Disease: Key Drivers of Neurodegeneration</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">CNS Neuroscience &amp; Therapeutics, 2025</span>
+                <span style="color:#555;margin-left:8px;">CNS Neuroscience &amp; Therapeutics, 2025</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">07</span>
                 <a href="https://doi.org/10.1016/j.ceb.2015.04.016" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Secretory autophagy</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Current Opinion in Cell Biology, 2015</span>
+                <span style="color:#555;margin-left:8px;">Current Opinion in Cell Biology, 2015</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">08</span>
                 <a href="https://doi.org/10.1172/JCI73945" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Immunologic manifestations of autophagy</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Journal of Clinical Investigation</span>
+                <span style="color:#555;margin-left:8px;">Journal of Clinical Investigation</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">09</span>
                 <a href="https://doi.org/10.1242/jcs.163758" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Precision autophagy directed by receptor regulators — emerging examples within the TRIM family</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Kimura, Mandell &amp; Deretic — Journal of Cell Science, 2016</span>
+                <span style="color:#555;margin-left:8px;">Kimura, Mandell &amp; Deretic — Journal of Cell Science, 2016</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">10</span>
                 <a href="https://doi.org/10.1084/jem.20150956" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Therapeutic targeting of autophagy in neurodegenerative and infectious diseases</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Deretic et al. — Journal of Experimental Medicine, 2015</span>
+                <span style="color:#555;margin-left:8px;">Deretic et al. — Journal of Experimental Medicine, 2015</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">11</span>
                 <a href="https://doi.org/10.1038/s41467-022-32718-x" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Mapping autophagosome contents identifies interleukin-7 receptor-α as a key cargo modulating CD4+ T cell proliferation</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Nature Communications, 2022</span>
+                <span style="color:#555;margin-left:8px;">Nature Communications, 2022</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">12</span>
                 <a href="https://doi.org/10.3390/life13040957" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Gut Microbiota in Autophagy Regulation: New Therapeutic Perspective in Neurodegeneration</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Life, 2023</span>
+                <span style="color:#555;margin-left:8px;">Life, 2023</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">13</span>
                 <a href="https://doi.org/10.3389/fmed.2025.1666909" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Global trends and perspectives in mitophagy on neurodegenerative diseases: a scientometric analysis</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Frontiers in Medicine, 2025</span>
+                <span style="color:#555;margin-left:8px;">Frontiers in Medicine, 2025</span>
             </div>
         </div>
 

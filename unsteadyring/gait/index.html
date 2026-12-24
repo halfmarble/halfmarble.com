@@ -36,9 +36,10 @@
   button.ctl.primary { border-color: #2dd4bf; color: #2dd4bf; background: rgba(45,212,191,0.08); }
   button.ctl.primary:hover { background: rgba(45,212,191,0.2); color: #fff; }
   .ctl-divider { width: 1px; height: 26px; background: #2a2a2a; margin: 0 4px; }
-  .slider-wrap { display: flex; align-items: center; gap: 10px; margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #cbd5e1; }
+  .slider-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #cbd5e1; }
   .slider-wrap b { color: #fbbf24; font-size: 14px; }
   input[type=range] { -webkit-appearance: none; appearance: none; height: 5px; background: #444; width: 190px; outline: none; border-radius: 3px; }
+  input[type=range]:focus-visible { outline: 2px solid #fbbf24; outline-offset: 12px; }
   input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; background: #fbbf24; cursor: pointer; border-radius: 50%; box-shadow: 0 0 0 4px rgba(251,191,36,0.25); }
   input[type=range]::-moz-range-thumb { width: 22px; height: 22px; background: #fbbf24; cursor: pointer; border: 0; border-radius: 50%; box-shadow: 0 0 0 4px rgba(251,191,36,0.25); }
 
@@ -135,7 +136,7 @@
     <div class="ctl-divider"></div>
     <button class="ctl" id="btnSpeed">1×</button>
     <div class="slider-wrap">
-      Freeze&nbsp;Index&nbsp;threshold:&nbsp;<b id="thrVal">1.6</b>
+      <label for="thr">Freeze&nbsp;Index&nbsp;threshold:</label><b id="thrVal">1.6</b>
       <input type="range" id="thr" min="0.5" max="4" step="0.1" value="1.6">
     </div>
   </div>
@@ -213,13 +214,13 @@
     <p><strong>How a shared pattern is anonymized</strong> — the same pipeline as halfmarble's full data policy, applied to this session's actual summary (the numbers shown in the Session panel above):</p>
     <div class="pipeline">
       <div class="pipeline-step"><span class="pipeline-num">1</span><span class="pipeline-label">Raw (on device)</span>
-        <div class="pipeline-content" id="pipeRaw">"ankle accel @ 50 Hz · 2 freeze episodes · peak FI 11.0 · 9.8 s frozen (16%) · cadence 114/min · + device id + timestamp"</div></div>
+        <div class="pipeline-content" id="pipeRaw">"ankle accel @ 50 Hz · 2 freeze episodes · peak FI 8.6 · 8.0 s frozen (13%) · cadence 114/min · + device id + timestamp"</div></div>
       <div class="pipeline-arrow">&darr;</div>
       <div class="pipeline-step"><span class="pipeline-num">2</span><span class="pipeline-label">Identifiers stripped</span>
-        <div class="pipeline-content" id="pipeStripped">"2 freeze episodes · peak FI 11.0 · 9.8 s frozen · cadence 114/min · time-of-day only"</div></div>
+        <div class="pipeline-content" id="pipeStripped">"2 freeze episodes · peak FI 8.6 · 8.0 s frozen · cadence 114/min · time-of-day only"</div></div>
       <div class="pipeline-arrow">&darr;</div>
       <div class="pipeline-step"><span class="pipeline-num">3</span><span class="pipeline-label">Binned</span>
-        <div class="pipeline-content" id="pipeBinned">"afternoon bin · 1–3 episodes · peak-FI band 8–12 · frozen 5–15 s · cadence 110–120/min"</div></div>
+        <div class="pipeline-content" id="pipeBinned">"afternoon bin · 1–3 episodes · peak-FI band 8–12 · frozen 5–10 s · cadence 110–120/min"</div></div>
       <div class="pipeline-arrow">&darr;</div>
       <div class="pipeline-step"><span class="pipeline-num">4</span><span class="pipeline-label">Aggregated with others (DP)</span>
         <div class="pipeline-content">"afternoon bin · illustrative cohort (n&asymp;1,200) · median peak FI 4.1 · median 0.14 of session frozen · &epsilon;-budgeted"</div></div>
@@ -303,12 +304,14 @@ const sig=new Float64Array(N);
 const STEP_HZ=1.9, FREEZE_HZ=6.0;
 const envUp=(x,c,w)=>1/(1+Math.exp(-(x-c)/w));
 const bump=(x,s,e,w)=>envUp(x,s,w)*(1-envUp(x,e,w));
+let stepPh=0;                     // step phase in cycles: the step rate changes, so accumulate it
 for(let i=0;i<N;i++){
   const tt=i/fs;
   const fz=Math.min(1, bump(tt,5,10,0.4)+bump(tt,23.5,31,0.45));   // two freeze episodes
   const fest=bump(tt,22,23.5,0.25);                                // festination before big freeze
   const walk=1-fz, cad=STEP_HZ*(1+0.45*fest);
-  let v=walk*(1.00*Math.sin(2*Math.PI*cad*tt)+0.22*Math.sin(2*Math.PI*2*cad*tt+0.7))*(1-0.5*fest);
+  let v=walk*(1.00*Math.sin(2*Math.PI*stepPh)+0.22*Math.sin(2*Math.PI*2*stepPh+0.7))*(1-0.5*fest);
+  stepPh+=cad/fs;
   v+=fz*(0.50*Math.sin(2*Math.PI*FREEZE_HZ*tt)+0.15*Math.sin(2*Math.PI*(FREEZE_HZ+1.3)*tt+1.1));
   v+=fz*0.18*Math.sin(2*Math.PI*0.8*tt+0.5);
   v+=gauss(0.05);
@@ -328,11 +331,11 @@ for(let s=0; s+WIN<=N; s+=STEP){
     if(p>best){ best=p; bestF=f; }
     if(f>=0.5&&f<3) loco+=p; else if(f>=3&&f<=8) freeze+=p;
   }
-  fiT.push((s+WIN/2)/fs); fiV.push(freeze/(loco+1e-6)); powV.push(loco+freeze); domHz.push(bestF);
+  fiT.push((s+WIN)/fs); fiV.push(freeze/(loco+1e-6)); powV.push(loco+freeze); domHz.push(bestF);   // fiT = window END, so no reading uses later samples
 }
 const NW=fiV.length;
-function winIndexAt(t){ // nearest window whose center <= t (or first)
-  let idx=0; for(let i=0;i<NW;i++){ if(fiT[i]<=t) idx=i; else break; } return idx;
+function winIndexAt(t){ // latest window that has ended by t, or -1 while the first is still filling
+  let idx=-1; for(let i=0;i<NW;i++){ if(fiT[i]<=t) idx=i; else break; } return idx;
 }
 
 // ---- playback state ----
@@ -399,14 +402,15 @@ function watermark(ctx,w,h){
 }
 
 // ---- current detection + stats ----
-function curFrozen(){ const i=winIndexAt(tNow); return fiV[i]>threshold && powV[i]>POW_GATE; }
+function curFrozen(){ const i=winIndexAt(tNow); return i>=0 && fiV[i]>threshold && powV[i]>POW_GATE; }
 function updateLive(){
   const i=winIndexAt(tNow), fi=fiV[i], frozen=curFrozen();
   document.getElementById('roTime').textContent=tNow.toFixed(1)+' s';
-  document.getElementById('roFI').textContent=fi.toFixed(1);
-  document.getElementById('roFreq').textContent=domHz[i].toFixed(1)+' Hz';
+  document.getElementById('roFI').textContent=i<0?'—':fi.toFixed(1);
+  document.getElementById('roFreq').textContent=(i<0?'—':domHz[i].toFixed(1))+' Hz';
   const pill=document.getElementById('statusPill');
   if(tNow<=0 && !playing){ pill.className='status-pill normal'; document.getElementById('pillState').textContent='— READY —'; document.getElementById('pillSub').textContent='press play'; }
+  else if(i<0){ pill.className='status-pill normal'; document.getElementById('pillState').textContent='— WARMING UP —'; document.getElementById('pillSub').textContent='filling the first 4 s window'; }
   else if(frozen){ pill.className='status-pill freeze'; document.getElementById('pillState').textContent='● FREEZE DETECTED'; document.getElementById('pillSub').textContent='trembling in 3–8 Hz band'; }
   else { pill.className='status-pill normal'; document.getElementById('pillState').textContent='● GAIT NORMAL'; document.getElementById('pillSub').textContent='steady locomotor rhythm'; }
   // accumulated stats up to now
@@ -430,24 +434,28 @@ function updateLive(){
 
 // ---- render loop ----
 function render(){ drawStream(); drawSession(); updateLive(); }
+let rafId=null;
+function requestFrame(){ if(rafId===null) rafId=requestAnimationFrame(frame); }
 function frame(ts){
+  rafId=null;
   if(playing){
     if(lastTs!=null) tNow+=(ts-lastTs)/1000*speed;
     lastTs=ts;
     if(tNow>=dur){ tNow=dur; playing=false; setPlayBtn(); }
   } else lastTs=ts;
   render();
-  requestAnimationFrame(frame);
+  if(playing) requestFrame();   // idle while paused
 }
-requestAnimationFrame(frame);
+requestFrame();
+document.fonts.load("700 12px 'JetBrains Mono'").then(requestFrame);   // redraw once the canvas font is in
 
 // ---- controls ----
 function setPlayBtn(){ document.getElementById('btnPlay').textContent = playing ? '⏸ Pause' : (tNow>=dur ? '↻ Replay' : '▶ Play'); }
-document.getElementById('btnPlay').addEventListener('click',()=>{ if(tNow>=dur) tNow=0; playing=!playing; lastTs=null; setPlayBtn(); });
-document.getElementById('btnRestart').addEventListener('click',()=>{ tNow=0; playing=false; lastTs=null; setPlayBtn(); });
+document.getElementById('btnPlay').addEventListener('click',()=>{ if(tNow>=dur) tNow=0; playing=!playing; lastTs=null; setPlayBtn(); requestFrame(); });
+document.getElementById('btnRestart').addEventListener('click',()=>{ tNow=0; playing=false; lastTs=null; setPlayBtn(); requestFrame(); });
 document.getElementById('btnSpeed').addEventListener('click',()=>{ speed = speed===1?2 : speed===2?4 : 1; document.getElementById('btnSpeed').textContent=speed+'×'; });
 const thr=document.getElementById('thr');
-thr.addEventListener('input',()=>{ threshold=parseFloat(thr.value); document.getElementById('thrVal').textContent=threshold.toFixed(1); });
+thr.addEventListener('input',()=>{ threshold=parseFloat(thr.value); document.getElementById('thrVal').textContent=threshold.toFixed(1); requestFrame(); });
 window.addEventListener('resize',render);
 setPlayBtn();
 </script>

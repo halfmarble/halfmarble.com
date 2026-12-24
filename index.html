@@ -69,6 +69,13 @@
             border-color: #eab308;
             box-shadow: 0 0 24px rgba(234, 179, 8, 0.35);
         }
+        .founder-btn { display: block; padding: 0; border: 0; background: none; border-radius: 50%; }
+        .founder-btn:focus-visible { outline: 2px solid #eab308; outline-offset: 3px; }
+        .founder-btn:focus-visible .founder-photo {
+            filter: grayscale(0%);
+            border-color: #eab308;
+            box-shadow: 0 0 24px rgba(234, 179, 8, 0.35);
+        }
     </style>
     <!-- Tailwind, built from this page's own classes (not the CDN): see tailwind.config.js.
          Keep this LAST in <head>. The old cdn.tailwindcss.com script injected its generated
@@ -429,18 +436,22 @@
         <div class="flex flex-col md:flex-row justify-center items-center md:items-start gap-8 md:gap-12 mb-10" style="max-width:600px;margin-left:auto;margin-right:auto;">
             <div class="text-center flex-1">
                 <div style="display:flex;justify-content:center;">
+                <button type="button" class="founder-btn mb-4 cursor-pointer" aria-haspopup="dialog"
+                        aria-label="Gerard Ziemski, read bio" onclick="openBio('bio-gerard', this)">
                 <img src="assets/gerard.jpg" alt="Gerard Ziemski"
-                     onclick="openBio('bio-gerard')"
-                     class="founder-photo w-32 h-32 rounded-full object-cover mb-4 cursor-pointer">
+                     class="founder-photo w-32 h-32 rounded-full object-cover">
+                </button>
                 </div>
                 <div class="text-white text-sm font-bold">Gerard Ziemski</div>
                 <div class="mono text-xs text-yellow-600 uppercase tracking-widest mt-1 md:whitespace-nowrap">Cofounder // Platform Architect</div>
             </div>
             <div class="text-center flex-1">
                 <div style="display:flex;justify-content:center;">
+                <button type="button" class="founder-btn mb-4 cursor-pointer" aria-haspopup="dialog"
+                        aria-label="Anya Ziemski, read bio" onclick="openBio('bio-anya', this)">
                 <img src="assets/anya.jpg" alt="Anya Ziemski"
-                     onclick="openBio('bio-anya')"
-                     class="founder-photo w-32 h-32 rounded-full object-cover mb-4 cursor-pointer">
+                     class="founder-photo w-32 h-32 rounded-full object-cover">
+                </button>
                 </div>
                 <div class="text-white text-sm font-bold">Anya Ziemski</div>
                 <div class="mono text-xs text-yellow-600 uppercase tracking-widest mt-1 md:whitespace-nowrap">Cofounder // Patient Care Architect</div>
@@ -543,14 +554,14 @@
 
     <!-- ============ BIO MODALS ============ -->
     <div id="bio-gerard" class="bio-modal" onclick="if(event.target===this)closeBio('bio-gerard')">
-        <div class="bio-modal-card">
+        <div class="bio-modal-card" role="dialog" aria-modal="true" aria-labelledby="bio-gerard-name">
             <button class="bio-close" onclick="closeBio('bio-gerard')" aria-label="Close">&times;</button>
             <div class="flex flex-col sm:flex-row gap-6 items-start mb-6">
                 <img src="assets/gerard.jpg" alt="Gerard Ziemski"
                      class="w-24 h-24 rounded-full object-cover flex-shrink-0"
                      style="filter: grayscale(100%); border: 1px solid #333;">
                 <div>
-                    <h3 class="text-white text-xl font-bold">Gerard Ziemski</h3>
+                    <h3 id="bio-gerard-name" class="text-white text-xl font-bold">Gerard Ziemski</h3>
                     <div class="mono text-xs text-yellow-600 uppercase tracking-widest mt-1 md:whitespace-nowrap">Cofounder // Platform Architect</div>
                 </div>
             </div>
@@ -565,14 +576,14 @@
     </div>
 
     <div id="bio-anya" class="bio-modal" onclick="if(event.target===this)closeBio('bio-anya')">
-        <div class="bio-modal-card">
+        <div class="bio-modal-card" role="dialog" aria-modal="true" aria-labelledby="bio-anya-name">
             <button class="bio-close" onclick="closeBio('bio-anya')" aria-label="Close">&times;</button>
             <div class="flex flex-col sm:flex-row gap-6 items-start mb-6">
                 <img src="assets/anya.jpg" alt="Anya Ziemski"
                      class="w-24 h-24 rounded-full object-cover flex-shrink-0"
                      style="filter: grayscale(100%); border: 1px solid #333;">
                 <div>
-                    <h3 class="text-white text-xl font-bold">Anya Ziemski</h3>
+                    <h3 id="bio-anya-name" class="text-white text-xl font-bold">Anya Ziemski</h3>
                     <div class="mono text-xs text-yellow-600 uppercase tracking-widest mt-1 md:whitespace-nowrap">Cofounder // Patient Care Architect</div>
                 </div>
             </div>
@@ -625,20 +636,32 @@
     </style>
 
     <script>
-        function openBio(id) {
-            document.getElementById(id).classList.add('active');
+        var bioOpener = null; // gets the focus back when the bio closes
+        function openBio(id, opener) {
+            var modal = document.getElementById(id);
+            bioOpener = opener;
+            modal.classList.add('active');
             document.body.style.overflow = 'hidden';
+            modal.querySelector('.bio-close').focus();
         }
         function closeBio(id) {
             document.getElementById(id).classList.remove('active');
             document.body.style.overflow = '';
+            if (bioOpener) bioOpener.focus();
+            bioOpener = null;
         }
         document.addEventListener('keydown', function(e) {
+            var modal = document.querySelector('.bio-modal.active');
+            if (!modal) return;
             if (e.key === 'Escape') {
-                document.querySelectorAll('.bio-modal.active').forEach(function(m) {
-                    m.classList.remove('active');
-                });
-                document.body.style.overflow = '';
+                closeBio(modal.id);
+            } else if (e.key === 'Tab') {
+                // keep the focus inside the open bio
+                var items = Array.prototype.slice.call(modal.querySelectorAll('button, a[href]'));
+                var i = items.indexOf(document.activeElement);
+                var next = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+                e.preventDefault();
+                items[next].focus();
             }
         });
     </script>

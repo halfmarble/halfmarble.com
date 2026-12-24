@@ -12,7 +12,8 @@
   // Retry the lowercased path once before showing this page.
   (function () {
     var p = location.pathname;
-    var lower = p.toLowerCase();
+    // Leading slashes are collapsed: "//host/x" would be read as an address on another site.
+    var lower = p.toLowerCase().replace(/^\/{2,}/, '/');
     if (lower !== p) {
       location.replace(lower + location.search + location.hash);
     }

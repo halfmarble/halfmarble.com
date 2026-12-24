@@ -264,7 +264,7 @@
           <select id="hmDevice">
             <option value="" selected>Choose a device&hellip;</option>
             <optgroup label="iPhone">
-              <option value="phone:26:1">iPhone 17 &middot; Air &middot; 17e</option>
+              <option value="phone:26:1">iPhone 18 Pro &middot; 18 Pro Max &middot; Duo &middot; 17 &middot; Air &middot; 17e</option>
               <option value="phone:26:1">iPhone 16 &middot; 16e</option>
               <option value="phone:26:1">iPhone 15 Pro &middot; 15 Pro Max</option>
               <option value="phone:26:0">iPhone 15 &middot; 15 Plus</option>
@@ -345,7 +345,7 @@
         <div class="r-mark" aria-hidden="true">&mdash;</div>
       </div>
 
-      <div class="result" data-min="18" data-fam="phone" data-pods="0" data-ai="1">
+      <div class="result" data-min="18" data-fam="phone" data-pods="0" data-ai="1" data-dev="1">
         <img src="../dashtales/app-icon.png" alt="">
         <div class="r-main">
           <h3>DashTales</h3>
@@ -356,7 +356,7 @@
       </div>
     </div>
 
-    <p class="hint">Pick the family &mdash; Plus, mini, Pro and Pro Max all take the same iOS as the base model, so they share a line here. The iPhone&nbsp;15 is the exception: only the Pro models have the memory to run AI on the phone itself, so they are listed apart. Device support follows Apple's own compatibility lists for iOS&nbsp;17, 18 and 26. If your device is not listed, it is older than anything these apps run on.</p>
+    <p class="hint">Pick the family &mdash; Plus, mini, Pro and Pro Max all take the same iOS as the base model, so they share a line here. The iPhone&nbsp;15 is the exception: only the Pro models have the memory to run AI on the phone itself, so they are listed apart. Device support follows Apple's own compatibility lists for iOS&nbsp;17, 18 and 26. If your device is not listed, it is either older than anything these apps run on or newer than this list.</p>
   </section>
 
   <p class="stance">All six are <b>local-first</b>: no accounts, no ads, no analytics, no third-party SDKs. What happens on your device stays on your device.</p>
@@ -442,6 +442,7 @@
       var fams = row.getAttribute('data-fam').split(' ');
       var needsPods = row.getAttribute('data-pods') === '1';
       var needsAI   = row.getAttribute('data-ai') === '1';
+      var inDev     = row.getAttribute('data-dev') === '1';
       var state = '', mark = '—', msg = 'Pick your device above to check.';
 
       if (d) {
@@ -458,21 +459,35 @@
           state = 'no';  mark = '✕';
           msg = 'This one runs its own AI on the phone\u2019s GPU, so it needs '
               + 'an iPhone 15 Pro or newer. Your model does not have the memory for it.';
+        } else if (needsPods && pod === 'no') {
+          state = 'no';  mark = '✕';
+          // Name the iOS gap too, or it only surfaces after the earbuds are bought
+          msg = 'The heart rate is read by the earbuds, so this one needs '
+              + 'AirPods Pro 3 or later.'
+              + (installed !== null && installed < min
+                  ? ' Your device also needs ' + osName(d.fam) + ' ' + min + '.'
+                  : ' Your device itself is fine.');
         } else if (installed !== null && installed < min) {
           state = 'upd'; mark = '!';
           msg = 'Almost. Update to ' + osName(d.fam) + ' ' + min
-              + ' in Settings › General › Software Update, then you are set.';
-        } else if (needsPods && pod === 'no') {
-          state = 'no';  mark = '✕';
-          msg = 'Your device is fine, but the heart rate is read by the earbuds, '
-              + 'so this one needs AirPods Pro 3 or later.';
+              + ' in Settings › General › Software Update'
+              + (needsPods && pod === 'unsure'
+                  ? '. You will also need AirPods Pro 3 or later.'
+                  : (inDev ? '.' : ', then you are set.'))
+              + (inDev ? ' It is still in development and not available yet.' : '');
         } else if (needsPods && pod === 'unsure') {
           state = 'upd'; mark = '!';
           msg = 'Your device is ready. You will also need AirPods Pro 3 or later, '
-              + 'because that is where the heart-rate sensor lives.';
+              + 'because that is where the heart-rate sensor lives.'
+              + (inDev ? ' It is still in development and not available yet.' : '');
+        } else if (inDev) {
+          // The device is fine, but there is nothing to download yet, so this is
+          // not a tick: a tick next to "not available yet" reads as availability.
+          state = 'upd'; mark = '!';
+          msg = 'Your device can run it. It is still in development and not available yet.';
         } else {
           state = 'yes'; mark = '✓';
-          msg = 'Ready to test. Thank you.';
+          msg = 'Your device can run it.';
         }
       }
 
