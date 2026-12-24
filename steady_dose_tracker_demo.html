@@ -48,13 +48,18 @@
 
   /* Dose log */
   .dose-log { padding: 12px 20px 0; }
-  .dose-entry { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #666; font-family: 'JetBrains Mono', monospace; padding: 4px 6px; cursor: pointer; transition: all 0.2s; border-left: 2px solid transparent; }
+  .dose-entry { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #666; font-family: 'JetBrains Mono', monospace; padding: 0 6px; margin: 3px 0; transition: all 0.2s; border-left: 2px solid transparent; }
   .dose-entry:hover { color: #fff; border-left-color: #fff; background: rgba(255,255,255,0.05); }
   .dose-entry.editing { color: #fff; border-left-color: #fff; background: rgba(255,255,255,0.05); }
-  .dose-entry .delete-btn { margin-left: auto; font-size: 10px; color: transparent; cursor: pointer; padding: 3px 8px; border: 1px solid transparent; transition: all 0.2s; }
-  .dose-entry:hover .delete-btn { color: #555; border-color: #333; }
+  .dose-entry .dose-select { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+  .dose-entry .delete-btn { margin-left: auto; font-size: 10px; font-family: inherit; color: #999; cursor: pointer; min-height: 32px; padding: 3px 10px; background: none; border: 1px solid #333; transition: all 0.2s; }
   .dose-entry .delete-btn:hover { color: #dc2626; border-color: #dc2626; background: rgba(220,38,38,0.1); }
-  .dose-dot { width: 6px; height: 6px; border-radius: 50%; transition: background 0.2s; }
+  .dose-entry .dose-select:focus-visible, .dose-entry .delete-btn:focus-visible, #nowTimeInput:focus-visible { outline: 2px solid #a855f7; outline-offset: 2px; }
+  .dose-dot { width: 6px; height: 6px; border-radius: 50%; transition: background 0.2s; flex: none; }
+  #nowTimeInput { background: #0a0a0a; border: 1px solid #333; color: #d1d5db; font-family: 'JetBrains Mono', monospace; font-size: 11px; width: 85px; text-align: center; padding: 4px 8px; min-height: 32px; color-scheme: dark; }
+  #nowTimeInput::-webkit-calendar-picker-indicator { display: none; }
+  #nowTimeInput::-webkit-inner-spin-button, #nowTimeInput::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  #pkChart { touch-action: pan-y; }
 
   /* Stats bar */
   .stats-bar { display: flex; flex-wrap: wrap; gap: 16px; padding: 14px 20px; border-top: 1px solid #1a1a1a; margin-top: 14px; }
@@ -163,7 +168,8 @@
 
     <div style="display:flex;align-items:baseline;gap:10px;padding:0 20px;margin-bottom:8px;">
       <span class="mono" style="font-size:18px;font-weight:700;color:#fff;" id="nowTimeDisplay">2:00 PM</span>
-      <span class="mono" style="font-size:11px;color:#555;">NOW — drag on chart to move</span>
+      <label for="nowTimeInput" class="mono" style="font-size:11px;color:#999;">NOW — tap or drag the chart, or set the time</label>
+      <input type="time" id="nowTimeInput" step="300" value="14:00" oninput="setNowFromTimeInput(this.value)" onblur="syncNowTimeInput()">
     </div>
 
     <div class="chart-aligned">
@@ -1374,7 +1380,7 @@ function drawChart() {
     ctx.font = 'bold 9px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillStyle = dotColor;
-    const label = dose.amount === 1.0 ? '1.0' : '0.5';
+    const label = formatDoseAmount(dose.amount);
     const tag = dose.fasting ? '' : ' (fed)';
     ctx.fillText(label + tag, x, a.y + a.h - 14);
   });
@@ -1455,7 +1461,9 @@ function updateStats() {
   const profile = profiles[currentProfileId];
   document.getElementById('statDoses').textContent = doses.length;
 
-  if (doses.length === 0) {
+  // With the pump running there is a level even with no oral doses in the log,
+  // so only the no-dose AND no-pump case is empty.
+  if (doses.length === 0 && !vyalevActive) {
     document.getElementById('statLevel').textContent = '0%';
     document.getElementById('statLevel').style.color = '#666';
     document.getElementById('statTIR').textContent = '—';
@@ -1780,10 +1788,20 @@ function stopEdit() {
 }
 
 function deleteDose(index) {
+  const hadFocus = document.activeElement
+    && document.activeElement.classList.contains('delete-btn');
   editingDoseIndex = null;
   doses.splice(index, 1);
   buildDoseLog();
   drawChart();
+  // Rebuilding the log threw away the button that was pressed, so put the
+  // keyboard back on the next row instead of at the top of the page.
+  if (hadFocus) {
+    const buttons = document.querySelectorAll('#doseLog .delete-btn');
+    const next = buttons[Math.min(index, buttons.length - 1)];
+    if (next) next.focus();
+    else document.getElementById('nowTimeInput').focus();
+  }
 }
 
 function resetAll() {
@@ -1876,6 +1894,21 @@ function updateSliders() {
   drawChart();
 }
 
+// One place that turns a dose amount into the text shown to the reader, so the
+// log and the chart label always say the real amount (1.0, 0.5, 0.25 ...).
+function formatDoseAmount(amount) {
+  const a = Math.round(amount * 100) / 100;
+  return Number.isInteger(a) ? a.toFixed(1) : String(a);
+}
+
+function doseSizeWord(amount) {
+  // Round first, so the word and the number never disagree about the same dose.
+  const a = Math.round(amount * 100) / 100;
+  if (a === 1.0) return 'Full';
+  if (a === 0.5) return 'Half';
+  return formatDoseAmount(a);
+}
+
 function buildDoseLog() {
   const el = document.getElementById('doseLog');
   if (doses.length === 0) { el.innerHTML = ''; return; }
@@ -1888,33 +1921,19 @@ function buildDoseLog() {
     const time = `${ch}:${clockM.toString().padStart(2, '0')} ${ap}`;
     const color = d.fasting ? '#d1d5db' : '#fbbf24';
     const label = d.fasting ? 'fasting' : 'fed';
-    const amount = d.amount === 1.0 ? 'Full' : 'Half';
-    return `<div class="dose-entry" onclick="selectDose(${i})">
-      <div class="dose-dot" style="${d.amount === 1.0 ? 'background:' + color : 'border:1.5px solid ' + color + ';background:transparent'}"></div>
-      ${time} — ${amount} dose (${label})
-      <span class="delete-btn" onclick="event.stopPropagation();deleteDose(${i})">remove</span>
+    const amount = doseSizeWord(d.amount);
+    return `<div class="dose-entry">
+      <button type="button" class="dose-select" onclick="selectDose(${i})">
+        <span class="dose-dot" style="${d.amount === 1.0 ? 'background:' + color : 'border:1.5px solid ' + color + ';background:transparent'}"></span>
+        ${time} — ${amount} dose (${label})
+      </button>
+      <button type="button" class="delete-btn" aria-label="Remove the ${time} ${amount} dose" onclick="deleteDose(${i})">remove</button>
     </div>`;
   }).join('');
 }
 
-canvas.addEventListener('mouseleave', () => {
-  hoveredMinute = null;
-  drawChart();
-});
-
-// Touch support
-canvas.addEventListener('touchmove', (e) => {
-  e.preventDefault();
-  const rect = canvas.getBoundingClientRect();
-  const x = e.touches[0].clientX - rect.left;
-  hoveredMinute = xToMin(x);
-  drawChart();
-}, { passive: false });
-
-canvas.addEventListener('touchend', () => {
-  hoveredMinute = null;
-  drawChart();
-});
+// Mouse, pen and touch are all handled by the pointer events further down
+// ("NOW MARKER DISPLAY & DRAG"), so a vertical swipe can still scroll the page.
 
 // ==================== NOW MARKER DISPLAY & DRAG ====================
 function updateNowDisplay() {
@@ -1924,6 +1943,7 @@ function updateNowDisplay() {
   const ap = clockH < 12 ? 'AM' : 'PM';
   const ch = clockH === 0 ? 12 : clockH > 12 ? clockH - 12 : clockH;
   document.getElementById('nowTimeDisplay').textContent = ch + ':' + clockM.toString().padStart(2, '0') + ' ' + ap;
+  syncNowTimeInput();
 
   // Check if NOW marker is near a dose — if so, enter edit mode for that dose
   const SNAP_THRESHOLD = 10; // minutes
@@ -1941,28 +1961,122 @@ function updateNowDisplay() {
   }
 }
 
-// Drag to move NOW marker
-canvas.addEventListener('mousedown', (e) => {
-  isDraggingNow = true;
-  nowMarkerMin = Math.round(xToMin(e.clientX - canvas.getBoundingClientRect().left) / 5) * 5;
+// Keyboard (and any assistive) control of NOW: the time input beside the clock.
+function setNowFromTimeInput(value) {
+  if (!value) return;
+  const parts = value.split(':');
+  const h = parseInt(parts[0], 10);
+  const m = parseInt(parts[1], 10);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return;
+  const min = ((h - CHART_START_HOUR + 24) % 24) * 60 + m;
+  nowMarkerMin = Math.max(0, Math.min(WINDOW_MIN, Math.round(min / 5) * 5));
+  drawChart();
+}
+
+function syncNowTimeInput() {
+  const input = document.getElementById('nowTimeInput');
+  if (!input) return;
+  // Never rewrite the field while someone is typing in it.
+  if (document.activeElement === input) return;
+  const totalMin = (CHART_START_HOUR * 60 + nowMarkerMin) % (24 * 60);
+  const h = Math.floor(totalMin / 60);
+  const m = Math.round(totalMin % 60);
+  const next = h.toString().padStart(2, '0') + ':' + m.toString().padStart(2, '0');
+  if (input.value !== next) input.value = next;
+}
+
+// Drag to move NOW marker. Pointer events cover mouse, pen and touch; with
+// `touch-action: pan-y` on the canvas the browser keeps vertical swipes for
+// page scrolling and only hands us the horizontal ones.
+function setNowFromClientX(clientX) {
+  nowMarkerMin = Math.round(xToMin(clientX - canvas.getBoundingClientRect().left) / 5) * 5;
   nowMarkerMin = Math.max(0, Math.min(WINDOW_MIN, nowMarkerMin));
   drawChart();
+}
+
+// Held between pointerdown and pointerup for a touch or pen: a press only
+// becomes a NOW drag once it has moved sideways, so a swipe down still scrolls.
+let pendingPointer = null;
+const POINTER_SLOP = 6; // px before a press counts as a drag
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse') {
+    if (e.button !== 0) return;
+    isDraggingNow = true;
+    pendingPointer = null;
+    setNowFromClientX(e.clientX);
+  } else {
+    pendingPointer = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  }
 });
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
+  if (pendingPointer && e.pointerId === pendingPointer.id) {
+    const dx = Math.abs(e.clientX - pendingPointer.x);
+    const dy = Math.abs(e.clientY - pendingPointer.y);
+    // A sideways drag with a tremor wobble must still count as sideways, so a
+    // press is only given up to the page scroll when it is clearly vertical.
+    if (dy > POINTER_SLOP && dy >= dx * 1.5) {
+      // Vertical: leave it to the page scroll.
+      pendingPointer = null;
+      hoveredMinute = null;
+      drawChart();
+      return;
+    }
+    if (dx > POINTER_SLOP) {
+      isDraggingNow = true;
+      pendingPointer = null;
+      // Capture keeps the drag alive if the finger leaves the canvas. It throws
+      // if the pointer is no longer active, and the drag works without it.
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
+    }
+  }
   if (isDraggingNow) {
-    nowMarkerMin = Math.round(xToMin(e.clientX - canvas.getBoundingClientRect().left) / 5) * 5;
-    nowMarkerMin = Math.max(0, Math.min(WINDOW_MIN, nowMarkerMin));
-    drawChart();
+    setNowFromClientX(e.clientX);
   } else {
     // Hover tooltip
-    const rect = canvas.getBoundingClientRect();
-    hoveredMinute = xToMin(e.clientX - rect.left);
+    hoveredMinute = xToMin(e.clientX - canvas.getBoundingClientRect().left);
     drawChart();
   }
 });
 
-window.addEventListener('mouseup', () => { isDraggingNow = false; });
+canvas.addEventListener('pointerup', (e) => {
+  if (pendingPointer && e.pointerId === pendingPointer.id) {
+    // A tap: move NOW to where it landed.
+    pendingPointer = null;
+    setNowFromClientX(e.clientX);
+  }
+  isDraggingNow = false;
+  if (e.pointerType !== 'mouse') {
+    hoveredMinute = null;
+    drawChart();
+  }
+});
+
+canvas.addEventListener('pointercancel', () => {
+  pendingPointer = null;
+  isDraggingNow = false;
+  hoveredMinute = null;
+  drawChart();
+});
+
+canvas.addEventListener('pointerleave', () => {
+  if (isDraggingNow) return;
+  hoveredMinute = null;
+  drawChart();
+});
+
+// A press released off the canvas ends the drag and clears the tooltip, which
+// the old `mouseleave` handler used to do on the way out.
+window.addEventListener('pointerup', (e) => {
+  const wasActive = isDraggingNow || pendingPointer !== null;
+  isDraggingNow = false;
+  pendingPointer = null;
+  if (wasActive && e.target !== canvas && hoveredMinute !== null) {
+    hoveredMinute = null;
+    drawChart();
+  }
+});
 
 // ==================== DEMAND BAR ====================
 const demandCanvas = document.getElementById('demandBar');
