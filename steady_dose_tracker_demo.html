@@ -86,7 +86,8 @@
   /* VYALEV pump EXTRA DOSE button (manual SC bolus — purple to match VYALEV) */
   .vyalev-extra { border-color: #5b2d8a !important; color: #a855f7 !important; background: rgba(168,85,247,0.06) !important; }
   .vyalev-extra:hover { background: rgba(168,85,247,0.20) !important; color: #fff !important; }
-  .vyalev-extra.disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+  /* Off state uses the disabled ATTRIBUTE (see the rate buttons below for the shared rule),
+     so the control is really inactive and out of the focus order. */
 
   /* Collapsible sections */
   details > summary { list-style: none; cursor: pointer; }
@@ -108,7 +109,14 @@
   .vyalev-rate { border-color: #5b2d8a !important; color: #a855f7 !important; background: rgba(168,85,247,0.06) !important; padding: 4px 12px !important; font-size: 10px !important; }
   .vyalev-rate:hover { background: rgba(168,85,247,0.15) !important; }
   .vyalev-rate.active { border-color: #a855f7 !important; background: rgba(168,85,247,0.25) !important; color: #fff !important; }
-  .vyalev-rate.disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+  /* While the pump is off the four pump controls carry the disabled attribute, so they are
+     inactive and unfocusable. The off state is a grey label and border rather than opacity
+     on the whole button, which faded the label to 1.59:1 whatever colour was declared. */
+  .vyalev-rate:disabled, .vyalev-rate:disabled:hover,
+  .vyalev-extra:disabled, .vyalev-extra:disabled:hover { color: #9a9a9a !important; background: transparent !important; border-color: #3a3a3a !important; cursor: not-allowed; }
+  /* The selected rate stays marked while disabled by its border alone, not by a brighter
+     label: a brighter label made the one inert control read as the most available in the row. */
+  .vyalev-rate.active:disabled { border-color: #6a6a6a !important; }
 
   /* Eating windows */
   .meal-row { display: flex; align-items: center; gap: 8px; font-size: 11px; font-family: 'JetBrains Mono', monospace; padding: 3px 0; }
@@ -276,10 +284,10 @@
     <div class="controls" style="margin-top:12px;">
       <div class="control-row">
         <button id="vyalevToggle" class="dose-btn vyalev-toggle" onclick="toggleVyalev()" title="24-hour subcutaneous infusion of foslevodopa/foscarbidopa via a wearable pump. Runs in the background on top of the selected oral medication.">+ PUMP INFUSION</button>
-        <button class="dose-btn vyalev-rate disabled" onclick="setVyalevRate('low')">LOW</button>
-        <button class="dose-btn vyalev-rate active disabled" onclick="setVyalevRate('base')">BASE</button>
-        <button class="dose-btn vyalev-rate disabled" onclick="setVyalevRate('high')">HIGH</button>
-        <button class="dose-btn vyalev-extra disabled" onclick="addVyalevExtraDose(0.25)" title="Manual EXTRA DOSE on the infusion pump — adds a subcutaneous bolus at the NOW marker. The real pump limits this to once every 2 hours; this simulation does not enforce that limit so you can explore what-if scenarios. Available only when PUMP INFUSION is active.">+ EXTRA DOSE</button>
+        <button class="dose-btn vyalev-rate" disabled onclick="setVyalevRate('low')">LOW</button>
+        <button class="dose-btn vyalev-rate active" disabled onclick="setVyalevRate('base')">BASE</button>
+        <button class="dose-btn vyalev-rate" disabled onclick="setVyalevRate('high')">HIGH</button>
+        <button class="dose-btn vyalev-extra" disabled onclick="addVyalevExtraDose(0.25)" title="Manual EXTRA DOSE on the infusion pump — adds a subcutaneous bolus at the NOW marker. The real pump limits this to once every 2 hours; this simulation does not enforce that limit so you can explore what-if scenarios. Available only when PUMP INFUSION is active.">+ EXTRA DOSE</button>
         <span class="ctrl-divider"></span>
         <select id="profileSelect" class="profile-select" onchange="changeProfile()">
           <option value="levodopa_ir">Levodopa IR 100 mg (t½ 90 min)</option>
@@ -1826,7 +1834,7 @@ function changeProfile() {
 function toggleVyalev() {
   vyalevActive = !vyalevActive;
   document.getElementById('vyalevToggle').classList.toggle('active', vyalevActive);
-  document.querySelectorAll('.vyalev-extra, .vyalev-rate').forEach(btn => btn.classList.toggle('disabled', !vyalevActive));
+  document.querySelectorAll('.vyalev-extra, .vyalev-rate').forEach(btn => { btn.disabled = !vyalevActive; });
   document.getElementById('vyalevInfo').style.display = vyalevActive ? '' : 'none';
   regenerateContinuousPulses();
   drawChart();
