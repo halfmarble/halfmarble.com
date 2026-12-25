@@ -38,11 +38,15 @@
 
   /* Chart Legend */
   .chart-legend { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 0; }
-  .legend-item { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: #888; cursor: pointer; transition: opacity 0.2s; user-select: none; font-family: 'JetBrains Mono', monospace; }
+  .legend-item { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: #888; cursor: pointer; transition: text-decoration-color 0.2s; user-select: none; font-family: 'JetBrains Mono', monospace; }
   .legend-name { min-width: 130px; max-width: 130px; display: inline-block; }
   .legend-note { color: #8a8a8a; font-style: italic; margin-left: -25px; }
-  .legend-item.dimmed { opacity: 0.25; }
-  .legend-line { width: 20px; height: 3px; border-radius: 2px; }
+  /* Off state carries a strikethrough and a greyed swatch rather than opacity on the whole
+     row, which faded the label to 1.41:1 whatever colour was declared. The text keeps its
+     own colour: from #888 no fractional opacity leaves it at the 4.5:1 minimum. */
+  .legend-item.dimmed { text-decoration: line-through; text-decoration-color: #6a6a6a; }
+  .legend-item.dimmed .legend-line { filter: grayscale(1) brightness(0.55); }
+  .legend-line { width: 20px; height: 3px; border-radius: 2px; transition: filter 0.2s; }
 
   /* Hour Input */
   .hour-control { display: flex; flex-direction: column; gap: 8px; padding: 0; margin-bottom: 12px; }
