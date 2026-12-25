@@ -38,6 +38,7 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     font-family: 'Inter', sans-serif; background: #0a0a0a; color: #d1d5db; line-height: 1.7;
     -webkit-font-smoothing: antialiased; overflow-x: hidden;
@@ -77,6 +78,7 @@
   .hero { text-align: center; padding: 48px 0 40px; border-bottom: 1px solid #1a1a1a; }
   .app-icon { width: 118px; height: 118px; margin: 0 auto 26px; border-radius: 26px; box-shadow: 0 22px 60px -22px rgba(143,29,39,0.8), 0 0 0 1px rgba(255,255,255,0.06); animation: floaticon 6s ease-in-out infinite; }
   @keyframes floaticon { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @media (prefers-reduced-motion: reduce) { .app-icon { animation: none; } }
   .hero .label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.32em; margin-bottom: 18px; font-family: 'JetBrains Mono', monospace; }
   .hero .label .accent { color: var(--amber); font-weight: 700; }
   .hero h1 { font-size: 46px; font-weight: 900; color: #fff; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 20px; }
@@ -136,6 +138,9 @@
      shrink-wraps its caption (~195px), and the frame's own max-width never binds —
      which sizes the hero to a strip tile instead of leading the section. */
   .loop-fig { margin: 0; width: 100%; max-width: 300px; display: flex; flex-direction: column; align-items: center; }
+  .loop-toggle { margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; padding: 15px 22px; border: 1px solid #333; border-radius: 999px; background: transparent; color: #8a9096; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+  .loop-toggle:hover { border-color: #555; color: #d1d5db; }
+  .loop-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   .loop-frame { width: 100%; }
 
   /* the loop and the run it was cut from, side by side. The flex-basis (not
@@ -190,6 +195,7 @@
   .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
   .case { position: relative; background: #101012; border: 1px solid #1f1f23; border-radius: 12px; padding: 22px; border-top: 3px solid var(--cc, #333); transition: border-color 0.2s, transform 0.2s; }
   .case:hover { transform: translateY(-3px); border-color: #3a3a40; border-top-color: var(--cc); }
+  @media (prefers-reduced-motion: reduce) { .case:hover { transform: none; } }
   .case-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
   .case h3 { font-size: 17px; font-weight: 800; color: #fff; }
   .case .mech { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #7d838a; border: 1px solid #2a2a30; border-radius: 5px; padding: 3px 7px; white-space: nowrap; }
@@ -337,12 +343,15 @@
         <figure class="loop-fig">
           <div class="device loop-frame">
             <div class="screen">
-              <video class="loop-vid" autoplay muted loop playsinline preload="metadata"
+              <video id="loopVid" class="loop-vid" autoplay muted loop playsinline preload="metadata"
                      poster="media/loop-triage-surge36-poster.jpg"
                      src="media/loop-triage-surge36.mp4"
                      aria-label="ViroFlick gameplay: the Triage case at surge 36, playing silently on a loop"></video>
             </div>
           </div>
+          <!-- the pause control is hidden until the script shows it: with no JavaScript it
+               would do nothing, and a dead button is worse than none. -->
+          <button type="button" class="loop-toggle" aria-controls="loopVid" hidden>Pause loop</button>
           <figcaption class="shot-cap">Triage <span class="accent">·</span> surge 36 <span class="accent">·</span> silent loop</figcaption>
         </figure>
 
@@ -377,6 +386,25 @@
           };
           hold();
           mq.addEventListener ? mq.addEventListener('change', hold) : mq.addListener(hold);
+
+          /* WCAG 2.2.2: motion that starts by itself and runs over five seconds needs a
+             way to stop it. The button reflects the video's real state, so it reads
+             PLAY LOOP under reduced motion, where hold() has already stopped it. */
+          var btn = document.querySelector('.loop-toggle');
+          if (!btn) return;
+          /* The visible text is the accessible name, so no aria-label: WCAG 2.5.3
+             wants the spoken name to carry the words a voice user can read. */
+          var sync = function () {
+            btn.textContent = v.paused ? 'Play loop' : 'Pause loop';
+          };
+          btn.addEventListener('click', function () {
+            if (v.paused) { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
+            else { v.pause(); }
+          });
+          v.addEventListener('play', sync);
+          v.addEventListener('pause', sync);
+          sync();
+          btn.hidden = false;
         })();
       </script>
 
