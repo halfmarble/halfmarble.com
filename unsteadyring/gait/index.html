@@ -26,7 +26,7 @@
 
   header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
   h1 { font-size: 20px; font-weight: 700; color: #fff; margin: 0; }
-  .sub { font-size: 12px; color: #555; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+  .sub { font-size: 12px; color: #8a8a8a; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
   .sim-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #f59e0b; border: 1px solid #854d0e; background: rgba(245,158,11,0.08); padding: 6px 12px; text-transform: uppercase; white-space: nowrap; }
 
   /* transport + controls */
@@ -51,13 +51,13 @@
   .status-pill.normal { background: rgba(52,211,153,0.10); color: #34d399; }
   .status-pill.freeze { background: rgba(239,68,68,0.16); color: #f87171; }
   .live-readouts { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 26px; padding: 14px 22px; background: #0d0d0d; }
-  .ro-label { font-size: 10px; color: #555; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
+  .ro-label { font-size: 10px; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
   .ro-value { font-size: 18px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: #fff; }
 
   .chart-section { background: #111111; border: 1px solid #222; padding: 18px 0 8px; margin: 20px 0; }
   .chart-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 20px; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
   .chart-title { font-size: 15px; font-weight: 700; color: #fff; }
-  .chart-subtitle { font-size: 11px; color: #555; margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+  .chart-subtitle { font-size: 11px; color: #8a8a8a; margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
   .legend { display: flex; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #888; align-items: center; flex-wrap: wrap; }
   .legend span { display: inline-flex; align-items: center; gap: 5px; }
   .swatch { width: 10px; height: 3px; display: inline-block; }
@@ -65,7 +65,7 @@
   canvas { display: block; width: 100%; height: 100%; }   /* CSS-size the canvas so JS bitmap sizing can't grow layout each frame */
 
   .stats-bar { display: flex; flex-wrap: wrap; gap: 22px; padding: 14px 20px; border-top: 1px solid #1a1a1a; margin-top: 6px; }
-  .stat-label { font-size: 10px; color: #555; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
+  .stat-label { font-size: 10px; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
   .stat-value { font-size: 17px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: #fff; }
   .stat-value.alert { color: #f87171; }
 
@@ -83,7 +83,7 @@
   .policy { margin-top: 22px; }
   .policy h2 { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 8px; letter-spacing: -0.01em; }
   .policy h2 .num { font-family: 'JetBrains Mono', monospace; color: #D12C3B; font-size: 13px; margin-right: 10px; font-weight: 700; }
-  .policy .h2-sub { font-size: 12px; color: #666; margin-bottom: 18px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
+  .policy .h2-sub { font-size: 12px; color: #8a8a8a; margin-bottom: 18px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
   .policy p { font-size: 14px; color: #999; margin: 0 0 14px; line-height: 1.7; }
   .policy p strong { color: #d1d5db; font-weight: 700; }
   .policy a { color: #D12C3B; text-decoration: none; border-bottom: 1px solid #333; }
@@ -104,15 +104,15 @@
   .pipeline-step { margin-bottom: 16px; }
   .pipeline-num { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; background: #D12C3B; color: #fff; font-weight: 800; margin-right: 12px; font-size: 11px; }
   .pipeline-label { color: #d1d5db; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; }
-  .pipeline-content { margin-top: 8px; padding-left: 34px; color: #666; }
-  .pipeline-arrow { padding-left: 45px; color: #444; font-size: 15px; line-height: 1; }
+  .pipeline-content { margin-top: 8px; padding-left: 34px; color: #8a8a8a; }
+  .pipeline-arrow { padding-left: 45px; color: #8a8a8a; font-size: 15px; line-height: 1; }
   .never-list { background: #0f0f0f; border-left: 3px solid #dc2626; padding: 18px 22px; margin: 20px 0; }
   .never-item { display: flex; gap: 12px; flex-wrap: wrap; align-items: baseline; font-size: 13.5px; color: #d1d5db; padding: 7px 0; }
   .never-item .mark { color: #dc2626; font-family: 'JetBrains Mono', monospace; font-weight: 700; flex-shrink: 0; }
   .never-item .prefix, .never-item strong { flex-shrink: 0; white-space: nowrap; }
   .never-item .text { flex: 1 1 300px; min-width: 0; }
 
-  footer { margin-top: 26px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #444; line-height: 1.8; border-top: 1px solid #1a1a1a; padding-top: 16px; }
+  footer { margin-top: 26px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8a8a8a; line-height: 1.8; border-top: 1px solid #1a1a1a; padding-top: 16px; }
   .disclaim { color: #f59e0b; }
 </style>
 </head>
@@ -202,7 +202,7 @@
         <li>When stepping collapses and trembling rises, the ratio crosses the <code>threshold</code> — drag the slider above and watch detection respond. The rule is visible and tunable; that is the Glass Box principle.</li>
         <li>A power gate rejects "standing still" so quiet rest is not mistaken for a freeze (Bächlin's Power Index).</li>
       </ul>
-      <p style="color:#6b7280">Deterministic, seeded synthetic signal — identical every run. Illustrates the measurement pipeline, not any individual.</p>
+      <p style="color:#8a8a8a">Deterministic, seeded synthetic signal — identical every run. Illustrates the measurement pipeline, not any individual.</p>
     </div>
   </details>
 
@@ -254,7 +254,7 @@
       <div class="never-item"><span class="mark">&times;</span><span class="prefix">We will</span><strong>never</strong><span class="text">make opt-in a requirement for using halfmarble.</span></div>
     </div>
 
-    <p style="font-size:12px;color:#666;">Measurement under the FDA 2019 General Wellness policy — not a medical device, not for diagnosis. &nbsp;·&nbsp; Full data policy: <a href="https://halfmarble.com/glass-box/data.html">halfmarble.com/glass-box/data.html</a></p>
+    <p style="font-size:12px;color:#8a8a8a;">Measurement under the FDA 2019 General Wellness policy — not a medical device, not for diagnosis. &nbsp;·&nbsp; Full data policy: <a href="https://halfmarble.com/glass-box/data.html">halfmarble.com/glass-box/data.html</a></p>
   </section>
 
   <!-- foundational papers — same format as steady_fasting_tracker_demo.html — moved to bottom -->
@@ -263,25 +263,25 @@
     <div class="h2-sub">the papers we used to verify the method</div>
     <p>The Freeze Index shown above is <strong>not our invention</strong> — it is a published, peer-reviewed method, implemented here exactly as described. Nothing in the detector is hidden; here is the literature it is built on.</p>
 
-    <div class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;margin:18px 0 12px;">Foundational papers</div>
+    <div class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;margin:18px 0 12px;">Foundational papers</div>
     <div style="display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;align-items:baseline;font-size:13px;color:#999;flex-wrap:wrap;">
         <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">01</span>
         <a href="https://doi.org/10.1016/j.jneumeth.2007.08.023" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Ambulatory monitoring of freezing of gait in Parkinson's disease</a>
-        <span style="color:#555;margin-left:8px;">Moore, MacDougall &amp; Ondo — J. Neuroscience Methods, 2008</span>
+        <span style="color:#8a8a8a;margin-left:8px;">Moore, MacDougall &amp; Ondo — J. Neuroscience Methods, 2008</span>
       </div>
       <div style="display:flex;align-items:baseline;font-size:13px;color:#999;flex-wrap:wrap;">
         <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">02</span>
         <a href="https://doi.org/10.1109/TITB.2009.2036165" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Wearable assistant for Parkinson's disease patients with the freezing of gait symptom</a>
-        <span style="color:#555;margin-left:8px;">Bächlin et al. — IEEE Trans. Info. Tech. Biomedicine, 2010</span>
+        <span style="color:#8a8a8a;margin-left:8px;">Bächlin et al. — IEEE Trans. Info. Tech. Biomedicine, 2010</span>
       </div>
       <div style="display:flex;align-items:baseline;font-size:13px;color:#999;flex-wrap:wrap;">
         <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">03</span>
         <a href="https://doi.org/10.1038/s41467-024-49027-0" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">A machine learning contest enhances automated freezing-of-gait detection and reveals time-of-day effects</a>
-        <span style="color:#555;margin-left:8px;">Salomon et al. — Nature Communications, 2024</span>
+        <span style="color:#8a8a8a;margin-left:8px;">Salomon et al. — Nature Communications, 2024</span>
       </div>
     </div>
-    <p style="font-size:12px;color:#666;margin-top:14px;line-height:1.7;"><span class="mono" style="color:#ca8a04;">01</span> defines the <strong>Freeze Index</strong> — power(3–8&nbsp;Hz) ÷ power(0.5–3&nbsp;Hz) — the exact metric computed above. <span class="mono" style="color:#ca8a04;">02</span> adds the power gate that rejects standing still, validated on a wearable patient cohort. <span class="mono" style="color:#ca8a04;">03</span> is the community machine-learning contest that advanced accelerometer FOG detection.</p>
+    <p style="font-size:12px;color:#8a8a8a;margin-top:14px;line-height:1.7;"><span class="mono" style="color:#ca8a04;">01</span> defines the <strong>Freeze Index</strong> — power(3–8&nbsp;Hz) ÷ power(0.5–3&nbsp;Hz) — the exact metric computed above. <span class="mono" style="color:#ca8a04;">02</span> adds the power gate that rejects standing still, validated on a wearable patient cohort. <span class="mono" style="color:#ca8a04;">03</span> is the community machine-learning contest that advanced accelerometer FOG detection.</p>
   </section>
 
   <footer>
@@ -354,11 +354,11 @@ function drawStream(){
   ctx.clearRect(0,0,w,h);
   const x0=PAD.l,x1=w-PAD.r,y0=PAD.t,y1=h-PAD.b, yMin=-1.5,yMax=1.5;
   const Y=v=>y1-(v-yMin)/(yMax-yMin)*(y1-y0);
-  ctx.strokeStyle="#191919"; ctx.fillStyle="#555"; ctx.font="9px 'JetBrains Mono',monospace"; ctx.textAlign="right"; ctx.textBaseline="middle";
+  ctx.strokeStyle="#191919"; ctx.fillStyle="#8a8a8a"; ctx.font="9px 'JetBrains Mono',monospace"; ctx.textAlign="right"; ctx.textBaseline="middle";
   for(const yt of [-1.5,0,1.5]){ ctx.beginPath(); ctx.moveTo(x0,Y(yt)); ctx.lineTo(x1,Y(yt)); ctx.stroke(); ctx.fillText(String(yt),x0-6,Y(yt)); }
   const WL=10, tL=tNow-WL;
   ctx.textAlign="center"; ctx.textBaseline="top";
-  for(let s=Math.ceil(tL); s<=tNow; s++){ if(s<0) continue; const xx=x0+(s-tL)/WL*(x1-x0); ctx.fillStyle="#444"; ctx.fillText(s+"s",xx,y1+5); }
+  for(let s=Math.ceil(tL); s<=tNow; s++){ if(s<0) continue; const xx=x0+(s-tL)/WL*(x1-x0); ctx.fillStyle="#8a8a8a"; ctx.fillText(s+"s",xx,y1+5); }
   const frozenNow = curFrozen();
   ctx.strokeStyle = frozenNow ? "#f87171" : "#2dd4bf"; ctx.lineWidth=1.3; ctx.beginPath();
   const i0=Math.max(0,Math.floor(tL*fs)), i1=Math.min(N-1,Math.floor(tNow*fs)); let started=false;
@@ -375,17 +375,17 @@ function drawSession(){
   let peak=0; for(let i=0;i<NW;i++) if(fiV[i]>peak) peak=fiV[i];
   const yMax=Math.max(4,Math.ceil(peak)), yMin=0;
   const X=t=>x0+t/dur*(x1-x0), Y=v=>y1-(Math.min(v,yMax)-yMin)/(yMax-yMin)*(y1-y0);
-  ctx.strokeStyle="#191919"; ctx.fillStyle="#555"; ctx.font="9px 'JetBrains Mono',monospace"; ctx.textAlign="right"; ctx.textBaseline="middle";
+  ctx.strokeStyle="#191919"; ctx.fillStyle="#8a8a8a"; ctx.font="9px 'JetBrains Mono',monospace"; ctx.textAlign="right"; ctx.textBaseline="middle";
   for(const yt of [0,Math.round(yMax/2),yMax]){ ctx.beginPath(); ctx.moveTo(x0,Y(yt)); ctx.lineTo(x1,Y(yt)); ctx.stroke(); ctx.fillText(String(yt),x0-6,Y(yt)); }
   ctx.textAlign="center"; ctx.textBaseline="top";
-  for(let s=0;s<=60;s+=10){ ctx.fillStyle="#444"; ctx.fillText(s+"s",X(s),y1+5); }
+  for(let s=0;s<=60;s+=10){ ctx.fillStyle="#8a8a8a"; ctx.fillText(s+"s",X(s),y1+5); }
   const upto=winIndexAt(tNow);
   // freeze shading for detected windows up to now
   ctx.fillStyle="rgba(239,68,68,0.13)";
   for(let i=0;i<=upto;i++){ if(fiV[i]>threshold && powV[i]>POW_GATE){ const xa=X(fiT[i]-0.1), xb=X(fiT[i]+0.1); ctx.fillRect(xa,y0,xb-xa,y1-y0); } }
   // threshold line
   ctx.strokeStyle="#6b7280"; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(x0,Y(threshold)); ctx.lineTo(x1,Y(threshold)); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle="#6b7280"; ctx.textAlign="left"; ctx.textBaseline="bottom"; ctx.fillText("threshold "+threshold.toFixed(1), x0+4, Y(threshold)-2);
+  ctx.fillStyle="#8a8a8a"; ctx.textAlign="left"; ctx.textBaseline="bottom"; ctx.fillText("threshold "+threshold.toFixed(1), x0+4, Y(threshold)-2);
   // FI curve up to now
   ctx.strokeStyle="#fbbf24"; ctx.lineWidth=1.5; ctx.beginPath();
   for(let i=0;i<=upto;i++){ const x=X(fiT[i]), y=Y(fiV[i]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }

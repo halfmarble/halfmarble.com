@@ -28,7 +28,7 @@
   .chart-section { background: #111111; border: 1px solid #222; border-radius: 0; padding: 20px 0; margin-bottom: 28px; }
   .chart-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 20px; margin-bottom: 16px; }
   .chart-title { font-size: 18px; font-weight: 700; color: #fff; }
-  .chart-subtitle { font-size: 12px; color: #555; margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+  .chart-subtitle { font-size: 12px; color: #8a8a8a; margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
 
   .chart-canvas-wrap { position: relative; width: 100%; height: 395px; }
   @media (orientation: landscape) and (max-height: 500px) { .chart-canvas-wrap { height: 320px; } }
@@ -43,12 +43,12 @@
   .dose-btn.food { border-color: #854d0e; color: #fbbf24; background: rgba(133,77,14,0.1); }
   .dose-btn.food:hover { background: rgba(133,77,14,0.25); }
   .dose-btn.food.active { background: rgba(133,77,14,0.35); border-color: #fbbf24; }
-  .dose-btn.reset { border-color: #333; color: #666; background: transparent; }
+  .dose-btn.reset { border-color: #333; color: #8a8a8a; background: transparent; }
   .dose-btn.reset:hover { background: rgba(255,255,255,0.05); color: #999; }
 
   /* Dose log */
   .dose-log { padding: 12px 20px 0; }
-  .dose-entry { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #666; font-family: 'JetBrains Mono', monospace; padding: 0 6px; margin: 3px 0; transition: all 0.2s; border-left: 2px solid transparent; }
+  .dose-entry { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; padding: 0 6px; margin: 3px 0; transition: all 0.2s; border-left: 2px solid transparent; }
   .dose-entry:hover { color: #fff; border-left-color: #fff; background: rgba(255,255,255,0.05); }
   .dose-entry.editing { color: #fff; border-left-color: #fff; background: rgba(255,255,255,0.05); }
   .dose-entry .dose-select { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
@@ -64,12 +64,12 @@
   /* Stats bar */
   .stats-bar { display: flex; flex-wrap: wrap; gap: 16px; padding: 14px 20px; border-top: 1px solid #1a1a1a; margin-top: 14px; }
   .stat { display: flex; flex-direction: column; gap: 2px; }
-  .stat-label { font-size: 10px; color: #555; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
+  .stat-label { font-size: 10px; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
   .stat-value { font-size: 16px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
 
   /* Legend */
   .threshold-legend { display: flex; flex-direction: column; gap: 6px; padding: 12px 20px 0; }
-  .threshold-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #666; font-family: 'JetBrains Mono', monospace; }
+  .threshold-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; }
 
   /* Profile selector */
   .profile-select { background: #0a0a0a; border: 1px solid #333; color: #d1d5db; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer; outline: none; }
@@ -101,7 +101,7 @@
   .cal-event:hover { background: rgba(255,255,255,0.03); }
   .cal-event .cal-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
   .cal-event .cal-remove { margin-left: auto; font-size: 10px; color: transparent; cursor: pointer; padding: 2px 6px; border: 1px solid transparent; transition: all 0.2s; }
-  .cal-event:hover .cal-remove { color: #555; border-color: #333; }
+  .cal-event:hover .cal-remove { color: #8a8a8a; border-color: #333; }
   .cal-event .cal-remove:hover { color: #dc2626; border-color: #dc2626; }
 
   /* Pump rate selector (LOW / BASE / HIGH) — radio-style, only one active */
@@ -114,7 +114,7 @@
   .meal-row { display: flex; align-items: center; gap: 8px; font-size: 11px; font-family: 'JetBrains Mono', monospace; padding: 3px 0; }
   .meal-toggle { width: 14px; height: 14px; border: 1px solid #555; background: transparent; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; color: transparent; font-size: 10px; }
   .meal-toggle.active { border-color: #f97316; background: rgba(249,115,22,0.15); color: #f97316; }
-  .meal-protein { height: 16px; padding: 0 6px; border: 1px solid #444; background: transparent; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; color: #555; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.05em; }
+  .meal-protein { height: 16px; padding: 0 6px; border: 1px solid #444; background: transparent; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.05em; }
   .meal-protein.active { border-color: #f97316; background: rgba(249,115,22,0.15); color: #f97316; }
   .meal-time { background: #0a0a0a; border: 1px solid #333; color: #d1d5db; padding: 4px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; width: 85px; text-align: center; }
   .meal-time::-webkit-calendar-picker-indicator { display: none; }
@@ -125,7 +125,7 @@
   .pk-slider { -webkit-appearance: none; width: 100%; height: 4px; border-radius: 2px; background: #222; outline: none; }
   .pk-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; cursor: pointer; }
   .slider-row { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
-  .slider-label { font-size: 11px; color: #555; font-family: 'JetBrains Mono', monospace; min-width: 90px; }
+  .slider-label { font-size: 11px; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; min-width: 90px; }
   .slider-value { font-size: 12px; color: #d1d5db; font-family: 'JetBrains Mono', monospace; min-width: 200px; width: 200px; text-align: right; white-space: nowrap; }
 
   /* Activity demand bar */
@@ -134,7 +134,7 @@
   .demand-canvas-wrap { position: relative; width: 100%; height: 48px; cursor: pointer; }
   .demand-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
   .demand-presets { display: flex; gap: 6px; flex-wrap: wrap; }
-  .demand-preset-btn { padding: 3px 10px; border: 1px solid #333; background: transparent; color: #555; font-family: 'JetBrains Mono', monospace; font-size: 10px; cursor: pointer; transition: all 0.2s; }
+  .demand-preset-btn { padding: 3px 10px; border: 1px solid #333; background: transparent; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; font-size: 10px; cursor: pointer; transition: all 0.2s; }
   .demand-preset-btn:hover { border-color: #f97316; color: #f97316; }
   .demand-preset-btn.active { border-color: #f97316; color: #f97316; background: rgba(249,115,22,0.1); }
   .optimize-btn { padding: 8px 20px; border: 1px solid #16a34a; background: rgba(22,163,74,0.1); color: #4ade80; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
@@ -146,12 +146,12 @@
 
 <div style="max-width:1200px;margin:0 auto;padding:16px 20px 0;">
   <div style="display:flex;justify-content:space-between;align-items:center;">
-    <a href="index.html" style="font-size:12px;color:#666;text-decoration:none;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;border-bottom:1px solid transparent;" onmouseenter="this.style.borderColor='#a855f7'" onmouseleave="this.style.borderColor='transparent'">&larr; BACK</a>
+    <a href="index.html" style="font-size:12px;color:#8a8a8a;text-decoration:none;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;border-bottom:1px solid transparent;" onmouseenter="this.style.borderColor='#a855f7'" onmouseleave="this.style.borderColor='transparent'">&larr; BACK</a>
     <a href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
       <img src="assets/logo/logo.png" alt="halfmarble" style="width:22px;height:22px;filter:brightness(0) invert(1);opacity:0.7;">
-      <span style="font-size:11px;color:#666;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;">halfmarble</span>
+      <span style="font-size:11px;color:#8a8a8a;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;">halfmarble</span>
     </a>
-    <span style="font-size:12px;color:#444;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;">02 // PK</span>
+    <span style="font-size:12px;color:#8a8a8a;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;">02 // PK</span>
   </div>
 </div>
 
@@ -162,7 +162,7 @@
         <h1 class="chart-title" style="margin:0"><span style="color:#a855f7;">SteadyDoseTracker</span> — Pharmacokinetic Visualizer</h1>
         <div class="chart-subtitle">Bateman model: C(t) = A(e<sup>-ke&middot;t</sup> - e<sup>-ka&middot;t</sup>) &mdash; click chart to set NOW, then add doses</div>
         <div class="chart-subtitle" style="margin-top:2px;">Y-axis: 100% = peak concentration of one full dose taken fasting &middot; therapeutic min ~25%, dyskinesia ~80%</div>
-        <div style="margin-top:8px;padding:6px 10px;border:1px solid #333;font-size:10px;color:#666;font-family:'JetBrains Mono',monospace;line-height:1.5;">THIS TOOL VISUALIZES — IT DOES NOT PRESCRIBE. It mathematically models the decay of the medication schedule your doctor already prescribed. It does not account for individual physiology, drug interactions, or clinical context. No output is medical advice. Always consult your physician before making any changes to your medication schedule.</div>
+        <div style="margin-top:8px;padding:6px 10px;border:1px solid #333;font-size:10px;color:#8a8a8a;font-family:'JetBrains Mono',monospace;line-height:1.5;">THIS TOOL VISUALIZES — IT DOES NOT PRESCRIBE. It mathematically models the decay of the medication schedule your doctor already prescribed. It does not account for individual physiology, drug interactions, or clinical context. No output is medical advice. Always consult your physician before making any changes to your medication schedule.</div>
       </div>
     </div>
 
@@ -179,7 +179,7 @@
 
       <div class="demand-section">
         <div class="demand-header">
-          <span class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.1em;">Activity Demand — click/drag to paint</span>
+          <span class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.1em;">Activity Demand — click/drag to paint</span>
           <div class="demand-presets">
             <button class="demand-preset-btn active" onclick="setDemandPreset('pd_typical')">PD TYPICAL</button>
             <button class="demand-preset-btn" onclick="setDemandPreset('flat')">FLAT</button>
@@ -203,7 +203,7 @@
         <button class="dose-btn" onclick="event.stopPropagation();loadSampleDay()" style="padding:3px 10px;font-size:10px;border-color:#f97316;color:#f97316;">SAMPLE DAY</button>
         <button class="dose-btn reset" onclick="event.stopPropagation();clearCalendarEvents()" style="padding:3px 10px;font-size:10px;">CLEAR</button>
       </div>
-      <div style="font-size:11px;color:#555;margin-bottom:10px;line-height:1.5;">In the real app, this reads your phone's calendar automatically. Here, add events to see how your day's activities shape the demand curve above.</div>
+      <div style="font-size:11px;color:#8a8a8a;margin-bottom:10px;line-height:1.5;">In the real app, this reads your phone's calendar automatically. Here, add events to see how your day's activities shape the demand curve above.</div>
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
         <input type="time" id="calEventTime" value="09:00" class="meal-time" style="width:85px;">
         <select id="calEventType" class="profile-select" style="width:auto;font-size:11px;padding:4px 8px;">
@@ -227,11 +227,11 @@
       <div id="calEventList"></div>
 
       <div style="border-top:1px solid #222;margin-top:14px;padding-top:12px;">
-        <span class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.1em;">Eating Windows — meals marked PROTEIN reduce levodopa absorption</span>
+        <span class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.1em;">Eating Windows — meals marked PROTEIN reduce levodopa absorption</span>
         <div style="margin-top:6px;">
           <div class="meal-row">
             <button class="meal-toggle" id="mealToggle0" onclick="toggleMealWindow(0)">&#10003;</button>
-            <span style="color:#555;">Meal 1</span>
+            <span style="color:#8a8a8a;">Meal 1</span>
             <input type="time" class="meal-time" id="mealStart0" value="11:00" onchange="updateMealWindows()">
             <select class="meal-dur" id="mealDur0" onchange="updateMealWindows()">
               <option value="30" selected>30m</option>
@@ -240,11 +240,11 @@
               <option value="120">2h</option>
             </select>
             <button class="meal-protein" id="mealProtein0" onclick="toggleMealProtein(0)" title="High-protein meal — enough protein to compete with levodopa for LNAA transport. Off does not mean zero protein, just below the clinically significant threshold (~10–15 g).">PROTEIN</button>
-            <span style="color:#444;font-size:10px;" id="mealRange0">11:00 AM – 11:30 AM</span>
+            <span style="color:#8a8a8a;font-size:10px;" id="mealRange0">11:00 AM – 11:30 AM</span>
           </div>
           <div class="meal-row">
             <button class="meal-toggle active" id="mealToggle1" onclick="toggleMealWindow(1)">&#10003;</button>
-            <span style="color:#555;">Meal 2</span>
+            <span style="color:#8a8a8a;">Meal 2</span>
             <input type="time" class="meal-time" id="mealStart1" value="17:00" onchange="updateMealWindows()">
             <select class="meal-dur" id="mealDur1" onchange="updateMealWindows()">
               <option value="30" selected>30m</option>
@@ -253,11 +253,11 @@
               <option value="120">2h</option>
             </select>
             <button class="meal-protein active" id="mealProtein1" onclick="toggleMealProtein(1)" title="High-protein meal — enough protein to compete with levodopa for LNAA transport. Off does not mean zero protein, just below the clinically significant threshold (~10–15 g).">PROTEIN</button>
-            <span style="color:#444;font-size:10px;" id="mealRange1">5:00 PM – 5:30 PM</span>
+            <span style="color:#8a8a8a;font-size:10px;" id="mealRange1">5:00 PM – 5:30 PM</span>
           </div>
           <div class="meal-row">
             <button class="meal-toggle active" id="mealToggle2" onclick="toggleMealWindow(2)">&#10003;</button>
-            <span style="color:#555;">Meal 3</span>
+            <span style="color:#8a8a8a;">Meal 3</span>
             <input type="time" class="meal-time" id="mealStart2" value="20:00" onchange="updateMealWindows()">
             <select class="meal-dur" id="mealDur2" onchange="updateMealWindows()">
               <option value="30" selected>30m</option>
@@ -266,7 +266,7 @@
               <option value="120">2h</option>
             </select>
             <button class="meal-protein active" id="mealProtein2" onclick="toggleMealProtein(2)" title="High-protein meal — enough protein to compete with levodopa for LNAA transport. Off does not mean zero protein, just below the clinically significant threshold (~10–15 g).">PROTEIN</button>
-            <span style="color:#444;font-size:10px;" id="mealRange2">8:00 PM – 8:30 PM</span>
+            <span style="color:#8a8a8a;font-size:10px;" id="mealRange2">8:00 PM – 8:30 PM</span>
           </div>
         </div>
       </div>
@@ -300,7 +300,7 @@
           LOW <span style="color:#a855f7;">0.20</span> mL/hr  &middot;  BASE <span style="color:#a855f7;">0.25</span>  &middot;  HIGH <span style="color:#a855f7;">0.30</span>  &middot;  EXTRA DOSE <span style="color:#a855f7;">0.10</span> mL  &middot;  PUMP CYCLE <span style="color:#a855f7;">~20 min</span>
         </div>
         Foslevodopa/foscarbidopa delivered subcutaneously via a wearable infusion pump in <strong style="color:#d1d5db;">discrete ~20-minute pulses</strong> — each cycle delivers a tiny SC bolus, summing to a near-flat baseline with visible saw-tooth oscillation at the 90-min systemic levodopa half-life. The chart shows the actual pulse pattern, not a smoothed line. <strong style="color:#d1d5db;">Protein meals still matter</strong>: even though SC delivery bypasses the gut, dietary LNAAs (leucine, isoleucine, valine, phenylalanine, tyrosine…) compete with levodopa at the LAT1 transporter on the blood-brain barrier. Plasma stays at the pulse-summed baseline, but <em>effective brain</em> levodopa dips during and after protein meals — many patients on continuous infusion still report slowing down at meal time. The chart shows this as a dip in the baseline during meals marked PROTEIN. Bolus doses you add (manual EXTRA DOSE on the pump) appear as larger Bateman peaks layered on top.
-        <div style="margin-top:8px;font-size:10px;color:#666;">
+        <div style="margin-top:8px;font-size:10px;color:#8a8a8a;">
           FDA approved Oct 2024 &middot;
           <a href="https://www.vyalev.com" target="_blank" rel="noopener" style="color:#a855f7;text-decoration:none;border-bottom:1px solid #5b2d8a;">vyalev.com</a> &middot;
           <a href="https://www.rxabbvie.com/pdf/vyalev_pi.pdf" target="_blank" rel="noopener" style="color:#a855f7;text-decoration:none;border-bottom:1px solid #5b2d8a;">prescribing info</a> &middot;
@@ -312,7 +312,7 @@
             <input type="range" id="bgBaselineSlider" min="10" max="90" value="55" step="1" oninput="updateBGBaseline()" class="pk-slider" style="flex:1;">
             <span id="bgBaselineVal" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#d1d5db;min-width:160px;text-align:right;">baseline <span style="color:#a855f7;">55%</span></span>
           </div>
-          <div style="font-size:10px;color:#666;margin-top:4px;line-height:1.5;">Personal calibration: where the SC infusion saw-tooth averages on the chart (y-axis units, same scale as everything else). Default 55% &mdash; drag lower if your morning routine peaks without dyskinesia suggest your real baseline is lower, higher if you feel close to dyskinesia on pump-only.</div>
+          <div style="font-size:10px;color:#8a8a8a;margin-top:4px;line-height:1.5;">Personal calibration: where the SC infusion saw-tooth averages on the chart (y-axis units, same scale as everything else). Default 55% &mdash; drag lower if your morning routine peaks without dyskinesia suggest your real baseline is lower, higher if you feel close to dyskinesia on pump-only.</div>
         </div>
         <div style="margin-top:10px;">
           <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#a855f7;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Personal BBB Factor &mdash; brain levodopa multiplier with food</div>
@@ -320,7 +320,7 @@
             <input type="range" id="bbbSlider" min="50" max="100" value="80" step="1" oninput="updateBBBFactor()" class="pk-slider" style="flex:1;">
             <span id="bbbVal" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#d1d5db;min-width:160px;text-align:right;">food <span style="color:#a855f7;">80%</span> &middot; protein <span style="color:#a855f7;">60%</span></span>
           </div>
-          <div style="font-size:10px;color:#666;margin-top:4px;line-height:1.5;">Set how much your effective brain levodopa drops during meals. Default 80% (mild 20% dip with any food). Protein meals automatically double the reduction (LNAAs from protein compete much more strongly than carbs or fat for LAT1 transport).</div>
+          <div style="font-size:10px;color:#8a8a8a;margin-top:4px;line-height:1.5;">Set how much your effective brain levodopa drops during meals. Default 80% (mild 20% dip with any food). Protein meals automatically double the reduction (LNAAs from protein compete much more strongly than carbs or fat for LAT1 transport).</div>
         </div>
         </div>
       </details>
@@ -347,7 +347,7 @@
         <button class="optimize-btn" onclick="optimizeSchedule()">AUTO</button>
         <button class="dose-btn reset" onclick="resetAll()">RESET</button>
         <span class="ctrl-divider"></span>
-        <span class="mono" style="font-size:11px;color:#555;">DYSKINESIA TOLERANCE</span>
+        <span class="mono" style="font-size:11px;color:#8a8a8a;">DYSKINESIA TOLERANCE</span>
         <select id="dkSelect" class="profile-select" style="width:auto;color:#f97316;border-color:#333;" onchange="updateDKSlider()">
           <option value="0">None — hard limit (0%)</option>
           <option value="1" selected>Low — avoid (5%)</option>
@@ -359,7 +359,7 @@
     </div>
 
     <div style="border-top:1px solid #1a1a1a;margin-top:10px;padding:10px 20px 0;">
-      <span class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.1em;">Dose Log</span>
+      <span class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.1em;">Dose Log</span>
     </div>
     <div class="dose-log" id="doseLog"></div>
 
@@ -687,7 +687,7 @@ const activityDemand = {
   social:           { demand: 0.70, label: 'Social / Dinner',  color: '#a855f7' },
   work:             { demand: 0.65, label: 'Work / Meeting',   color: '#3b82f6' },
   meal:             { demand: 0.55, label: 'Meal',             color: '#eab308' },
-  rest:             { demand: 0.15, label: 'Rest / Nap',       color: '#555555' },
+  rest:             { demand: 0.15, label: 'Rest / Nap',       color: '#8a8a8a' },
 };
 
 let calendarEvents = []; // { timeMin (chart-relative), durationMin, type }
@@ -759,7 +759,7 @@ function generateDemandFromCalendar() {
 function renderCalendarEvents() {
   const el = document.getElementById('calEventList');
   if (calendarEvents.length === 0) {
-    el.innerHTML = '<div style="font-size:10px;color:#444;font-family:\'JetBrains Mono\',monospace;padding:4px 0;">No events — click + ADD EVENT or SAMPLE DAY to start</div>';
+    el.innerHTML = '<div style="font-size:10px;color:#8a8a8a;font-family:\'JetBrains Mono\',monospace;padding:4px 0;">No events — click + ADD EVENT or SAMPLE DAY to start</div>';
     return;
   }
   el.innerHTML = calendarEvents.map((ev, i) => {
@@ -776,7 +776,7 @@ function renderCalendarEvents() {
     return `<div class="cal-event">
       <div class="cal-dot" style="background:${info.color}"></div>
       ${time} · ${durLabel} · ${info.label}
-      <span style="color:#444;font-size:10px;">(demand ${Math.round(info.demand * 100)}%)</span>
+      <span style="color:#8a8a8a;font-size:10px;">(demand ${Math.round(info.demand * 100)}%)</span>
       <span class="cal-remove" onclick="removeCalendarEvent(${i})">remove</span>
     </div>`;
   }).join('');
@@ -1156,7 +1156,7 @@ function drawChart() {
     const clockHr = (CHART_START_HOUR + hr) % 24;
     const ampm = clockHr < 12 ? 'a' : 'p';
     const display = clockHr === 0 ? '12a' : clockHr <= 12 ? clockHr + ampm : (clockHr - 12) + ampm;
-    ctx.fillStyle = '#666';
+    ctx.fillStyle = '#8a8a8a';
     ctx.font = '11px "JetBrains Mono", monospace';
     ctx.textAlign = hr === 0 ? 'left' : hr === WINDOW_HOURS ? 'right' : 'center';
     ctx.fillText(display, x, a.y + a.h + 20);
@@ -1256,10 +1256,10 @@ function drawChart() {
     // baseline draws even with no manual doses added.
     ctx.font = '14px Inter, -apple-system, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#444';
+    ctx.fillStyle = '#8a8a8a';
     ctx.fillText('Add doses to see pharmacokinetic curves', a.x + a.w / 2, a.y + a.h / 2 - 10);
     ctx.font = '11px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#333';
+    ctx.fillStyle = '#8a8a8a';
     ctx.fillText('Click chart to set time, then add doses', a.x + a.w / 2, a.y + a.h / 2 + 12);
     updateStats();
     return;
@@ -1465,7 +1465,7 @@ function updateStats() {
   // so only the no-dose AND no-pump case is empty.
   if (doses.length === 0 && !vyalevActive) {
     document.getElementById('statLevel').textContent = '0%';
-    document.getElementById('statLevel').style.color = '#666';
+    document.getElementById('statLevel').style.color = '#8a8a8a';
     document.getElementById('statTIR').textContent = '—';
     document.getElementById('statNext').textContent = '—';
     return;
@@ -2126,7 +2126,7 @@ function drawDemandBar() {
   // Label
   dctx.font = '8px "JetBrains Mono", monospace';
   dctx.textAlign = 'left';
-  dctx.fillStyle = '#444';
+  dctx.fillStyle = '#8a8a8a';
   dctx.fillText('REST', 4, barH - 3);
   dctx.textAlign = 'right';
   dctx.fillText('HIGH', w - 4, 10);
@@ -2208,106 +2208,106 @@ document.fonts.ready.then(() => {
       <div style="padding:0 20px;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
             <span style="font-size:22px;font-weight:700;color:#a855f7;">Glass Box</span>
-            <span class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;">// what the AI reads</span>
+            <span class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;">// what the AI reads</span>
         </div>
-        <p style="font-size:13px;color:#666;margin-bottom:16px;line-height:1.6;">
+        <p style="font-size:13px;color:#8a8a8a;margin-bottom:16px;line-height:1.6;">
             No black box. Every paper and data source behind the pharmacokinetic model is listed here. You see what the math sees — nothing hidden, nothing invented. The source code will be released for independent review.
         </p>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
             <div style="display:flex;align-items:baseline;gap:8px;font-size:12px;">
                 <span class="mono" style="color:#a855f7;">ANCHORED</span>
-                <span style="color:#555;">The PK model is pinned to published pharmacokinetic parameters — not a drifting LLM. The math cannot silently change between updates.</span>
+                <span style="color:#8a8a8a;">The PK model is pinned to published pharmacokinetic parameters — not a drifting LLM. The math cannot silently change between updates.</span>
             </div>
             <div style="display:flex;align-items:baseline;gap:8px;font-size:12px;">
                 <span class="mono" style="color:#a855f7;">ON-DEVICE</span>
-                <span style="color:#555;">The PK model runs on your phone. No cloud. No server. All computation is local.</span>
+                <span style="color:#8a8a8a;">The PK model runs on your phone. No cloud. No server. All computation is local.</span>
             </div>
             <div style="display:flex;align-items:baseline;gap:8px;font-size:12px;">
                 <span class="mono" style="color:#a855f7;">LOCAL</span>
-                <span style="color:#555;">Your dose logs and subjective reports stay on your phone by default. Become part of the solution beyond your own case: opt in to share anonymized, aggregated patterns with researchers &mdash; never your identity, never automatic, never without consent. <a href="glass-box/data.html" style="color:#a855f7;text-decoration:none;border-bottom:1px solid #333;">See exactly what gets shared &rarr;</a></span>
+                <span style="color:#8a8a8a;">Your dose logs and subjective reports stay on your phone by default. Become part of the solution beyond your own case: opt in to share anonymized, aggregated patterns with researchers &mdash; never your identity, never automatic, never without consent. <a href="glass-box/data.html" style="color:#a855f7;text-decoration:none;border-bottom:1px solid #333;">See exactly what gets shared &rarr;</a></span>
             </div>
             <div style="display:flex;align-items:baseline;gap:8px;font-size:12px;">
                 <span class="mono" style="color:#a855f7;">TRACEABLE</span>
-                <span style="color:#555;">Every parameter in the Bateman equation traces to a published source below. If it is not in the Glass Box, the model will not use it.</span>
+                <span style="color:#8a8a8a;">Every parameter in the Bateman equation traces to a published source below. If it is not in the Glass Box, the model will not use it.</span>
             </div>
         </div>
 
-        <div class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Pharmacokinetic Model Sources</div>
+        <div class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Pharmacokinetic Model Sources</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">01</span>
                 <a href="https://doi.org/10.1097/00002826-198403000-00002" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Pharmacokinetics of levodopa</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Nutt &amp; Fellman — Clinical Neuropharmacology, 1984</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Nutt &amp; Fellman — Clinical Neuropharmacology, 1984</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">02</span>
                 <a href="https://doi.org/10.1016/S1474-4422(13)70025-5" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Extended-release carbidopa-levodopa (IPX066) vs immediate-release in Parkinson's disease: a phase 3 randomised, double-blind trial</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Hauser et al. — Lancet Neurology, 2013</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Hauser et al. — Lancet Neurology, 2013</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">03</span>
                 <a href="https://doi.org/10.1016/S1474-4422(06)70521-X" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Continuous dopamine-receptor treatment of Parkinson's disease: scientific rationale and clinical implications</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Olanow et al. — The Lancet Neurology, 2006</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Olanow et al. — The Lancet Neurology, 2006</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">04</span>
                 <a href="https://pubmed.ncbi.nlm.nih.gov/28719359/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Levodopa in Parkinson's disease: a review of population pharmacokinetic/pharmacodynamic analysis</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Clinical Pharmacokinetics, 2017</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Clinical Pharmacokinetics, 2017</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">05</span>
                 <a href="https://pubmed.ncbi.nlm.nih.gov/2685649/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Pharmacokinetics and bioavailability of controlled-release carbidopa-levodopa: a summary of human studies</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Yeh et al. — Neurology, 1989</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Yeh et al. — Neurology, 1989</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">06</span>
                 <a href="https://pubmed.ncbi.nlm.nih.gov/3427559/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Influence of meal ingestion time on pharmacokinetics of orally administered levodopa in parkinsonian patients</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Baruzzi et al. — Clinical Neuropharmacology, 1987</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Baruzzi et al. — Clinical Neuropharmacology, 1987</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">07</span>
                 <a href="https://www.rxabbvie.com/pdf/vyalev_pi.pdf" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">VYALEV (foslevodopa/foscarbidopa) — Full Prescribing Information</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">AbbVie — FDA approved Oct 2024</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">AbbVie — FDA approved Oct 2024</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">08</span>
                 <a href="https://www.rxabbvie.com/pdf/vyalev_medguide.pdf" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">VYALEV — Medication Guide (patient-facing)</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">AbbVie</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">AbbVie</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">09</span>
                 <a href="https://www.vyalev.com" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">vyalev.com — Product information &amp; Vyafuser pump usage</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">AbbVie</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">AbbVie</span>
             </div>
         </div>
 
-        <div class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Clinical Framework</div>
+        <div class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Clinical Framework</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">10</span>
                 <a href="https://doi.org/10.1002/mds.27390" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Low-fat versus ketogenic diet in Parkinson's disease: A pilot randomized controlled trial</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Phillips et al. — Movement Disorders, 2018</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Phillips et al. — Movement Disorders, 2018</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">11</span>
                 <a href="https://doi.org/10.1159/000300647" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">When do levodopa motor fluctuations first appear in Parkinson's disease?</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Stocchi, Jenner &amp; Obeso — European Neurology, 2010</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Stocchi, Jenner &amp; Obeso — European Neurology, 2010</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">12</span>
                 <a href="https://doi.org/10.1007/s40265-016-0566-3" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Drug-induced dyskinesia, part 1: treatment of levodopa-induced dyskinesia</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Vijayakumar &amp; Jankovic — Drugs, 2016</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Vijayakumar &amp; Jankovic — Drugs, 2016</span>
             </div>
             <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">13</span>
                 <a href="https://en.wikipedia.org/wiki/Bateman_equation" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Bateman, H. — The solution of a system of differential equations occurring in the theory of radioactive transformations</a>
-                <span style="color:#555;margin-left:8px;white-space:nowrap;">Proc. Cambridge Phil. Soc., 1910</span>
+                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Proc. Cambridge Phil. Soc., 1910</span>
             </div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
-            <div class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:4px;">Simulation Parameters Derived From</div>
-            <div style="font-size:11px;color:#555;line-height:1.6;">
+            <div class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:4px;">Simulation Parameters Derived From</div>
+            <div style="font-size:11px;color:#8a8a8a;line-height:1.6;">
                 <span style="color:#888;">Levodopa IR:</span> t½ 90 min, Tmax 30-60 min, F=99% — from FDA prescribing label + Nutt &amp; Fellman (1984)<br>
                 <span style="color:#888;">Levodopa CR:</span> t½ 90 min, Tmax 120 min, F=71% — from FDA prescribing label + Yeh et al. (1989)<br>
                 <span style="color:#888;">Levodopa ER (dual-phase):</span> 60% fast / 40% slow, Tmax 1h/4h — from Hauser et al. (2013) + FDA label<br>
@@ -2316,7 +2316,7 @@ document.fonts.ready.then(() => {
             </div>
         </div>
 
-        <div style="border:1px solid #222;padding:12px 14px;font-size:11px;color:#555;line-height:1.6;" class="mono">
+        <div style="border:1px solid #222;padding:12px 14px;font-size:11px;color:#8a8a8a;line-height:1.6;" class="mono">
             <span style="color:#a855f7;">GLASS_BOX_POLICY:</span> Every parameter in this simulation traces to a published pharmacokinetic source. The Bateman equation is the standard one-compartment oral absorption model used in clinical pharmacology. No proprietary algorithms. No hidden tuning. No synthetic data.
         </div>
       </div>
@@ -2324,8 +2324,8 @@ document.fonts.ready.then(() => {
 </div>
 
 <footer style="padding:40px 0;text-align:center;border-top:1px solid #222;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#444;text-transform:uppercase;letter-spacing:0.3em;margin-bottom:8px;">Identity // halfmarble</div>
-    <p style="font-size:14px;color:#555;">Small software, built to last, by two people who use it.</p>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.3em;margin-bottom:8px;">Identity // halfmarble</div>
+    <p style="font-size:14px;color:#8a8a8a;">Small software, built to last, by two people who use it.</p>
 </footer>
 
 

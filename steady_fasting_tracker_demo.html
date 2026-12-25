@@ -29,7 +29,7 @@
   .chart-section { background: #111111; border: 1px solid #222; border-radius: 0; padding: 20px 0; margin-bottom: 28px; }
   .chart-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 20px; margin-bottom: 16px; }
   .chart-title { font-size: 18px; font-weight: 700; color: #fff; }
-  .chart-subtitle { font-size: 12px; color: #555; margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+  .chart-subtitle { font-size: 12px; color: #8a8a8a; margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
 
   .chart-canvas-wrap { position: relative; width: 100%; height: 395px; }
   @media (orientation: landscape) and (max-height: 500px) { .chart-canvas-wrap { height: 320px; } }
@@ -40,7 +40,7 @@
   .chart-legend { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 0; }
   .legend-item { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: #888; cursor: pointer; transition: opacity 0.2s; user-select: none; font-family: 'JetBrains Mono', monospace; }
   .legend-name { min-width: 130px; max-width: 130px; display: inline-block; }
-  .legend-note { color: #555; font-style: italic; margin-left: -25px; }
+  .legend-note { color: #8a8a8a; font-style: italic; margin-left: -25px; }
   .legend-item.dimmed { opacity: 0.25; }
   .legend-line { width: 20px; height: 3px; border-radius: 2px; }
 
@@ -55,7 +55,7 @@
   .hour-slider:focus-visible { outline: 2px solid #eab308; outline-offset: 4px; }
   .hour-info { display: flex; align-items: baseline; gap: 10px; height: 28px; overflow: hidden; justify-content: center; }
   .hour-value { font-size: 18px; font-weight: 700; color: #eab308; font-family: 'JetBrains Mono', monospace; }
-  .hour-stage { font-size: 11px; color: #666; font-family: 'JetBrains Mono', monospace; }
+  .hour-stage { font-size: 11px; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; }
 
   /* Tier toggles */
   .tier-toggles { display: flex; flex-direction: column; gap: 6px; padding: 12px 0 8px; }
@@ -64,9 +64,9 @@
   .tier-btn.inactive { opacity: 0.3; }
   .tier-btn[data-tier="tier1"] { border-color: #fff; color: #fff; background: rgba(255,255,255,0.08); }
   .tier-btn[data-tier="tier1"].active { background: rgba(255,255,255,0.15); }
-  .tier-btn[data-tier="tier2"] { border-color: #888; color: #888; background: rgba(255,255,255,0.03); }
+  .tier-btn[data-tier="tier2"] { border-color: #888; color: #9a9a9a; background: rgba(255,255,255,0.03); }
   .tier-btn[data-tier="tier2"].active { background: rgba(255,255,255,0.08); }
-  .tier-btn[data-tier="tier3"] { border-color: #555; color: #555; background: rgba(255,255,255,0.01); }
+  .tier-btn[data-tier="tier3"] { border-color: #555; color: #8a8a8a; background: rgba(255,255,255,0.01); }
   .tier-btn[data-tier="tier3"].active { background: rgba(255,255,255,0.04); }
 
   /* Play / Pause */
@@ -83,7 +83,7 @@
 
   /* Threshold lines legend */
   .threshold-legend { display: flex; flex-direction: column; gap: 6px; padding: 12px 20px 0; }
-  .threshold-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #666; font-family: 'JetBrains Mono', monospace; }
+  .threshold-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; }
 
 
 </style>
@@ -92,12 +92,12 @@
 
 <div style="max-width:1200px;margin:0 auto;padding:16px 20px 0;">
   <div style="display:flex;justify-content:space-between;align-items:center;">
-    <a href="index.html" style="font-size:12px;color:#666;text-decoration:none;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;border-bottom:1px solid transparent;" onmouseenter="this.style.borderColor='#eab308'" onmouseleave="this.style.borderColor='transparent'">&larr; BACK</a>
+    <a href="index.html" style="font-size:12px;color:#8a8a8a;text-decoration:none;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;border-bottom:1px solid transparent;" onmouseenter="this.style.borderColor='#eab308'" onmouseleave="this.style.borderColor='transparent'">&larr; BACK</a>
     <a href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
       <img src="assets/logo/logo.png" alt="halfmarble" style="width:22px;height:22px;filter:brightness(0) invert(1);opacity:0.7;">
-      <span style="font-size:11px;color:#666;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;">halfmarble</span>
+      <span style="font-size:11px;color:#8a8a8a;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;">halfmarble</span>
     </a>
-    <span style="font-size:12px;color:#444;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;">02 // AI</span>
+    <span style="font-size:12px;color:#8a8a8a;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.3em;">02 // AI</span>
   </div>
 </div>
 <div class="container">
@@ -125,12 +125,12 @@
           <div class="hour-slider-wrap">
             <input type="range" class="hour-slider" id="hourSlider" min="0" max="120" value="72" aria-label="Hours into the fast" oninput="updatePosition()">
             <div style="display:flex;justify-content:space-between;padding:2px 2px 0;">
-              <span style="font-size:9px;color:#444">0h</span>
-              <span style="font-size:9px;color:#444">24h</span>
-              <span style="font-size:9px;color:#444">48h</span>
-              <span style="font-size:9px;color:#444">72h</span>
-              <span style="font-size:9px;color:#444">96h</span>
-              <span style="font-size:9px;color:#444">120h</span>
+              <span style="font-size:9px;color:#8a8a8a">0h</span>
+              <span style="font-size:9px;color:#8a8a8a">24h</span>
+              <span style="font-size:9px;color:#8a8a8a">48h</span>
+              <span style="font-size:9px;color:#8a8a8a">72h</span>
+              <span style="font-size:9px;color:#8a8a8a">96h</span>
+              <span style="font-size:9px;color:#8a8a8a">120h</span>
             </div>
           </div>
           <button type="button" class="play-btn" id="playBtn">Play</button>
@@ -339,7 +339,7 @@ function drawChart() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = '#444';
+    ctx.fillStyle = '#8a8a8a';
     ctx.fillText(hr + 'h', x, a.y + a.h + 20);
   });
 
@@ -591,15 +591,15 @@ function updatePosition() {
 
   document.getElementById('hourValue').textContent = val + 'h';
 
-  let stage = 'Not fasting', stageColor = '#666', hourColor = '#666';
+  let stage = 'Not fasting', stageColor = '#8a8a8a', hourColor = '#8a8a8a';
   if (val >= 100) { stage = 'DANGER ZONE — medical refeeding required'; stageColor = '#ef4444'; hourColor = '#ef4444'; }
   else if (val >= 72) { stage = 'Diminishing returns — core benefits plateauing'; stageColor = '#f59e0b'; hourColor = '#f59e0b'; }
   else if (val >= 48) { stage = 'Deep autophagy — modeled peak zone'; stageColor = '#22c55e'; hourColor = '#22c55e'; }
   else if (val >= 24) { stage = 'Peak-activity window — autophagy active'; stageColor = '#22c55e'; hourColor = '#22c55e'; }
   else if (val >= 16) { stage = 'Ketosis onset'; stageColor = '#888'; hourColor = '#aaa'; }
   else if (val >= 12) { stage = 'Fat burning'; stageColor = '#888'; hourColor = '#aaa'; }
-  else if (val >= 4) { stage = 'Early fasting'; stageColor = '#666'; hourColor = '#888'; }
-  else if (val > 0) { stage = 'Fed state'; stageColor = '#555'; hourColor = '#666'; }
+  else if (val >= 4) { stage = 'Early fasting'; stageColor = '#8a8a8a'; hourColor = '#888'; }
+  else if (val > 0) { stage = 'Fed state'; stageColor = '#8a8a8a'; hourColor = '#8a8a8a'; }
 
   document.getElementById('hourStage').textContent = stage;
   document.getElementById('hourValue').style.color = hourColor;
@@ -615,8 +615,8 @@ function buildLegend() {
 
   const tiers = [
     { id: 'tier1', label: 'Core', labelColor: '#ccc' },
-    { id: 'tier2', label: 'Supporting', labelColor: '#666' },
-    { id: 'tier3', label: 'Secondary', labelColor: '#444' },
+    { id: 'tier2', label: 'Supporting', labelColor: '#8a8a8a' },
+    { id: 'tier3', label: 'Secondary', labelColor: '#8a8a8a' },
   ];
 
   tiers.forEach(tier => {
@@ -662,7 +662,7 @@ function sourceLinks(b) {
     return s.doi
       ? `<a href="https://doi.org/${s.doi}" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">${label}</a>`
       : label;
-  }).join('<span style="color:#444;margin:0 6px;">&middot;</span>');
+  }).join('<span style="color:#8a8a8a;margin:0 6px;">&middot;</span>');
 }
 
 function buildSources() {
@@ -730,156 +730,156 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <div style="padding:0 20px;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
             <span style="font-size:22px;font-weight:700;color:#eab308;">Glass Box</span>
-            <span class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;">// the corpus behind the app's AI</span>
+            <span class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;">// the corpus behind the app's AI</span>
         </div>
-        <p style="font-size:13px;color:#666;margin-bottom:16px;line-height:1.6;">
+        <p style="font-size:13px;color:#8a8a8a;margin-bottom:16px;line-height:1.6;">
             No black box. Every paper the model draws on is listed here — you see exactly what the app's on-device AI will read, nothing hidden. This page is a static visualizer; the on-device AI ships with the SteadyFastingTracker app, pinned to this corpus. The source code will be released for independent review.
         </p>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
             <div style="display:flex;align-items:baseline;gap:8px;font-size:12px;">
                 <span class="mono" style="color:#ca8a04;">ANCHORED</span>
-                <span style="color:#555;">The app's AI is pinned to static, versioned data — not a drifting LLM. The science cannot silently change between updates.</span>
+                <span style="color:#8a8a8a;">The app's AI is pinned to static, versioned data — not a drifting LLM. The science cannot silently change between updates.</span>
             </div>
             <div style="display:flex;align-items:baseline;gap:8px;font-size:12px;">
                 <span class="mono" style="color:#ca8a04;">ON-DEVICE</span>
-                <span style="color:#555;">In the SteadyFastingTracker app, the AI model runs on your phone — no cloud, no server, all inference local.</span>
+                <span style="color:#8a8a8a;">In the SteadyFastingTracker app, the AI model runs on your phone — no cloud, no server, all inference local.</span>
             </div>
             <div style="display:flex;align-items:baseline;gap:8px;font-size:12px;">
                 <span class="mono" style="color:#ca8a04;">LOCAL</span>
-                <span style="color:#555;">Your data stays on your phone by default. Become part of the solution beyond your own case: opt in to share anonymized, aggregated patterns with researchers &mdash; never your identity, never automatic, never without consent. <a href="glass-box/data.html" style="color:#ca8a04;text-decoration:none;border-bottom:1px solid #333;">See exactly what gets shared &rarr;</a></span>
+                <span style="color:#8a8a8a;">Your data stays on your phone by default. Become part of the solution beyond your own case: opt in to share anonymized, aggregated patterns with researchers &mdash; never your identity, never automatic, never without consent. <a href="glass-box/data.html" style="color:#ca8a04;text-decoration:none;border-bottom:1px solid #333;">See exactly what gets shared &rarr;</a></span>
             </div>
             <div style="display:flex;align-items:baseline;gap:8px;font-size:12px;">
                 <span class="mono" style="color:#ca8a04;">TRACEABLE</span>
-                <span style="color:#555;">Every claim the app's AI makes will cite a specific paper below. If it is not in the Glass Box, the AI will not say it.</span>
+                <span style="color:#8a8a8a;">Every claim the app's AI makes will cite a specific paper below. If it is not in the Glass Box, the AI will not say it.</span>
             </div>
         </div>
 
-        <div class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:4px;">Behind each curve</div>
-        <p style="font-size:12px;color:#555;margin-bottom:10px;line-height:1.5;">Each curve in the chart above, with the paper it rests on. Every one was checked against CrossRef and links to its DOI.</p>
+        <div class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:4px;">Behind each curve</div>
+        <p style="font-size:12px;color:#8a8a8a;margin-bottom:10px;line-height:1.5;">Each curve in the chart above, with the paper it rests on. Every one was checked against CrossRef and links to its DOI.</p>
         <div id="curveSources" style="display:flex;flex-direction:column;margin-bottom:24px;"></div>
 
-        <div class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Foundational Papers</div>
+        <div class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Foundational Papers</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">01</span>
                 <a href="https://doi.org/10.1002/mds.27390" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Low-fat versus ketogenic diet in Parkinson's disease: A pilot randomized controlled trial</a>
-                <span style="color:#555;margin-left:8px;">Phillips et al. — Movement Disorders, 2018</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Phillips et al. — Movement Disorders, 2018</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">02</span>
                 <a href="https://doi.org/10.1038/s41422-025-01203-7" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Mitophagy in the pathogenesis and management of disease</a>
-                <span style="color:#555;margin-left:8px;">Cell Research, 2026</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Cell Research, 2026</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">03</span>
                 <a href="https://doi.org/10.3389/fcell.2025.1518991" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Canonical and noncanonical autophagy: involvement in Parkinson's disease</a>
-                <span style="color:#555;margin-left:8px;">Frontiers in Cell and Developmental Biology, 2025</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Frontiers in Cell and Developmental Biology, 2025</span>
             </div>
         </div>
 
-        <div class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Supplementary Research</div>
+        <div class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Supplementary Research</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">04</span>
                 <a href="https://doi.org/10.1172/JCI194745" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">The promise of GLP-1 receptor agonists for neurodegenerative diseases</a>
-                <span style="color:#555;margin-left:8px;">Journal of Clinical Investigation</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Journal of Clinical Investigation</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">05</span>
                 <a href="https://doi.org/10.1073/pnas.2421886122" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Autophagic stress activates distinct compensatory secretory pathways in neurons</a>
-                <span style="color:#555;margin-left:8px;">Palumbos et al. — PNAS, 2025</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Palumbos et al. — PNAS, 2025</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">06</span>
                 <a href="https://doi.org/10.1111/cns.70503" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Autophagy and Cellular Senescence in Alzheimer's Disease: Key Drivers of Neurodegeneration</a>
-                <span style="color:#555;margin-left:8px;">CNS Neuroscience &amp; Therapeutics, 2025</span>
+                <span style="color:#8a8a8a;margin-left:8px;">CNS Neuroscience &amp; Therapeutics, 2025</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">07</span>
                 <a href="https://doi.org/10.1016/j.ceb.2015.04.016" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Secretory autophagy</a>
-                <span style="color:#555;margin-left:8px;">Current Opinion in Cell Biology, 2015</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Current Opinion in Cell Biology, 2015</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">08</span>
                 <a href="https://doi.org/10.1172/JCI73945" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Immunologic manifestations of autophagy</a>
-                <span style="color:#555;margin-left:8px;">Journal of Clinical Investigation</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Journal of Clinical Investigation</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">09</span>
                 <a href="https://doi.org/10.1242/jcs.163758" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Precision autophagy directed by receptor regulators — emerging examples within the TRIM family</a>
-                <span style="color:#555;margin-left:8px;">Kimura, Mandell &amp; Deretic — Journal of Cell Science, 2016</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Kimura, Mandell &amp; Deretic — Journal of Cell Science, 2016</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">10</span>
                 <a href="https://doi.org/10.1084/jem.20150956" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Therapeutic targeting of autophagy in neurodegenerative and infectious diseases</a>
-                <span style="color:#555;margin-left:8px;">Rubinsztein, Bento &amp; Deretic — Journal of Experimental Medicine, 2015</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Rubinsztein, Bento &amp; Deretic — Journal of Experimental Medicine, 2015</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">11</span>
                 <a href="https://doi.org/10.1038/s41467-022-32718-x" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Mapping autophagosome contents identifies interleukin-7 receptor-α as a key cargo modulating CD4+ T cell proliferation</a>
-                <span style="color:#555;margin-left:8px;">Nature Communications, 2022</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Nature Communications, 2022</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">12</span>
                 <a href="https://doi.org/10.3390/life13040957" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Gut Microbiota in Autophagy Regulation: New Therapeutic Perspective in Neurodegeneration</a>
-                <span style="color:#555;margin-left:8px;">Life, 2023</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Life, 2023</span>
             </div>
             <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#ca8a04;margin-right:10px;min-width:20px;" class="mono">13</span>
                 <a href="https://doi.org/10.3389/fmed.2025.1666909" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Global trends and perspectives in mitophagy on neurodegenerative diseases: a scientometric analysis over 20 years</a>
-                <span style="color:#555;margin-left:8px;">Frontiers in Medicine, 2025</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Frontiers in Medicine, 2025</span>
             </div>
         </div>
 
         <div style="border-top:1px solid #222;margin-top:28px;padding-top:24px;">
-            <div class="mono" style="font-size:10px;color:#555;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:4px;">Extended bibliography</div>
-            <p style="font-size:12px;color:#555;margin-bottom:6px;line-height:1.5;">The primary sources behind the fasting, autophagy, and brain-energy science above. Every entry here resolves to a verified peer-reviewed record (checked against CrossRef) or, where noted, a published book.</p>
+            <div class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:4px;">Extended bibliography</div>
+            <p style="font-size:12px;color:#8a8a8a;margin-bottom:6px;line-height:1.5;">The primary sources behind the fasting, autophagy, and brain-energy science above. Every entry here resolves to a verified peer-reviewed record (checked against CrossRef) or, where noted, a published book.</p>
 
             <div class="mono" style="font-size:10px;color:#ca8a04;text-transform:uppercase;letter-spacing:0.2em;margin:18px 0 10px;">Autophagy &amp; cellular renewal</div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/0014-5793(93)80398-E" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Tsukada &amp; Ohsumi &mdash; Isolation and characterization of autophagy-defective mutants of <em>S.&nbsp;cerevisiae</em>.</a><span style="color:#555;margin-left:8px;">FEBS Letters, 1993</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1038/nrm2708" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Nakatogawa, Suzuki, Kamada &amp; Ohsumi &mdash; Dynamics and diversity in autophagy mechanisms: lessons from yeast.</a><span style="color:#555;margin-left:8px;">Nature Reviews Mol. Cell Biol., 2009</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1038/cr.2013.169" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Ohsumi &mdash; Historical landmarks of autophagy research.</a><span style="color:#555;margin-left:8px;">Cell Research, 2014</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1126/science.1101738" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Cuervo et al. &mdash; Impaired degradation of mutant &alpha;-synuclein by chaperone-mediated autophagy.</a><span style="color:#555;margin-left:8px;">Science, 2004</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1038/s41580-018-0001-6" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Kaushik &amp; Cuervo &mdash; The coming of age of chaperone-mediated autophagy.</a><span style="color:#555;margin-left:8px;">Nature Reviews Mol. Cell Biol., 2018</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.gde.2014.04.003" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Schneider &amp; Cuervo &mdash; Autophagy and human disease: emerging themes.</a><span style="color:#555;margin-left:8px;">Current Opinion in Genetics &amp; Development, 2014</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cell.2013.05.039" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">L&oacute;pez-Ot&iacute;n, Blasco, Partridge, Serrano &amp; Kroemer &mdash; The hallmarks of aging.</a><span style="color:#555;margin-left:8px;">Cell, 2013</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cell.2011.07.030" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Rubinsztein, Mari&ntilde;o &amp; Kroemer &mdash; Autophagy and aging.</a><span style="color:#555;margin-left:8px;">Cell, 2011</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1126/science.aan2788" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Madeo, Eisenberg, Pietrocola &amp; Kroemer &mdash; Spermidine in health and disease.</a><span style="color:#555;margin-left:8px;">Science, 2018</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.15252/embj.201490784" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Galluzzi et al. &mdash; Autophagy in malignant transformation and cancer progression.</a><span style="color:#555;margin-left:8px;">EMBO Journal, 2015</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/0014-5793(93)80398-E" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Tsukada &amp; Ohsumi &mdash; Isolation and characterization of autophagy-defective mutants of <em>S.&nbsp;cerevisiae</em>.</a><span style="color:#8a8a8a;margin-left:8px;">FEBS Letters, 1993</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1038/nrm2708" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Nakatogawa, Suzuki, Kamada &amp; Ohsumi &mdash; Dynamics and diversity in autophagy mechanisms: lessons from yeast.</a><span style="color:#8a8a8a;margin-left:8px;">Nature Reviews Mol. Cell Biol., 2009</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1038/cr.2013.169" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Ohsumi &mdash; Historical landmarks of autophagy research.</a><span style="color:#8a8a8a;margin-left:8px;">Cell Research, 2014</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1126/science.1101738" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Cuervo et al. &mdash; Impaired degradation of mutant &alpha;-synuclein by chaperone-mediated autophagy.</a><span style="color:#8a8a8a;margin-left:8px;">Science, 2004</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1038/s41580-018-0001-6" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Kaushik &amp; Cuervo &mdash; The coming of age of chaperone-mediated autophagy.</a><span style="color:#8a8a8a;margin-left:8px;">Nature Reviews Mol. Cell Biol., 2018</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.gde.2014.04.003" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Schneider &amp; Cuervo &mdash; Autophagy and human disease: emerging themes.</a><span style="color:#8a8a8a;margin-left:8px;">Current Opinion in Genetics &amp; Development, 2014</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cell.2013.05.039" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">L&oacute;pez-Ot&iacute;n, Blasco, Partridge, Serrano &amp; Kroemer &mdash; The hallmarks of aging.</a><span style="color:#8a8a8a;margin-left:8px;">Cell, 2013</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cell.2011.07.030" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Rubinsztein, Mari&ntilde;o &amp; Kroemer &mdash; Autophagy and aging.</a><span style="color:#8a8a8a;margin-left:8px;">Cell, 2011</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1126/science.aan2788" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Madeo, Eisenberg, Pietrocola &amp; Kroemer &mdash; Spermidine in health and disease.</a><span style="color:#8a8a8a;margin-left:8px;">Science, 2018</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.15252/embj.201490784" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Galluzzi et al. &mdash; Autophagy in malignant transformation and cancer progression.</a><span style="color:#8a8a8a;margin-left:8px;">EMBO Journal, 2015</span></div>
             <div class="mono" style="font-size:10px;color:#ca8a04;text-transform:uppercase;letter-spacing:0.2em;margin:18px 0 10px;">Fasting, metabolism &amp; longevity</div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2012.04.019" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Hatori, Panda et al. &mdash; Time-restricted feeding without reducing caloric intake prevents metabolic diseases in mice fed a high-fat diet.</a><span style="color:#555;margin-left:8px;">Cell Metabolism, 2012</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2014.11.001" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Chaix, Zarrinpar, Miu &amp; Panda &mdash; Time-restricted feeding is a preventative and therapeutic intervention against diverse nutritional challenges.</a><span style="color:#555;margin-left:8px;">Cell Metabolism, 2014</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2014.11.008" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Zarrinpar, Chaix, Yooseph &amp; Panda &mdash; Diet and feeding pattern affect the diurnal dynamics of the gut microbiome.</a><span style="color:#555;margin-left:8px;">Cell Metabolism, 2014</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2019.11.004" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Wilkinson, Manoogian, Panda et al. &mdash; Ten-hour time-restricted eating reduces weight, blood pressure, and atherogenic lipids in patients with metabolic syndrome.</a><span style="color:#555;margin-left:8px;">Cell Metabolism, 2020</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1073/pnas.1035720100" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Anson, Mattson et al. &mdash; Intermittent fasting dissociates beneficial effects of dietary restriction on glucose metabolism and neuronal resistance to injury from calorie intake.</a><span style="color:#555;margin-left:8px;">PNAS, 2003</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1038/nrn3151" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Stranahan &amp; Mattson &mdash; Recruiting adaptive cellular stress responses for successful brain ageing.</a><span style="color:#555;margin-left:8px;">Nature Reviews Neuroscience, 2012</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1038/nrn.2017.156" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Mattson, Moehl, Ghena, Schmaedick &amp; Cheng &mdash; Intermittent metabolic switching, neuroplasticity and brain health.</a><span style="color:#555;margin-left:8px;">Nature Reviews Neuroscience, 2018</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.arr.2014.12.011" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Mattson &mdash; Lifelong brain health is a lifelong challenge: from evolutionary principles to empirical evidence.</a><span style="color:#555;margin-left:8px;">Ageing Research Reviews, 2015</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2015.05.012" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Brandhorst, Longo et al. &mdash; A periodic diet that mimics fasting promotes multi-system regeneration, enhanced cognitive performance, and healthspan.</a><span style="color:#555;margin-left:8px;">Cell Metabolism, 2015</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2013.12.008" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Longo &amp; Mattson &mdash; Fasting: molecular mechanisms and clinical applications.</a><span style="color:#555;margin-left:8px;">Cell Metabolism, 2014</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1126/scitranslmed.aai8700" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Wei, Longo et al. &mdash; Fasting-mimicking diet and markers/risk factors for aging, diabetes, cancer, and cardiovascular disease.</a><span style="color:#555;margin-left:8px;">Science Translational Medicine, 2017</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1126/science.aau2095" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Di Francesco, Di Germanio, Bernier &amp; de Cabo &mdash; A time to fast.</a><span style="color:#555;margin-left:8px;">Science, 2018</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.3390/ijms242115621" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Cooper et al. &mdash; Ketosis suppression and ageing (KetoSAge): the effects of suppressing ketosis in long term keto-adapted non-athletic females.</a><span style="color:#555;margin-left:8px;">Int. J. Molecular Sciences, 2023</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1186/1743-7075-7-7" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Seyfried &amp; Shelton &mdash; Cancer as a metabolic disease.</a><span style="color:#555;margin-left:8px;">Nutrition &amp; Metabolism, 2010</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1067/mmt.2001.115263" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Goldhamer et al. &mdash; Medically supervised water-only fasting in the treatment of hypertension.</a><span style="color:#555;margin-left:8px;">J. Manipulative Physiol. Ther., 2001</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1089/107555302320825165" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Goldhamer et al. &mdash; Medically supervised water-only fasting in the treatment of borderline hypertension.</a><span style="color:#555;margin-left:8px;">J. Altern. Complement. Med., 2002</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.molmet.2025.102152" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Commissati et al. &mdash; Prolonged fasting promotes systemic inflammation and platelet activation in humans: a medically supervised, water-only fasting and refeeding study.</a><span style="color:#555;margin-left:8px;">Molecular Metabolism, 2025</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2012.04.019" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Hatori, Panda et al. &mdash; Time-restricted feeding without reducing caloric intake prevents metabolic diseases in mice fed a high-fat diet.</a><span style="color:#8a8a8a;margin-left:8px;">Cell Metabolism, 2012</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2014.11.001" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Chaix, Zarrinpar, Miu &amp; Panda &mdash; Time-restricted feeding is a preventative and therapeutic intervention against diverse nutritional challenges.</a><span style="color:#8a8a8a;margin-left:8px;">Cell Metabolism, 2014</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2014.11.008" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Zarrinpar, Chaix, Yooseph &amp; Panda &mdash; Diet and feeding pattern affect the diurnal dynamics of the gut microbiome.</a><span style="color:#8a8a8a;margin-left:8px;">Cell Metabolism, 2014</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2019.11.004" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Wilkinson, Manoogian, Panda et al. &mdash; Ten-hour time-restricted eating reduces weight, blood pressure, and atherogenic lipids in patients with metabolic syndrome.</a><span style="color:#8a8a8a;margin-left:8px;">Cell Metabolism, 2020</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1073/pnas.1035720100" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Anson, Mattson et al. &mdash; Intermittent fasting dissociates beneficial effects of dietary restriction on glucose metabolism and neuronal resistance to injury from calorie intake.</a><span style="color:#8a8a8a;margin-left:8px;">PNAS, 2003</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1038/nrn3151" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Stranahan &amp; Mattson &mdash; Recruiting adaptive cellular stress responses for successful brain ageing.</a><span style="color:#8a8a8a;margin-left:8px;">Nature Reviews Neuroscience, 2012</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1038/nrn.2017.156" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Mattson, Moehl, Ghena, Schmaedick &amp; Cheng &mdash; Intermittent metabolic switching, neuroplasticity and brain health.</a><span style="color:#8a8a8a;margin-left:8px;">Nature Reviews Neuroscience, 2018</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.arr.2014.12.011" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Mattson &mdash; Lifelong brain health is a lifelong challenge: from evolutionary principles to empirical evidence.</a><span style="color:#8a8a8a;margin-left:8px;">Ageing Research Reviews, 2015</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2015.05.012" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Brandhorst, Longo et al. &mdash; A periodic diet that mimics fasting promotes multi-system regeneration, enhanced cognitive performance, and healthspan.</a><span style="color:#8a8a8a;margin-left:8px;">Cell Metabolism, 2015</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.cmet.2013.12.008" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Longo &amp; Mattson &mdash; Fasting: molecular mechanisms and clinical applications.</a><span style="color:#8a8a8a;margin-left:8px;">Cell Metabolism, 2014</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1126/scitranslmed.aai8700" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Wei, Longo et al. &mdash; Fasting-mimicking diet and markers/risk factors for aging, diabetes, cancer, and cardiovascular disease.</a><span style="color:#8a8a8a;margin-left:8px;">Science Translational Medicine, 2017</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1126/science.aau2095" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Di Francesco, Di Germanio, Bernier &amp; de Cabo &mdash; A time to fast.</a><span style="color:#8a8a8a;margin-left:8px;">Science, 2018</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.3390/ijms242115621" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Cooper et al. &mdash; Ketosis suppression and ageing (KetoSAge): the effects of suppressing ketosis in long term keto-adapted non-athletic females.</a><span style="color:#8a8a8a;margin-left:8px;">Int. J. Molecular Sciences, 2023</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1186/1743-7075-7-7" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Seyfried &amp; Shelton &mdash; Cancer as a metabolic disease.</a><span style="color:#8a8a8a;margin-left:8px;">Nutrition &amp; Metabolism, 2010</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1067/mmt.2001.115263" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Goldhamer et al. &mdash; Medically supervised water-only fasting in the treatment of hypertension.</a><span style="color:#8a8a8a;margin-left:8px;">J. Manipulative Physiol. Ther., 2001</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1089/107555302320825165" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Goldhamer et al. &mdash; Medically supervised water-only fasting in the treatment of borderline hypertension.</a><span style="color:#8a8a8a;margin-left:8px;">J. Altern. Complement. Med., 2002</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.molmet.2025.102152" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Commissati et al. &mdash; Prolonged fasting promotes systemic inflammation and platelet activation in humans: a medically supervised, water-only fasting and refeeding study.</a><span style="color:#8a8a8a;margin-left:8px;">Molecular Metabolism, 2025</span></div>
             <div class="mono" style="font-size:10px;color:#ca8a04;text-transform:uppercase;letter-spacing:0.2em;margin:18px 0 10px;">Parkinson's, ketones &amp; brain energy</div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.3233/JPD-181474" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Dorsey, Sherer, Okun &amp; Bloem &mdash; The emerging evidence of the Parkinson pandemic.</a><span style="color:#555;margin-left:8px;">J. Parkinson's Disease, 2018</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.3233/jpd-225047" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Dorsey, Zafar, De Miranda et al. &mdash; Trichloroethylene: an invisible cause of Parkinson's disease?</a><span style="color:#555;margin-left:8px;">J. Parkinson's Disease, 2023</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1002/mds.27390" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Phillips et al. &mdash; Low-fat versus ketogenic diet in Parkinson's disease: a pilot randomized controlled trial.</a><span style="color:#555;margin-left:8px;">Movement Disorders, 2018</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.3390/nu11102501" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Phillips &mdash; Fasting as a therapy in neurological disease.</a><span style="color:#555;margin-left:8px;">Nutrients, 2019</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.3389/fnmol.2016.00053" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Cunnane et al. &mdash; Can ketones help rescue brain fuel supply in later life? Implications for cognitive health during aging and the treatment of Alzheimer&rsquo;s disease.</a><span style="color:#555;margin-left:8px;">Frontiers in Molecular Neuroscience, 2016</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.jalz.2018.12.017" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Fortier, Cunnane et al. &mdash; A ketogenic drink improves brain energy and some measures of cognition in mild cognitive impairment.</a><span style="color:#555;margin-left:8px;">Alzheimer's &amp; Dementia, 2019</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1002/alz.12206" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Fortier, Cunnane et al. &mdash; A ketogenic drink improves cognition in mild cognitive impairment: results of a 6-month RCT.</a><span style="color:#555;margin-left:8px;">Alzheimer's &amp; Dementia, 2021</span></div>
-            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://endingpd.org/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Dorsey, Sherer, Okun &amp; Bloem &mdash; Ending Parkinson's Disease.</a><span style="color:#555;margin-left:8px;">PublicAffairs, 2020 &middot; book</span></div>
-            <div style="border:1px solid #222;padding:12px 14px;font-size:11px;color:#555;line-height:1.6;margin-top:18px;" class="mono"><span style="color:#ca8a04;">GLASS_BOX_POLICY:</span> Peer-reviewed sources here are verified against CrossRef and linked to their DOI; a few noted books are listed separately, for context. No synthetic data. No unattributed inference.</div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.3233/JPD-181474" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Dorsey, Sherer, Okun &amp; Bloem &mdash; The emerging evidence of the Parkinson pandemic.</a><span style="color:#8a8a8a;margin-left:8px;">J. Parkinson's Disease, 2018</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.3233/jpd-225047" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Dorsey, Zafar, De Miranda et al. &mdash; Trichloroethylene: an invisible cause of Parkinson's disease?</a><span style="color:#8a8a8a;margin-left:8px;">J. Parkinson's Disease, 2023</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1002/mds.27390" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Phillips et al. &mdash; Low-fat versus ketogenic diet in Parkinson's disease: a pilot randomized controlled trial.</a><span style="color:#8a8a8a;margin-left:8px;">Movement Disorders, 2018</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.3390/nu11102501" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Phillips &mdash; Fasting as a therapy in neurological disease.</a><span style="color:#8a8a8a;margin-left:8px;">Nutrients, 2019</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.3389/fnmol.2016.00053" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Cunnane et al. &mdash; Can ketones help rescue brain fuel supply in later life? Implications for cognitive health during aging and the treatment of Alzheimer&rsquo;s disease.</a><span style="color:#8a8a8a;margin-left:8px;">Frontiers in Molecular Neuroscience, 2016</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1016/j.jalz.2018.12.017" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Fortier, Cunnane et al. &mdash; A ketogenic drink improves brain energy and some measures of cognition in mild cognitive impairment.</a><span style="color:#8a8a8a;margin-left:8px;">Alzheimer's &amp; Dementia, 2019</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://doi.org/10.1002/alz.12206" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Fortier, Cunnane et al. &mdash; A ketogenic drink improves cognition in mild cognitive impairment: results of a 6-month RCT.</a><span style="color:#8a8a8a;margin-left:8px;">Alzheimer's &amp; Dementia, 2021</span></div>
+            <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://endingpd.org/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Dorsey, Sherer, Okun &amp; Bloem &mdash; Ending Parkinson's Disease.</a><span style="color:#8a8a8a;margin-left:8px;">PublicAffairs, 2020 &middot; book</span></div>
+            <div style="border:1px solid #222;padding:12px 14px;font-size:11px;color:#8a8a8a;line-height:1.6;margin-top:18px;" class="mono"><span style="color:#ca8a04;">GLASS_BOX_POLICY:</span> Peer-reviewed sources here are verified against CrossRef and linked to their DOI; a few noted books are listed separately, for context. No synthetic data. No unattributed inference.</div>
         </div>
     </div>
 
 <footer style="padding:40px 0;text-align:center;border-top:1px solid #222;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#444;text-transform:uppercase;letter-spacing:0.3em;margin-bottom:8px;">Identity // halfmarble</div>
-    <p style="font-size:14px;color:#555;">Small software, built to last, by two people who use it.</p>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.3em;margin-bottom:8px;">Identity // halfmarble</div>
+    <p style="font-size:14px;color:#8a8a8a;">Small software, built to last, by two people who use it.</p>
 </footer>
 
 </body>
