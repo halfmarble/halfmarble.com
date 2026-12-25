@@ -61,7 +61,9 @@
   .tier-toggles { display: flex; flex-direction: column; gap: 6px; padding: 12px 0 8px; }
   .tier-btn { padding: 5px 14px; border-radius: 0; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s; border: 1px solid; user-select: none; font-family: 'JetBrains Mono', monospace; }
   .tier-btn.active { opacity: 1; }
-  .tier-btn.inactive { opacity: 0.3; }
+  /* Off state carries colour, a dashed border and a strikethrough rather than ancestor
+     opacity, which faded the label to about 1.7:1 whatever colour was declared. */
+  .tier-btn[data-tier].inactive { color: #9a9a9a; background: transparent; border-color: #3a3a3a; border-style: dashed; text-decoration: line-through; text-decoration-color: #6a6a6a; }
   .tier-btn[data-tier="tier1"] { border-color: #fff; color: #fff; background: rgba(255,255,255,0.08); }
   .tier-btn[data-tier="tier1"].active { background: rgba(255,255,255,0.15); }
   .tier-btn[data-tier="tier2"] { border-color: #888; color: #9a9a9a; background: rgba(255,255,255,0.03); }

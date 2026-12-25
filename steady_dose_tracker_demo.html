@@ -53,7 +53,7 @@
   .dose-entry.editing { color: #fff; border-left-color: #fff; background: rgba(255,255,255,0.05); }
   .dose-entry .dose-select { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
   .dose-entry .delete-btn { margin-left: auto; font-size: 10px; font-family: inherit; color: #999; cursor: pointer; min-height: 32px; padding: 3px 10px; background: none; border: 1px solid #333; transition: all 0.2s; }
-  .dose-entry .delete-btn:hover { color: #dc2626; border-color: #dc2626; background: rgba(220,38,38,0.1); }
+  .dose-entry .delete-btn:hover { color: #e35d68; border-color: #dc2626; background: rgba(220,38,38,0.1); }
   .dose-entry .dose-select:focus-visible, .dose-entry .delete-btn:focus-visible, #nowTimeInput:focus-visible { outline: 2px solid #a855f7; outline-offset: 2px; }
   .dose-dot { width: 6px; height: 6px; border-radius: 50%; transition: background 0.2s; flex: none; }
   #nowTimeInput { background: #0a0a0a; border: 1px solid #333; color: #d1d5db; font-family: 'JetBrains Mono', monospace; font-size: 11px; width: 85px; text-align: center; padding: 4px 8px; min-height: 32px; color-scheme: dark; }
@@ -102,7 +102,7 @@
   .cal-event .cal-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
   .cal-event .cal-remove { margin-left: auto; font-size: 10px; color: transparent; cursor: pointer; padding: 2px 6px; border: 1px solid transparent; transition: all 0.2s; }
   .cal-event:hover .cal-remove { color: #8a8a8a; border-color: #333; }
-  .cal-event .cal-remove:hover { color: #dc2626; border-color: #dc2626; }
+  .cal-event .cal-remove:hover { color: #e35d68; border-color: #dc2626; }
 
   /* Pump rate selector (LOW / BASE / HIGH) — radio-style, only one active */
   .vyalev-rate { border-color: #5b2d8a !important; color: #a855f7 !important; background: rgba(168,85,247,0.06) !important; padding: 4px 12px !important; font-size: 10px !important; }
@@ -1438,7 +1438,7 @@ function drawChart() {
     if (tx + tw + 8 > a.x + a.w) tx = x - tw - 18;
     ctx.fillStyle = 'rgba(0,0,0,0.85)';
     ctx.fillRect(tx, a.y + 4, tw + 12, 20);
-    ctx.fillStyle = '#dc2626';
+    ctx.fillStyle = '#e35d68';
     ctx.textAlign = 'left';
     ctx.fillText(text, tx + 6, a.y + 17);
 
@@ -1476,8 +1476,8 @@ function updateStats() {
   const pct = Math.round(currentLevel * 100);
   const levelEl = document.getElementById('statLevel');
   levelEl.textContent = pct + '%';
-  levelEl.style.color = currentLevel < profile.therapeuticMin ? '#dc2626'
-    : currentLevel > profile.therapeuticMax ? '#dc2626' : '#fff';
+  levelEl.style.color = currentLevel < profile.therapeuticMin ? '#e35d68'
+    : currentLevel > profile.therapeuticMax ? '#e35d68' : '#fff';
 
   // Time in therapeutic range (dynamic window)
   let inRange = 0, total = 0;
@@ -1492,7 +1492,7 @@ function updateStats() {
   if (total > 0) {
     const tirPct = Math.round(inRange / total * 100);
     tirEl.textContent = tirPct + '%';
-    tirEl.style.color = tirPct > 70 ? '#16a34a' : tirPct > 40 ? '#fbbf24' : '#dc2626';
+    tirEl.style.color = tirPct > 70 ? '#16a34a' : tirPct > 40 ? '#fbbf24' : '#e35d68';
   } else {
     tirEl.textContent = '—';
   }

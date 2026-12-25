@@ -39,19 +39,19 @@
   /* Header */
   .page-header { padding: 60px 0 40px; text-align: center; border-bottom: 1px solid #1a1a1a; margin-bottom: 40px; }
   .page-label { font-size: 11px; color: #8a8a8a; text-transform: uppercase; letter-spacing: 0.3em; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
-  .page-label .accent { color: #D12C3B; font-weight: 700; letter-spacing: 3px; }
+  .page-label .accent { color: #e35d68; font-weight: 700; letter-spacing: 3px; }
   .page-title { font-size: 36px; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
   .page-subtitle { font-size: 15px; color: #888; margin-top: 16px; max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.7; }
 
   /* Sections */
   section.block { margin: 48px 0; }
   h2 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px; letter-spacing: -0.01em; }
-  h2 .num { font-family: 'JetBrains Mono', monospace; color: #D12C3B; font-size: 14px; margin-right: 10px; font-weight: 700; }
+  h2 .num { font-family: 'JetBrains Mono', monospace; color: #e35d68; font-size: 14px; margin-right: 10px; font-weight: 700; }
   .h2-sub { font-size: 13px; color: #8a8a8a; margin-bottom: 24px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
 
   p { font-size: 15px; color: #999; margin-bottom: 16px; }
   p strong { color: #d1d5db; font-weight: 700; }
-  a { color: #D12C3B; text-decoration: none; border-bottom: 1px solid #333; transition: border-color 0.2s; }
+  a { color: #e35d68; text-decoration: none; border-bottom: 1px solid #333; transition: border-color 0.2s; }
   a:hover { border-color: #D12C3B; }
 
   /* Data table — fixed layout so every table on the page renders with identical
@@ -74,7 +74,7 @@
   .data-table tr:hover td { background: #0f0f0f; }
   .data-table .field { color: #d1d5db; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
   .data-table .yes { color: #4ade80; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
-  .data-table .no { color: #dc2626; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
+  .data-table .no { color: #e35d68; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
   .data-table .maybe { color: #eab308; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
 
   /* Mobile: auto-size columns, reduce padding, smaller text.
@@ -104,7 +104,7 @@
   /* Never list */
   .never-list { background: #0f0f0f; border-left: 3px solid #dc2626; padding: 20px 24px; margin: 24px 0; }
   .never-item { display: flex; gap: 12px; flex-wrap: wrap; align-items: baseline; font-size: 14px; color: #d1d5db; padding: 8px 0; }
-  .never-item .mark { color: #dc2626; font-family: 'JetBrains Mono', monospace; font-weight: 700; flex-shrink: 0; }
+  .never-item .mark { color: #e35d68; font-family: 'JetBrains Mono', monospace; font-weight: 700; flex-shrink: 0; }
   .never-item .prefix, .never-item strong { flex-shrink: 0; white-space: nowrap; }
   .never-item .text { flex: 1 1 300px; min-width: 0; }
 
@@ -480,7 +480,7 @@
     </table>
 
     <div style="background:#0f0f0f;border-left:3px solid #D12C3B;padding:20px 24px;margin:24px 0;">
-      <div class="mono" style="font-size:10px;color:#D12C3B;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:12px;font-weight:700;">Safeguards for UnSteadyRing Biometric Data</div>
+      <div class="mono" style="font-size:10px;color:#e35d68;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:12px;font-weight:700;">Safeguards for UnSteadyRing Biometric Data</div>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#888;">
         <div><strong style="color:#d1d5db;">Raw waveforms never leave the device.</strong> RF backscatter returns, ECG traces, and PPG waveforms stay local. Only computed metrics (frequency bands, scores, binned amplitudes, beat-derived rates) can be opted in.</div>
         <div><strong style="color:#d1d5db;">ECG requires deliberate contact.</strong> Single-lead ECG only records when both hub electrodes are skin-contacted &mdash; one against the dorsal wrist, the other touched by a digit of the contralateral hand. Never always-on, never background-recording.</div>
@@ -669,7 +669,7 @@
     </table>
 
     <div style="background:#0f0f0f;border-left:3px solid #D12C3B;padding:20px 24px;margin:24px 0;">
-      <div class="mono" style="font-size:10px;color:#D12C3B;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:12px;font-weight:700;">Extra Safeguards for Mental State Data</div>
+      <div class="mono" style="font-size:10px;color:#e35d68;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:12px;font-weight:700;">Extra Safeguards for Mental State Data</div>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#888;">
         <div><strong style="color:#d1d5db;">Strictest protection.</strong> Mental-state data carries the tightest standard of any category: by default it stays on your device and is never shared. If you ever choose to share it, it is held to a stricter differential-privacy budget than any other data &mdash; protection comes from a formal privacy guarantee, not from grouping alone.</div>
         <div><strong style="color:#d1d5db;">Separate opt-in.</strong> If you opt in to share PK data, that does not automatically share mental state data. Mental state sharing is its own toggle with its own consent.</div>
@@ -836,7 +836,7 @@
     </table>
 
     <div style="background:#0f0f0f;border-left:3px solid #D12C3B;padding:20px 24px;margin:24px 0;">
-      <div class="mono" style="font-size:10px;color:#D12C3B;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:12px;font-weight:700;">Safeguards for Motor Data</div>
+      <div class="mono" style="font-size:10px;color:#e35d68;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:12px;font-weight:700;">Safeguards for Motor Data</div>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#888;">
         <div><strong style="color:#d1d5db;">No diagnostic claims.</strong> The tapping test is a research tool, not a diagnostic instrument. The app never tells you "your tapping score indicates PD progression." It shows trends. Interpretation is between you and your clinician.</div>
         <div><strong style="color:#d1d5db;">Test frequency is user-controlled.</strong> The app may suggest a daily test, but you can do it as often or as rarely as you like. No obligation.</div>
@@ -854,7 +854,7 @@
     </p>
 
     <div style="background:#0f0f0f;border-left:3px solid #D12C3B;padding:16px 20px;margin:16px 0 24px;">
-      <div class="mono" style="font-size:10px;color:#D12C3B;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;font-weight:700;">Important: Avoid Cheap SMO-Based Breath Sensors</div>
+      <div class="mono" style="font-size:10px;color:#e35d68;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;font-weight:700;">Important: Avoid Cheap SMO-Based Breath Sensors</div>
       <div style="font-size:13px;color:#888;line-height:1.7;">
         <p style="margin-bottom:10px;">
           Not all breath ketone devices are equal. The cheap breathalyzer-class meters (typically $10&ndash;50) use <strong style="color:#d1d5db;">Semiconductor Metal Oxide (SMO)</strong> sensors that rely on changes in electrical resistance of a metal oxide film. They suffer from cross-sensitivity to other VOCs, temperature drift, non-linear response curves, and poor repeatability. At best they are trend indicators. At worst they are misleading.
@@ -865,7 +865,7 @@
         <div style="background:#0a0a0a;border-left:2px solid #444;padding:12px 16px;margin:12px 0;font-style:italic;color:#999;">
           An independent TU Wien analytical study found the KETOSCAN electrochemical acetone sensors gave a highly linear, proportional response to acetone concentration — coefficients of determination (R²) routinely above 0.97, reaching 0.9952, with a coefficient of variation of about 5.9%.
           <div style="font-style:normal;color:#8a8a8a;font-size:11px;margin-top:8px;" class="mono">
-            &mdash; TU Wien Analytical Study, Vienna University of Technology, Institute of Chemical Technologies and Analytics (Prof. Dr. Erwin Rosenberg). Study of the Accuracy of the KETOSCAN, published February 2022. <a href="https://alcoline.be/wp-content/uploads/2023/08/Ketoscan_study_report_220228.pdf" target="_blank" rel="noopener" style="color:#D12C3B;text-decoration:none;border-bottom:1px solid #333;">[PDF]</a>
+            &mdash; TU Wien Analytical Study, Vienna University of Technology, Institute of Chemical Technologies and Analytics (Prof. Dr. Erwin Rosenberg). Study of the Accuracy of the KETOSCAN, published February 2022. <a href="https://alcoline.be/wp-content/uploads/2023/08/Ketoscan_study_report_220228.pdf" target="_blank" rel="noopener" style="color:#e35d68;text-decoration:none;border-bottom:1px solid #333;">[PDF]</a>
           </div>
         </div>
         <p>
@@ -1013,7 +1013,7 @@
     </table>
 
     <div style="background:#0f0f0f;border-left:3px solid #D12C3B;padding:20px 24px;margin:24px 0;">
-      <div class="mono" style="font-size:10px;color:#D12C3B;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:12px;font-weight:700;">Safeguards for GKI &amp; Metabolic Data</div>
+      <div class="mono" style="font-size:10px;color:#e35d68;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:12px;font-weight:700;">Safeguards for GKI &amp; Metabolic Data</div>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#888;">
         <div><strong style="color:#d1d5db;">Hypoglycemia alert is not configurable.</strong> Glucose readings below 60 mg/dL always trigger a warning, regardless of user settings. Safety overrides aesthetics.</div>
         <div><strong style="color:#d1d5db;">DKA screen.</strong> Combined BHB &gt;5.0 mmol/L + glucose &gt;250 mg/dL + fed state triggers an immediate medical evaluation warning. Rare but catastrophic if missed.</div>
