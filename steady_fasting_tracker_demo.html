@@ -164,12 +164,12 @@ const biomarkers = [
     source:[{a:'Grundler et al.', j:'Nutrients', y:2024, doi:'10.3390/nu16121849'}],
     curve: h => h < 10 ? 0.02 : Math.min(0.95, 0.02 + Math.pow((h-10)/50, 0.8)*0.93) },
 
-  { id:'hgh', name:'Human Growth Hormone', note:'tissue repair, surges 1300-2000% during 24h fasts', color:'#f472b6', category:'hormonal', confidence:'high', dataSource:'estimated', direction:'increases', importance:'tier3',
-    desc:'HGH surges up to 1,300% in women and 2,000% in men during 24h fasts. Peaks around 24-48h, then plateaus — further fasting yields minimal additional HGH benefit.',
+  { id:'hgh', name:'Human Growth Hormone', note:'tissue repair, about 5 times as much made on day 2 of a fast in men', color:'#f472b6', category:'hormonal', confidence:'high', dataSource:'estimated', direction:'increases', importance:'tier3',
+    desc:'In nine healthy men, the body made about 5 times as much growth hormone over 24 hours on the second day of a fast as on a fed day. The plateau drawn after that is illustrative.',
     parkinsons:'HGH supports tissue repair and may help maintain muscle mass, important for managing motor symptoms.',
     source:[{a:'Hartman et al.', j:'J. Clin. Endocrinol. Metab.', y:1992, doi:'10.1210/jcem.74.4.1548337'}],
     // Spikes at 24-48h then clearly plateaus after 72h
-    curve: h => h < 6 ? 0.05 : h < 48 ? 0.05 + Math.pow(h/48, 1.2)*0.85 : h < 72 ? 0.9 + (h-48)/24*0.02 : 0.92 + Math.sin((h-72)/40)*0.02 },
+    curve: h => h < 6 ? 0.14 : h < 48 ? 0.14 + Math.pow(h/48, 1.2)*0.76 : h < 72 ? 0.9 + (h-48)/24*0.02 : 0.92 + Math.sin((h-72)/40)*0.02 },
 
   { id:'autophagy', name:'Autophagy', note:'cellular self-cleaning, recycles damaged parts', color:'#ff4444', category:'cellular', confidence:'medium', dataSource:'estimated', direction:'increases', importance:'tier1',
     desc:'Cells break down and recycle damaged components. Onset varies (18-32h), significant by 48h, peak around 48-72h. Plateaus after ~72h — diminishing returns. Cannot be directly measured in living humans.',
@@ -881,7 +881,9 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             <div style="display:flex;align-items:baseline;font-size:12px;color:#999;flex-wrap:wrap;margin-bottom:7px;"><a href="https://endingpd.org/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#ca8a04'" onmouseout="this.style.borderColor='#333'">Dorsey, Sherer, Okun &amp; Bloem &mdash; Ending Parkinson's Disease.</a><span style="color:#8a8a8a;margin-left:8px;">PublicAffairs, 2020 &middot; book</span></div>
             <div style="border:1px solid #222;padding:12px 14px;font-size:11px;color:#8a8a8a;line-height:1.6;margin-top:18px;" class="mono"><span style="color:#ca8a04;">GLASS_BOX_POLICY:</span> Peer-reviewed sources here are verified against CrossRef and linked to their DOI; a few noted books are listed separately, for context. No synthetic data. No unattributed inference.</div>
         </div>
+      </div>
     </div>
+</div>
 
 <footer style="padding:40px 0;text-align:center;border-top:1px solid #222;">
     <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.3em;margin-bottom:8px;">Identity // halfmarble</div>

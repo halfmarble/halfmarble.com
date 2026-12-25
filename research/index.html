@@ -44,6 +44,8 @@
   .data-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
   .data-table th { text-align: left; padding: 11px 14px; background: #111; color: #d1d5db; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid #333; }
   .data-table td { padding: 11px 14px; border-bottom: 1px solid #1a1a1a; color: #888; vertical-align: top; }
+  @media (max-width: 480px) { .data-table th, .data-table td { padding-left: 5px; padding-right: 5px; } }
+  @media (min-width: 481px) { .data-table wbr { display: none; } }
   .data-table .field { color: #d1d5db; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
   .confirm { background: rgba(245,158,11,0.12); border: 1px dashed #854d0e; color: #f59e0b; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 2px 7px; }
   .note { background: #0f0f0f; border-left: 3px solid #333; padding: 16px 20px; margin: 18px 0; font-size: 14px; color: #9ca3af; }
@@ -72,7 +74,7 @@
     <table class="data-table">
       <thead><tr><th>Domain</th><th>Examples</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td class="field">Medication / PK</td><td>levodopa dose timing, modeled plasma curves (deterministic, published-model based)</td><td>web demo (SteadyDoseTracker)</td></tr>
+        <tr><td class="field">Medication / PK</td><td>levodopa dose timing, modeled plasma curves (deterministic, published-model based)</td><td>web demo (Steady<wbr>Dose<wbr>Tracker)</td></tr>
         <tr><td class="field">Objective motor</td><td>touchscreen tapping, focal symptom logging (location-specific)</td><td>web demo / in development</td></tr>
         <tr><td class="field">Gait / freezing-of-gait</td><td>cadence, sway, Freeze Index (Moore/Bächlin) from the ankle hub</td><td>design stage (hardware in R&amp;D)</td></tr>
         <tr><td class="field">Metabolic / bioenergetic</td><td>ketones, glucose, fasting/feeding timing</td><td>web demo / in development</td></tr>

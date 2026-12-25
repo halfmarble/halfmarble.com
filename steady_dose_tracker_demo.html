@@ -120,6 +120,8 @@
 
   /* Eating windows */
   .meal-row { display: flex; align-items: center; gap: 8px; font-size: 11px; font-family: 'JetBrains Mono', monospace; padding: 3px 0; }
+  /* Very narrow screens: keep the profile menu and meal rows inside the card */
+  @media (max-width: 353px) { .profile-select { max-width: 100%; } .meal-row { gap: 4px; } }
   .meal-toggle { width: 14px; height: 14px; border: 1px solid #555; background: transparent; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; color: transparent; font-size: 10px; }
   .meal-toggle.active { border-color: #f97316; background: rgba(249,115,22,0.15); color: #f97316; }
   .meal-protein { height: 16px; padding: 0 6px; border: 1px solid #444; background: transparent; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.05em; }
@@ -133,6 +135,9 @@
   .pk-slider { -webkit-appearance: none; width: 100%; height: 4px; border-radius: 2px; background: #222; outline: none; }
   .pk-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; cursor: pointer; }
   .slider-row { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+  /* Citation rows wrap on narrow screens */
+  .cite-row { flex-wrap: wrap; }
+  .cite-row > a { max-width: calc(100% - 30px); }
   .slider-label { font-size: 11px; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; min-width: 90px; }
   .slider-value { font-size: 12px; color: #d1d5db; font-family: 'JetBrains Mono', monospace; min-width: 200px; width: 200px; text-align: right; white-space: nowrap; }
 
@@ -2242,74 +2247,74 @@ document.fonts.ready.then(() => {
 
         <div class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Pharmacokinetic Model Sources</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">01</span>
                 <a href="https://doi.org/10.1097/00002826-198403000-00002" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Pharmacokinetics of levodopa</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Nutt &amp; Fellman — Clinical Neuropharmacology, 1984</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Nutt &amp; Fellman — Clinical Neuropharmacology, 1984</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">02</span>
                 <a href="https://doi.org/10.1016/S1474-4422(13)70025-5" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Extended-release carbidopa-levodopa (IPX066) vs immediate-release in Parkinson's disease: a phase 3 randomised, double-blind trial</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Hauser et al. — Lancet Neurology, 2013</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Hauser et al. — Lancet Neurology, 2013</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">03</span>
                 <a href="https://doi.org/10.1016/S1474-4422(06)70521-X" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Continuous dopamine-receptor treatment of Parkinson's disease: scientific rationale and clinical implications</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Olanow et al. — The Lancet Neurology, 2006</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Olanow et al. — The Lancet Neurology, 2006</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">04</span>
                 <a href="https://pubmed.ncbi.nlm.nih.gov/28719359/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Levodopa in Parkinson's disease: a review of population pharmacokinetic/pharmacodynamic analysis</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Clinical Pharmacokinetics, 2017</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Clinical Pharmacokinetics, 2017</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">05</span>
                 <a href="https://pubmed.ncbi.nlm.nih.gov/2685649/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Pharmacokinetics and bioavailability of controlled-release carbidopa-levodopa: a summary of human studies</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Yeh et al. — Neurology, 1989</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Yeh et al. — Neurology, 1989</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">06</span>
                 <a href="https://pubmed.ncbi.nlm.nih.gov/3427559/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Influence of meal ingestion time on pharmacokinetics of orally administered levodopa in parkinsonian patients</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Baruzzi et al. — Clinical Neuropharmacology, 1987</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Baruzzi et al. — Clinical Neuropharmacology, 1987</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">07</span>
                 <a href="https://www.rxabbvie.com/pdf/vyalev_pi.pdf" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">VYALEV (foslevodopa/foscarbidopa) — Full Prescribing Information</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">AbbVie — FDA approved Oct 2024</span>
+                <span style="color:#8a8a8a;margin-left:8px;">AbbVie — FDA approved Oct 2024</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">08</span>
                 <a href="https://www.rxabbvie.com/pdf/vyalev_medguide.pdf" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">VYALEV — Medication Guide (patient-facing)</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">AbbVie</span>
+                <span style="color:#8a8a8a;margin-left:8px;">AbbVie</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">09</span>
                 <a href="https://www.vyalev.com" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">vyalev.com — Product information &amp; Vyafuser pump usage</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">AbbVie</span>
+                <span style="color:#8a8a8a;margin-left:8px;">AbbVie</span>
             </div>
         </div>
 
         <div class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:10px;">Clinical Framework</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">10</span>
                 <a href="https://doi.org/10.1002/mds.27390" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Low-fat versus ketogenic diet in Parkinson's disease: A pilot randomized controlled trial</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Phillips et al. — Movement Disorders, 2018</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Phillips et al. — Movement Disorders, 2018</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">11</span>
                 <a href="https://doi.org/10.1159/000300647" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">When do levodopa motor fluctuations first appear in Parkinson's disease?</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Stocchi, Jenner &amp; Obeso — European Neurology, 2010</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Stocchi, Jenner &amp; Obeso — European Neurology, 2010</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">12</span>
                 <a href="https://doi.org/10.1007/s40265-016-0566-3" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Drug-induced dyskinesia, part 1: treatment of levodopa-induced dyskinesia</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Vijayakumar &amp; Jankovic — Drugs, 2016</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Vijayakumar &amp; Jankovic — Drugs, 2016</span>
             </div>
-            <div style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
                 <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">13</span>
                 <a href="https://en.wikipedia.org/wiki/Bateman_equation" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Bateman, H. — The solution of a system of differential equations occurring in the theory of radioactive transformations</a>
-                <span style="color:#8a8a8a;margin-left:8px;white-space:nowrap;">Proc. Cambridge Phil. Soc., 1910</span>
+                <span style="color:#8a8a8a;margin-left:8px;">Proc. Cambridge Phil. Soc., 1910</span>
             </div>
         </div>
 
