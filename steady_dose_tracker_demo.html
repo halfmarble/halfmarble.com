@@ -472,9 +472,17 @@ const profiles = {
   },
 };
 
+// Each profile's own bioavailability, kept as the reference the drawn curve is
+// normalized against. The chart's Y axis is "100% = peak of one full dose taken
+// fasting" for THIS profile, so a profile's own F cancels out of its own curve, and
+// changing F alone would leave the drawing unmoved. Scaling by F / F_ref gives the
+// BIOAVAIL slider its effect while leaving every profile whose F still equals its
+// table value drawing exactly the curve it drew before.
+for (const _p of Object.values(profiles)) _p.bioavailabilityRef = _p.bioavailability;
+
 // ==================== STATE ====================
 let currentProfileId = 'levodopa_ir';
-let doses = []; // { timeMin, amount, fasting } — timeMin is minutes from chart start (5 AM)
+let doses = []; // { timeMin, amount, profileId? } — timeMin is minutes from chart start (5 AM)
 let vyalevPulses = []; // virtual pump pulses generated when vyalevActive is true
 let vyalevActive = false; // VYALEV background SC infusion runs alongside the selected oral profile
 let proteinBBBFactor = 0.60; // personal BBB factor for a HIGH-PROTEIN meal (1 = no effect, lower =
@@ -492,6 +500,15 @@ let isDraggingNow = false;
 let editingDoseIndex = null; // when hovering a log entry, buttons edit instead of add
 const WINDOW_HOURS = 24;
 const WINDOW_MIN = WINDOW_HOURS * 60;
+
+// Whether a dose met food is worked out from the meal windows as they stand NOW,
+// never stored when the dose is added: otherwise editing or turning off a meal would
+// leave every dose already in the log at its old fed or fasting peak.
+// A pump bolus goes in under the skin and bypasses the gut, so it is always fasting.
+function doseIsFasting(dose) {
+  if (dose.profileId === 'vyalev') return true;
+  return !isInMealZone(dose.timeMin);
+}
 
 // Food state modifiers
 const FOOD_KA_MULT = { fasting: 1.0, fed: 0.35 };
@@ -523,12 +540,16 @@ const MEAL_BUFFER_AFTER  = 60;  // 60 min after meal for gut to clear
 function toggleMealWindow(i) {
   mealWindows[i].enabled = !mealWindows[i].enabled;
   document.getElementById('mealToggle' + i).classList.toggle('active', mealWindows[i].enabled);
+  // The log's fed-or-fasting word is read from the meal windows when it is built, so
+  // it has to be rebuilt whenever they change, or it contradicts the chart.
+  buildDoseLog();
   drawChart();
 }
 
 function toggleMealProtein(i) {
   mealWindows[i].hasProtein = !mealWindows[i].hasProtein;
   document.getElementById('mealProtein' + i).classList.toggle('active', mealWindows[i].hasProtein);
+  buildDoseLog();
   drawChart();
 }
 
@@ -554,6 +575,7 @@ function updateMealWindows() {
     const endClockMin = startClockMin + mealWindows[i].durationMin;
     document.getElementById('mealRange' + i).textContent = formatClockRange(startClockMin, endClockMin);
   }
+  buildDoseLog();
   drawChart();
 }
 
@@ -797,18 +819,52 @@ function keFromHalfLife(halfLifeMin) {
   return Math.log(2) / halfLifeMin;
 }
 
+// The Tmax a given ka implies: tmax = ln(ka/ke) / (ka - ke). It falls as ka rises,
+// from infinity as ka approaches 0, through 1/ke exactly at ka = ke, towards 0 as ka
+// grows. Near ka = ke the quotient loses its digits to cancellation, so a short series
+// stands in there.
+function tmaxFromKa(ka, ke) {
+  const x = (ka - ke) / ke;
+  if (Math.abs(x) < 1e-6) return (1 / ke) * (1 - x / 2 + (x * x) / 3);
+  return Math.log(ka / ke) / (ka - ke);
+}
+
+// Solve that for ka by bisection. A Tmax above 1/ke has no solution with ka > ke --
+// absorption is then the slower step, so ka sits BELOW ke ("flip-flop" kinetics) and
+// the drug's apparent tail follows absorption rather than elimination. Clamping ka to
+// ke instead would make every Tmax above that ceiling draw one and the same curve
+// while the slider's label went on rising. Results are cached because
+// bisection is called for every dose at every plotted minute.
+const _kaCache = new Map();
 function kaFromTmax(tmaxMin, ke) {
-  // Newton-Raphson: solve tmax = ln(ka/ke) / (ka - ke) for ka
-  let ka = 2.0 / tmaxMin; // initial guess
-  for (let i = 0; i < 20; i++) {
-    const f = Math.log(ka / ke) / (ka - ke) - tmaxMin;
-    const denom = ka - ke;
-    const df = (1 / ka * denom - Math.log(ka / ke)) / (denom * denom);
-    const step = f / df;
-    ka -= step;
-    if (Math.abs(step) < 1e-10) break;
-    if (ka <= ke) ka = ke * 1.01; // guard
+  const key = tmaxMin + '|' + ke;
+  const hit = _kaCache.get(key);
+  if (hit !== undefined) return hit;
+
+  const limit = 1 / ke; // the Tmax at ka = ke
+  let ka;
+  if (Math.abs(tmaxMin - limit) < 1e-9) {
+    ka = ke;
+  } else {
+    // Bracket the root: tmaxFromKa(lo) > tmaxMin > tmaxFromKa(hi), with lo < hi.
+    let lo, hi;
+    if (tmaxMin < limit) {
+      lo = ke; hi = ke * 2;
+      for (let i = 0; i < 200 && tmaxFromKa(hi, ke) > tmaxMin; i++) hi *= 2;
+    } else {
+      hi = ke; lo = ke / 2;
+      for (let i = 0; i < 200 && tmaxFromKa(lo, ke) < tmaxMin; i++) lo /= 2;
+    }
+    for (let i = 0; i < 80; i++) {
+      const mid = 0.5 * (lo + hi);
+      if (mid <= 0 || mid === lo || mid === hi) break;
+      if (tmaxFromKa(mid, ke) > tmaxMin) lo = mid; else hi = mid;
+    }
+    ka = 0.5 * (lo + hi);
   }
+
+  if (_kaCache.size > 5000) _kaCache.clear();
+  _kaCache.set(key, ka);
   return ka;
 }
 
@@ -824,24 +880,41 @@ function batemanSingle(tMin, ka, ke, f) {
 
 function batemanNormalized(tMin, ka, ke, f) {
   // Find Cmax for normalization
-  const tmaxCalc = Math.log(ka / ke) / (ka - ke);
+  const tmaxCalc = tmaxFromKa(ka, ke);
   const cmax = batemanSingle(tmaxCalc, ka, ke, f);
   if (cmax <= 0) return 0;
   return batemanSingle(tMin, ka, ke, f) / cmax;
 }
 
-function batemanDualPhase(tMin, kaFast, kaSlow, ke, f, fastFrac) {
-  const tmaxF = Math.log(kaFast / ke) / (kaFast - ke);
+// The two single-phase peaks and the combined peak depend only on the parameters, not
+// on the minute being plotted, so recomputing them for every plotted value costs a 601
+// point rescan per point. They are cached here, keyed by the parameters themselves, so
+// no cache can go stale when a slider moves: a new parameter set is a new key. The scan
+// itself is unchanged, so the curve it normalizes against is the same one as before.
+const _dualCache = new Map();
+function dualPhaseNorm(kaFast, kaSlow, ke, f, fastFrac) {
+  const key = kaFast + '|' + kaSlow + '|' + ke + '|' + f + '|' + fastFrac;
+  const hit = _dualCache.get(key);
+  if (hit !== undefined) return hit;
+
+  const tmaxF = tmaxFromKa(kaFast, ke);
   const cmaxF = batemanSingle(tmaxF, kaFast, ke, f);
-  const tmaxS = Math.log(kaSlow / ke) / (kaSlow - ke);
+  const tmaxS = tmaxFromKa(kaSlow, ke);
   const cmaxS = batemanSingle(tmaxS, kaSlow, ke, f);
-  // Find combined peak for normalization
   let combinedMax = 0;
   for (let t = 0; t <= 600; t += 1) {
     const c = fastFrac * batemanSingle(t, kaFast, ke, f) / cmaxF
             + (1 - fastFrac) * batemanSingle(t, kaSlow, ke, f) / cmaxS;
     if (c > combinedMax) combinedMax = c;
   }
+  const norm = { cmaxF, cmaxS, combinedMax };
+  if (_dualCache.size > 5000) _dualCache.clear();
+  _dualCache.set(key, norm);
+  return norm;
+}
+
+function batemanDualPhase(tMin, kaFast, kaSlow, ke, f, fastFrac) {
+  const { cmaxF, cmaxS, combinedMax } = dualPhaseNorm(kaFast, kaSlow, ke, f, fastFrac);
   if (combinedMax <= 0) return 0;
   const val = fastFrac * batemanSingle(tMin, kaFast, ke, f) / cmaxF
             + (1 - fastFrac) * batemanSingle(tMin, kaSlow, ke, f) / cmaxS;
@@ -860,10 +933,13 @@ function concentrationAt(queryMin, profile) {
     const dp = dose.profileId ? profiles[dose.profileId] : profile;
     const ke_d = keFromHalfLife(dp.halfLifeMin);
 
-    const foodState = dose.fasting ? 'fasting' : 'fed';
+    const foodState = doseIsFasting(dose) ? 'fasting' : 'fed';
     const kaMult = FOOD_KA_MULT[foodState];
     const cmaxMult = FOOD_CMAX_MULT[foodState];
-    const weight = dose.amount * cmaxMult;
+    // F relative to this profile's own reference (see bioavailabilityRef above): 1 for
+    // every profile still at its table value, so only the BIOAVAIL slider moves it.
+    const fScale = dp.bioavailability / dp.bioavailabilityRef;
+    const weight = dose.amount * cmaxMult * fScale;
 
     if (dp.isDualPhase) {
       const kaFast = kaFromTmax(dp.tmaxFastingMin, ke_d) * kaMult;
@@ -1323,7 +1399,7 @@ function drawChart() {
   doses.forEach(dose => {
     const x = minToX(dose.timeMin);
     const conc = concentrationAt(dose.timeMin + 1, profile);
-    const dotColor = dose.fasting ? '#d1d5db' : '#fbbf24';
+    const dotColor = doseIsFasting(dose) ? '#d1d5db' : '#fbbf24';
 
     // Vertical line at dose time
     ctx.strokeStyle = dotColor;
@@ -1365,7 +1441,7 @@ function drawChart() {
     ctx.textAlign = 'center';
     ctx.fillStyle = dotColor;
     const label = formatDoseAmount(dose.amount);
-    const tag = dose.fasting ? '' : ' (fed)';
+    const tag = doseIsFasting(dose) ? '' : ' (fed)';
     ctx.fillText(label + tag, x, a.y + a.h - 14);
   });
 
@@ -1517,7 +1593,7 @@ function addDose(amount) {
     return;
   }
   const timeMin = Math.round(nowMarkerMin / 5) * 5;
-  doses.push({ timeMin, amount, fasting: !isInMealZone(timeMin) });
+  doses.push({ timeMin, amount });
   doses.sort((a, b) => a.timeMin - b.timeMin);
   buildDoseLog();
   drawChart();
@@ -1534,8 +1610,8 @@ function addVyalevExtraDose(amount) {
   doses.push({
     timeMin,
     amount: amount || 0.25,  // default to base if no arg
-    fasting: true,           // SC route — gut state irrelevant
-    profileId: 'vyalev',     // use pump PK, not the dropdown's oral profile
+    profileId: 'vyalev',     // pump PK, not the dropdown's oral profile; doseIsFasting()
+                             // reads this and treats the SC route as always fasting
   });
   doses.sort((a, b) => a.timeMin - b.timeMin);
   buildDoseLog();
@@ -1711,8 +1787,8 @@ function buildDoseLog() {
     const ap = clockH < 12 ? 'AM' : 'PM';
     const ch = clockH === 0 ? 12 : clockH > 12 ? clockH - 12 : clockH;
     const time = `${ch}:${clockM.toString().padStart(2, '0')} ${ap}`;
-    const color = d.fasting ? '#d1d5db' : '#fbbf24';
-    const label = d.fasting ? 'fasting' : 'fed';
+    const color = doseIsFasting(d) ? '#d1d5db' : '#fbbf24';
+    const label = doseIsFasting(d) ? 'fasting' : 'fed';
     const amount = doseSizeWord(d.amount);
     return `<div class="dose-entry">
       <button type="button" class="dose-select" onclick="selectDose(${i})">
