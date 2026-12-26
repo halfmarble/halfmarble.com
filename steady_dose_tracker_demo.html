@@ -175,7 +175,7 @@
       <div>
         <h1 class="chart-title" style="margin:0"><span style="color:#a855f7;">SteadyDoseTracker</span> — Pharmacokinetic Visualizer</h1>
         <div class="chart-subtitle">Bateman model: C(t) = A(e<sup>-ke&middot;t</sup> - e<sup>-ka&middot;t</sup>) &mdash; click chart to set NOW, then add doses</div>
-        <div class="chart-subtitle" style="margin-top:2px;">Y-axis: 100% = peak concentration of one full dose taken fasting &middot; therapeutic min ~25%, dyskinesia ~80%</div>
+        <div class="chart-subtitle" style="margin-top:2px;">Y-axis: 100% = peak concentration of one full dose taken fasting &middot; therapeutic min line ~20&ndash;25% and dyskinesia line ~75&ndash;80% at zero demand, depending on medication; both lines rise with demand</div>
         <div style="margin-top:8px;padding:6px 10px;border:1px solid #333;font-size:10px;color:#8a8a8a;font-family:'JetBrains Mono',monospace;line-height:1.5;">THIS TOOL VISUALIZES — IT DOES NOT PRESCRIBE. It mathematically models the decay of the medication schedule your doctor already prescribed. It does not account for individual physiology, drug interactions, or clinical context. No output is medical advice. Always consult your physician before making any changes to your medication schedule.</div>
       </div>
     </div>
@@ -788,7 +788,7 @@ function demandAt(min) {
 function therapeuticMinAt(min, profile) {
   const d = demandAt(min);
   // Higher demand = higher minimum needed
-  // Range: profile.therapeuticMin (at rest) to profile.therapeuticMax * 0.85 (at peak demand)
+  // Range: profile.therapeuticMin (at rest) to profile.therapeuticMax * 0.7 (at peak demand)
   return profile.therapeuticMin + d * (profile.therapeuticMax * 0.7 - profile.therapeuticMin);
 }
 
