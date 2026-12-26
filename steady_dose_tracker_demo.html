@@ -175,7 +175,7 @@
       <div>
         <h1 class="chart-title" style="margin:0"><span style="color:#a855f7;">SteadyDoseTracker</span> — Pharmacokinetic Visualizer</h1>
         <div class="chart-subtitle">Bateman model: C(t) = A(e<sup>-ke&middot;t</sup> - e<sup>-ka&middot;t</sup>) &mdash; click chart to set NOW, then add doses</div>
-        <div class="chart-subtitle" style="margin-top:2px;">Y-axis: 100% = peak concentration of one full dose taken fasting &middot; therapeutic min line ~20&ndash;25% and dyskinesia line ~75&ndash;80% at zero demand, depending on medication; both lines rise with demand</div>
+        <div class="chart-subtitle" style="margin-top:2px;">Y-axis: 100% = peak concentration of one full dose taken fasting &middot; DEMAND MIN line <span style="white-space:nowrap">~20&ndash;25%</span> at zero activity demand, rising with demand (our assumption) &middot; DYSKINESIA line <span style="white-space:nowrap">~75&ndash;80%</span> at any demand &middot; both depend on medication</div>
         <div style="margin-top:8px;padding:6px 10px;border:1px solid #333;font-size:10px;color:#8a8a8a;font-family:'JetBrains Mono',monospace;line-height:1.5;">THIS TOOL VISUALIZES — IT DOES NOT PRESCRIBE. It mathematically models the decay of the medication schedule your doctor already prescribed. It does not account for individual physiology, drug interactions, or clinical context. No output is medical advice. Always consult your physician before making any changes to your medication schedule.</div>
       </div>
     </div>
@@ -395,7 +395,7 @@
       <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3)"></div> Confidence band (population variability in absorption &amp; elimination)</div>
       <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(22,163,74,0.3);border:1px solid rgba(22,163,74,0.5)"></div> Therapeutic window (effective range without dyskinesia)</div>
       <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(74,222,128,0.10);border:1px solid rgba(74,222,128,0.3)"></div> Circadian zones — morning peak (best absorption), afternoon dip (wearing off risk), wind-down</div>
-      <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(249,115,22,0.4);border:1px solid rgba(249,115,22,0.5)"></div> Activity demand — modulates therapeutic window (higher demand = higher coverage needed)</div>
+      <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(249,115,22,0.4);border:1px solid rgba(249,115,22,0.5)"></div> Activity demand — raises the DEMAND MIN line (our assumption, see the Glass Box below)</div>
       <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.4)"></div> Eating window — reduced levodopa absorption (protein competes for LNAA transport)</div>
     </div>
   </div>
@@ -497,7 +497,7 @@ const FOOD_CMAX_MULT = { fasting: 1.0, fed: 0.70 };
 
 // ==================== ACTIVITY DEMAND ====================
 // 24 slots, one per hour. Value 0-1 where 0 = rest/sleep, 1 = high activity.
-// Modulates the therapeutic window: higher demand = need more medication coverage.
+// Raises the lower limit only. This is an assumption, stated on the page under "Simulation Parameters".
 const DEMAND_SLOTS = 24;
 // Default: typical PD daily motor-demand curve (see demandPresets.pd_typical).
 // Hardcoded here because const `demandPresets` is defined later in the file
@@ -787,14 +787,14 @@ function demandAt(min) {
 // Dynamic therapeutic window based on demand
 function therapeuticMinAt(min, profile) {
   const d = demandAt(min);
-  // Higher demand = higher minimum needed
+  // Assumption, no published size: higher demand = higher minimum needed
   // Range: profile.therapeuticMin (at rest) to profile.therapeuticMax * 0.7 (at peak demand)
   return profile.therapeuticMin + d * (profile.therapeuticMax * 0.7 - profile.therapeuticMin);
 }
 
 function therapeuticMaxAt(min, profile) {
-  // Max stays relatively constant but shifts slightly up with demand
-  return profile.therapeuticMax + demandAt(min) * 0.15;
+  // Constant: no published study found that shows a change with activity
+  return profile.therapeuticMax;
 }
 
 // ==================== PK MATH ====================
@@ -2008,7 +2008,7 @@ document.fonts.ready.then(() => {
             <span class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.2em;">// what the AI reads</span>
         </div>
         <p style="font-size:13px;color:#8a8a8a;margin-bottom:16px;line-height:1.6;">
-            No black box. Every paper and data source behind the pharmacokinetic model is listed here. You see what the math sees — nothing hidden, nothing invented. The source code will be released for independent review.
+            No black box. Every paper and data source behind the pharmacokinetic model is listed here. You see what the math sees — nothing hidden. The effect of activity demand is our own assumption, and we say so below. The source code will be released for independent review.
         </p>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
             <div style="display:flex;align-items:baseline;gap:8px;font-size:12px;">
@@ -2100,6 +2100,46 @@ document.fonts.ready.then(() => {
                 <a href="https://en.wikipedia.org/wiki/Bateman_equation" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Bateman, H. — The solution of a system of differential equations occurring in the theory of radioactive transformations</a>
                 <span style="color:#8a8a8a;margin-left:8px;">Proc. Cambridge Phil. Soc., 1910</span>
             </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">14</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/11009191/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">The effect of exercise on pharmacokinetics and pharmacodynamics of levodopa</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Reuter et al. — Movement Disorders, 2000</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">15</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/3503678/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Exercise and the antiparkinsonian response to levodopa</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Mouradian et al. — Clinical Neuropharmacology, 1987</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">16</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/8492923/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Blood levodopa levels and unified Parkinson's disease rating scale function: with and without exercise</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Goetz et al. — Neurology, 1993</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">17</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/20852413/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">The effect of a clinically practical exercise on levodopa bioavailability and motor response in patients with Parkinson disease</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Lopane et al. — Clinical Neuropharmacology, 2010</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">18</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/18335161/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Impact of endurance exercise on levodopa-associated cortisol release and force increase in patients with Parkinson's disease</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Müller &amp; Muhlack — Journal of Neural Transmission, 2008</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">19</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/17226855/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Exercise improves efficacy of levodopa in patients with Parkinson's disease</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Muhlack et al. — Movement Disorders, 2007</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">20</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/38905055/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Impact of physical exercise on levodopa therapy across Parkinson's disease stages</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Figura et al. — Journal of Parkinson's Disease, 2024</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">21</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/10091616/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Worsening of levodopa-induced dyskinesias by motor and mental tasks</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Durif et al. — Movement Disorders, 1999</span>
+            </div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
@@ -2109,12 +2149,13 @@ document.fonts.ready.then(() => {
                 <span style="color:#888;">Levodopa CR:</span> t½ 90 min, Tmax 120 min, F=71% — from FDA prescribing label + Yeh et al. (1989)<br>
                 <span style="color:#888;">Levodopa ER (dual-phase):</span> 60% fast / 40% slow, Tmax 1h/4h — from Hauser et al. (2013) + FDA label<br>
                 <span style="color:#888;">Foslevodopa/foscarbidopa SC infusion:</span> continuous wearable pump, ~20-min cycles, F≈100% (subcutaneous, bypasses first-pass) — from prescribing info (citation #07)<br>
-                <span style="color:#888;">Food effect:</span> high-protein meals delay Tmax by ~30 min, reduce Cmax — from competitive amino acid transport literature
+                <span style="color:#888;">Food effect:</span> high-protein meals delay Tmax by ~30 min, reduce Cmax — from competitive amino acid transport literature<br>
+                <span style="color:#888;">Activity demand:</span> our assumption, not a published figure. Higher demand raises the DEMAND MIN line, up to 70% of the dyskinesia line's value (about 53&ndash;56% on the chart). We found no study that shows a reliable size for this. In one small study, the blood level of levodopa needed for half the effect tended to be higher during exercise. That was not statistically significant, and exercise had no net effect (citation #14). Four small studies saw no significant change in motor response (#15, #16, #17, #18). One saw a better response with exercise (#19). One saw worse movement scores after exercise in advanced Parkinson's (#20). The dyskinesia line does not move with demand, because we found no study that shows such a change. In one small study, dyskinesia was worse during movement, speech and mental tasks than at rest (#21). The drug in that study was apomorphine, not levodopa.
             </div>
         </div>
 
         <div style="border:1px solid #222;padding:12px 14px;font-size:11px;color:#8a8a8a;line-height:1.6;" class="mono">
-            <span style="color:#a855f7;">GLASS_BOX_POLICY:</span> Every parameter in this simulation traces to a published pharmacokinetic source. The Bateman equation is the standard one-compartment oral absorption model used in clinical pharmacology. No proprietary algorithms. No hidden tuning. No synthetic data.
+            <span style="color:#a855f7;">GLASS_BOX_POLICY:</span> Every pharmacokinetic parameter in this simulation traces to a published source. The effect of activity demand does not: it is our assumption, stated above. The Bateman equation is the standard one-compartment oral absorption model used in clinical pharmacology. No proprietary algorithms. No hidden tuning. No synthetic data.
         </div>
       </div>
     </div>
