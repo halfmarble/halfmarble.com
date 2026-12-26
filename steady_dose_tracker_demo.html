@@ -154,9 +154,6 @@
   .demand-preset-btn { padding: 3px 10px; border: 1px solid #333; background: transparent; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; font-size: 10px; cursor: pointer; transition: all 0.2s; }
   .demand-preset-btn:hover { border-color: #f97316; color: #f97316; }
   .demand-preset-btn.active { border-color: #f97316; color: #f97316; background: rgba(249,115,22,0.1); }
-  .optimize-btn { padding: 8px 20px; border: 1px solid #16a34a; background: rgba(22,163,74,0.1); color: #4ade80; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
-  .optimize-btn:hover { background: rgba(22,163,74,0.25); }
-  .optimize-btn:active { background: rgba(22,163,74,0.4); }
 </style>
 </head>
 <body>
@@ -361,17 +358,7 @@
       </div>
 
       <div class="control-row" style="align-items:center;">
-        <button class="optimize-btn" onclick="optimizeSchedule()">AUTO</button>
         <button class="dose-btn reset" onclick="resetAll()">RESET</button>
-        <span class="ctrl-divider"></span>
-        <span class="mono" style="font-size:11px;color:#8a8a8a;">DYSKINESIA TOLERANCE</span>
-        <select id="dkSelect" class="profile-select" style="width:auto;color:#f97316;border-color:#333;" onchange="updateDKSlider()">
-          <option value="0">None — hard limit (0%)</option>
-          <option value="1" selected>Low — avoid (5%)</option>
-          <option value="2">Moderate (15%)</option>
-          <option value="3">High — tolerable (30%)</option>
-          <option value="4">Ignore DK (100%)</option>
-        </select>
       </div>
     </div>
 
@@ -381,7 +368,7 @@
     <div class="dose-log" id="doseLog"></div>
 
     <div class="stats-bar" id="statsBar">
-      <div class="stat" title="Total number of doses added to the chart (manual + auto-filled). Does not count continuous pump infusion pulses.">
+      <div class="stat" title="Total number of doses added to the chart. Does not count continuous pump infusion pulses.">
         <span class="stat-label">DOSES TODAY</span>
         <span class="stat-value" id="statDoses" style="color:#fff;">0</span>
       </div>
@@ -389,12 +376,12 @@
         <span class="stat-label">CURRENT LEVEL</span>
         <span class="stat-value" id="statLevel" style="color:#fff;">0%</span>
       </div>
-      <div class="stat" title="Time In Range — percentage of the day where your predicted blood concentration stays within the therapeutic window (above the demand-adjusted minimum, below the dyskinesia threshold). Higher is better; 70%+ is a good target.">
+      <div class="stat" title="Time In Range — percentage of the day where your predicted blood concentration stays within the therapeutic window (above the demand-adjusted minimum, below the dyskinesia threshold).">
         <span class="stat-label">TIME IN RANGE</span>
         <span class="stat-value" id="statTIR" style="color:#16a34a;">—</span>
       </div>
-      <div class="stat" title="Predicted time until your blood concentration drops below the therapeutic minimum after the NOW marker. Tells you roughly when you might start feeling OFF.">
-        <span class="stat-label">NEXT DOSE IN</span>
+      <div class="stat" title="Predicted time until your blood concentration drops below the therapeutic minimum after the NOW marker. Tells you roughly when you might start feeling OFF. &quot;now&quot; means it is already below.">
+        <span class="stat-label">BELOW MINIMUM IN</span>
         <span class="stat-value" id="statNext" style="color:#fbbf24;">—</span>
       </div>
       <div class="stat" title="Individual pharmacokinetic variability — how much your actual blood level could differ from the model's prediction due to personal differences in absorption, metabolism, body mass, and hydration. Shown as the shaded confidence band around the red PK line on the chart. Lower = more predictable (e.g., pump infusion ±8%). Higher = less predictable (e.g., oral IR ±50%).">
@@ -500,11 +487,6 @@ const CHART_START_HOUR = 5; // chart starts at 5 AM
 let nowMarkerMin = 480; // default: 1 PM (480 min after 5 AM)
 let isDraggingNow = false;
 
-// DK tolerance: 0 = zero tolerance, 4 = don't care
-// Maps to how far above the dyskinesia threshold the optimizer is allowed to go
-const DK_LABELS = ['None — hard limit (0%)', 'Low — avoid (5%)', 'Moderate (15%)', 'High — tolerable (30%)', 'Ignore DK (100%)'];
-const DK_OVERSHOOT = [0.0, 0.05, 0.15, 0.30, 1.0];
-let dkTolerance = 1; // default: low
 let editingDoseIndex = null; // when hovering a log entry, buttons edit instead of add
 const WINDOW_HOURS = 24;
 const WINDOW_MIN = WINDOW_HOURS * 60;
@@ -586,16 +568,6 @@ function isInMealZone(min) {
     const start = mw.startMin - MEAL_BUFFER_BEFORE;
     const end = mw.startMin + mw.durationMin + MEAL_BUFFER_AFTER;
     if (min >= start && min <= end) return true;
-  }
-  return false;
-}
-
-// Check if a given chart-minute falls within any active eating window (exact, no buffer)
-function isInMealWindow(min) {
-  for (const mw of mealWindows) {
-    if (!mw.enabled) continue;
-    if (!mw.hasProtein) continue;
-    if (min >= mw.startMin && min <= mw.startMin + mw.durationMin) return true;
   }
   return false;
 }
@@ -888,9 +860,8 @@ function concentrationAt(queryMin, profile) {
     const elapsed = queryMin - dose.timeMin;
     if (elapsed < 0) continue;
 
-    // Each dose can override the chart profile (e.g., the VYALEV optimizer adds
-    // oral levodopa IR supplementation around protein meals — those doses use
-    // their own PK parameters instead of the chart's continuous profile).
+    // Each dose can override the chart profile (the pump's EXTRA DOSE uses the pump's
+    // own PK parameters instead of the selected oral profile's).
     const dp = dose.profileId ? profiles[dose.profileId] : profile;
     const ke_d = keFromHalfLife(dp.halfLifeMin);
 
@@ -1514,18 +1485,21 @@ function updateStats() {
     tirEl.textContent = '—';
   }
 
-  // Next dose prediction: when does level drop below dynamic therapeutic min?
-  let nextDoseMin = null;
+  // Time until the level drops below the demand-adjusted minimum; "now" if it is already there
+  const belowNow = concentrationAt(nowMarkerMin, profile) <= therapeuticMinAt(nowMarkerMin, profile);
+  let belowMin = null;
   for (let m = nowMarkerMin + 1; m <= WINDOW_MIN; m++) {
     const c = concentrationAt(m, profile);
     if (c <= therapeuticMinAt(m, profile) && c > 0.01) {
-      nextDoseMin = m;
+      belowMin = m;
       break;
     }
   }
   const nextEl = document.getElementById('statNext');
-  if (nextDoseMin !== null) {
-    const fromNow = nextDoseMin - nowMarkerMin;
+  if (belowNow) {
+    nextEl.textContent = 'now';
+  } else if (belowMin !== null) {
+    const fromNow = belowMin - nowMarkerMin;
     const hrs = Math.floor(fromNow / 60);
     const mins = fromNow % 60;
     nextEl.textContent = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
@@ -1568,201 +1542,6 @@ function addVyalevExtraDose(amount) {
     profileId: 'vyalev',     // use pump PK, not the dropdown's oral profile
   });
   doses.sort((a, b) => a.timeMin - b.timeMin);
-  buildDoseLog();
-  drawChart();
-}
-
-// ==================== SCHEDULE OPTIMIZER ====================
-// Conservative, left-to-right fill. Never removes existing doses.
-// Never exceeds dyskinesia threshold. Prefers being low over being high.
-//
-// Algorithm:
-// 1. Start from the last existing dose (or 6 AM if none)
-// 2. Scan forward: find the earliest time where adding a dose won't
-//    push the peak above the dyskinesia threshold
-// 3. Try half dose first (safer), use full only if half is too weak
-// 4. Repeat until end of waking hours
-
-// VYALEV-supplementation variant: when the background infusion is on, the
-// optimizer doesn't try to schedule a primary dosing regimen (the pump handles
-// that). Instead it adds oral doses ~30 min before each enabled protein meal so
-// the oral peak lands at meal onset to compensate for the BBB-competition dip.
-// Uses whichever oral profile is currently selected in the dropdown.
-function optimizeContinuousMealCompensation() {
-  const SUPPLEMENT_LEAD_MIN = 30; // dose ~30 min before meal start so peak ≈ meal onset
-
-  // Headroom math: the oral dose peak adds onto the BG infusion baseline.
-  // Outside the meal zone (where BBB doesn't help), the combined value is
-  // baseline + dose_peak, and the hard ceiling is the oral profile's
-  // dyskinesia threshold (therapeuticMax). So the maximum safe dose peak is
-  // (therapeuticMax − BG baseline), which in a normalized-Bateman single-dose
-  // model equals the dose `amount` directly (a full dose of amount=1.0 peaks
-  // at 1.0 on the chart). Clamp to [0, 1.0] for sanity.
-  //
-  // Example: baseline 0.55, therapeuticMax 0.80 → amount 0.25 (matches the
-  // old hardcoded default). Baseline 0.30 → amount 0.50. Baseline 0.75 → 0.05.
-  const oralProfile = profiles[currentProfileId];
-  const headroom = oralProfile.therapeuticMax - vyalevBaselineTarget;
-  const SUPPLEMENT_AMOUNT = Math.max(0, Math.min(1.0, headroom));
-
-  // Strip any prior auto-added supplementation doses, preserve manual doses
-  doses = doses.filter(d => !d.auto);
-
-  // If the baseline leaves no meaningful headroom, supplementation would be
-  // either pointless or unsafe — clear auto doses and bail.
-  if (SUPPLEMENT_AMOUNT < 0.05) {
-    buildDoseLog();
-    drawChart();
-    return;
-  }
-
-  for (const mw of mealWindows) {
-    if (!mw.enabled || !mw.hasProtein) continue;
-    const doseTime = mw.startMin - SUPPLEMENT_LEAD_MIN;
-    if (doseTime < 0 || doseTime >= WINDOW_MIN) continue;
-    doses.push({
-      timeMin: doseTime,
-      amount: SUPPLEMENT_AMOUNT,
-      fasting: true,  // taken before the meal — gut still empty
-      auto: true,     // tag so the next OPTIMIZE clears it before re-adding
-    });
-  }
-
-  doses.sort((a, b) => a.timeMin - b.timeMin);
-  buildDoseLog();
-  drawChart();
-}
-
-function optimizeSchedule() {
-  const profile = profiles[currentProfileId];
-  // VYALEV background mode: optimize supplementation around protein meals
-  // instead of scheduling a primary regimen. The pump handles the baseline.
-  if (vyalevActive) {
-    optimizeContinuousMealCompensation();
-    return;
-  }
-  const firstDoseMin = (6 - CHART_START_HOUR) * 60;
-  const lastDoseMin = (22 - CHART_START_HOUR) * 60;
-  const maxTotal = 12;
-
-  // Delete all doses at or after the NOW marker, keep earlier ones
-  doses = doses.filter(d => d.timeMin < nowMarkerMin);
-
-  // Start from NOW marker (or after last kept dose if one is close)
-  let searchFrom = Math.max(firstDoseMin, nowMarkerMin);
-  if (doses.length > 0) {
-    const lastKept = doses[doses.length - 1];
-    searchFrom = Math.max(searchFrom, lastKept.timeMin + 30);
-  }
-
-  // Helper: simulate adding a dose and check if it exceeds dyskinesia threshold + tolerance
-  const allowedOvershoot = DK_OVERSHOOT[dkTolerance];
-  function wouldOvershoot(timeMin, amount) {
-    const isFastingDose = !isInMealZone(timeMin);
-    const testDose = { timeMin, amount, fasting: isFastingDose };
-    const testDoses = [...doses, testDose];
-    const savedDoses = doses;
-    doses = testDoses;
-    let over = false;
-    for (let m = timeMin; m <= Math.min(timeMin + profile.tmaxFastingMin * 3, WINDOW_MIN); m += 2) {
-      const conc = concentrationAt(m, profile);
-      const maxTh = therapeuticMaxAt(m, profile) * (1 + allowedOvershoot);
-      if (conc > maxTh) { over = true; break; }
-    }
-    doses = savedDoses;
-    return over;
-  }
-
-  // Helper: what's the concentration at a time if we add a dose?
-  function concWithDose(queryMin, doseTimeMin, amount) {
-    const isFastingDose = !isInMealZone(doseTimeMin);
-    const testDose = { timeMin: doseTimeMin, amount, fasting: isFastingDose };
-    const testDoses = [...doses, testDose];
-    const savedDoses = doses;
-    doses = testDoses;
-    const c = concentrationAt(queryMin, profile);
-    doses = savedDoses;
-    return c;
-  }
-
-  // Fill left to right
-  let cursor = searchFrom;
-  while (cursor <= lastDoseMin && doses.length < maxTotal) {
-
-    // Find the next time we should dose: when current concentration
-    // is about to drop below therapeutic min (or already is)
-    let needsDose = false;
-    let doseTime = cursor;
-
-    for (let m = cursor; m <= lastDoseMin; m += 5) {
-      const conc = concentrationAt(m, profile);
-      const minTh = therapeuticMinAt(m, profile);
-      if (conc <= minTh) {
-        // We're below threshold — we need a dose
-        // Back up by Tmax so the peak arrives around now
-        doseTime = Math.max(cursor, m - Math.round(profile.tmaxFastingMin * 0.8));
-        needsDose = true;
-        break;
-      }
-    }
-
-    if (!needsDose) break; // covered until end of day
-
-    // If dose would land inside an eating window, push it to after the window + buffer
-    if (isInMealWindow(doseTime)) {
-      for (const mw of mealWindows) {
-        if (!mw.enabled) continue;
-        if (!mw.hasProtein) continue;
-        if (doseTime >= mw.startMin && doseTime <= mw.startMin + mw.durationMin) {
-          doseTime = mw.startMin + mw.durationMin + MEAL_BUFFER_AFTER;
-          break;
-        }
-      }
-      if (doseTime > lastDoseMin) break;
-    }
-
-    // First dose of the session: always full to get into therapeutic range fast
-    const isFirstDose = doses.length === 0 ||
-      (doses.length > 0 && doseTime - doses[doses.length - 1].timeMin > profile.halfLifeMin * 5);
-
-    let amount;
-    if (isFirstDose) {
-      // Full dose — even if it briefly touches DK, getting into range matters more
-      amount = 1.0;
-    } else {
-      // Subsequent doses: try half first (conservative)
-      amount = 0.5;
-      if (wouldOvershoot(doseTime, 0.5)) {
-        // Even half dose overshoots — skip this slot, try later
-        cursor = doseTime + 30;
-        continue;
-      }
-
-      // Check if half dose provides enough coverage
-      const coverageEnd = doseTime + profile.halfLifeMin * 1.5;
-      let halfCoversWell = true;
-      for (let m = doseTime; m <= Math.min(coverageEnd, WINDOW_MIN); m += 10) {
-        if (concWithDose(m, doseTime, 0.5) < therapeuticMinAt(m, profile) * 0.8) {
-          halfCoversWell = false;
-          break;
-        }
-      }
-
-      // Only upgrade to full if half is insufficient AND full doesn't overshoot
-      if (!halfCoversWell && !wouldOvershoot(doseTime, 1.0)) {
-        amount = 1.0;
-      }
-    }
-
-    // If dose lands in a meal zone, mark as fed for reduced absorption
-    const isFastingDose = !isInMealZone(doseTime);
-    doses.push({ timeMin: doseTime, amount, fasting: isFastingDose });
-    doses.sort((a, b) => a.timeMin - b.timeMin);
-
-    // Move cursor past this dose's peak
-    cursor = doseTime + Math.round(profile.tmaxFastingMin * 1.5);
-  }
-
   buildDoseLog();
   drawChart();
 }
@@ -1896,11 +1675,6 @@ function setVyalevRate(rate) {
     btn.setAttribute('aria-pressed', String(btnRate === rate));
   });
   regenerateContinuousPulses();
-  drawChart();
-}
-
-function updateDKSlider() {
-  dkTolerance = parseInt(document.getElementById('dkSelect').value);
   drawChart();
 }
 
