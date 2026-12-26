@@ -396,7 +396,7 @@
       <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(22,163,74,0.3);border:1px solid rgba(22,163,74,0.5)"></div> Therapeutic window (effective range without dyskinesia)</div>
       <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(74,222,128,0.10);border:1px solid rgba(74,222,128,0.3)"></div> Circadian zones — morning peak (best absorption), afternoon dip (wearing off risk), wind-down</div>
       <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(249,115,22,0.4);border:1px solid rgba(249,115,22,0.5)"></div> Activity demand — raises the DEMAND MIN line (our assumption, see the Glass Box below)</div>
-      <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.4)"></div> Eating window — a meal marked PROTEIN reduces levodopa absorption (protein competes for LNAA transport); a meal without it is shaded only to show where it sits</div>
+      <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.4)"></div> Eating window — a meal marked PROTEIN gets in levodopa's way. A dose you swallow is slowed in the gut, so its peak is lower. With the pump running, less levodopa reaches the brain. A meal without protein is shaded only to show where it sits</div>
     </div>
   </div>
 
@@ -532,13 +532,21 @@ function toggleMealProtein(i) {
   drawChart();
 }
 
+// One place that turns a wall-clock hour and minute into minutes from the chart's
+// start (5 AM). The +24 wrap is what makes the hours from midnight to 5 AM land at
+// the END of the window, where they belong, instead of at a negative minute that the
+// chart cannot draw and the demand bar silently discards.
+function chartMinFromClock(h, m) {
+  return ((h - CHART_START_HOUR + 24) % 24) * 60 + m;
+}
+
 function updateMealWindows() {
   for (let i = 0; i < 3; i++) {
     const timeVal = document.getElementById('mealStart' + i).value;
     const durVal = parseInt(document.getElementById('mealDur' + i).value);
     if (timeVal) {
       const [h, m] = timeVal.split(':').map(Number);
-      mealWindows[i].startMin = (h - CHART_START_HOUR) * 60 + m;
+      mealWindows[i].startMin = chartMinFromClock(h, m);
     }
     mealWindows[i].durationMin = durVal;
     // Update range label
@@ -670,7 +678,7 @@ function addCalendarEvent() {
   const timeVal = document.getElementById('calEventTime').value;
   if (!timeVal) return;
   const [h, m] = timeVal.split(':').map(Number);
-  const timeMin = (h - CHART_START_HOUR) * 60 + m;
+  const timeMin = chartMinFromClock(h, m);
   const durationMin = parseInt(document.getElementById('calEventDur').value);
   const type = document.getElementById('calEventType').value;
   calendarEvents.push({ timeMin, durationMin, type });
@@ -1752,7 +1760,7 @@ function setNowFromTimeInput(value) {
   const h = parseInt(parts[0], 10);
   const m = parseInt(parts[1], 10);
   if (!Number.isFinite(h) || !Number.isFinite(m)) return;
-  const min = ((h - CHART_START_HOUR + 24) % 24) * 60 + m;
+  const min = chartMinFromClock(h, m);
   nowMarkerMin = Math.max(0, Math.min(WINDOW_MIN, Math.round(min / 5) * 5));
   drawChart();
 }
@@ -1965,7 +1973,7 @@ demandCanvas.addEventListener('touchend', () => { isDemandPainting = false; });
 // ==================== INIT ====================
 // Set NOW marker to current local time
 const _now = new Date();
-const _minsFromChartStart = (_now.getHours() * 60 + _now.getMinutes()) - CHART_START_HOUR * 60;
+const _minsFromChartStart = chartMinFromClock(_now.getHours(), _now.getMinutes());
 nowMarkerMin = Math.max(0, Math.min(WINDOW_MIN, _minsFromChartStart));
 
 resizeCanvas();
@@ -2172,7 +2180,7 @@ document.fonts.ready.then(() => {
                 <span style="color:#888;">Levodopa ER (dual-phase):</span> 60% fast / 40% slow, Tmax 1h/4h — from Hauser et al. (2013) + FDA label<br>
                 <span style="color:#888;">Foslevodopa/foscarbidopa SC infusion:</span> continuous wearable pump, ~20-min cycles, F≈100% (subcutaneous, bypasses first-pass) — from prescribing info (citation #07)<br>
                 <span style="color:#888;">Food effect:</span> high-protein meals delay Tmax by ~30 min, reduce Cmax — from competitive amino acid transport literature<br>
-                <span style="color:#888;">DEMAND MIN line, 25% at rest:</span> derived, not a published minimum. In 12 patients with response fluctuations given 100 mg of immediate-release levodopa, the level giving half the maximum motor effect was 495 ng/mL and the peak level 1714 ng/mL (citation #22): 29% of the peak. That study's controlled-release arm gives 69% of its own peak, which is why the CR line here is not set lower than the others. A later study by the same authors gives half-maximal levels of 346 to 711 ng/mL across disease stages (#28); divided by the 1995 peak, which that study does not report, those are about 20% to 41% &mdash; a ratio across two studies, so read it as a rough span. An extended-release model gives 810 ng/mL for the motor score (#26), 34% of the 2360 ng/mL peak measured in the same patients. A half-maximal level is not a minimum: a real minimum would be lower, and it differs from person to person. The rise of this line with activity demand is our assumption, below.<br>
+                <span style="color:#888;">DEMAND MIN line, 25% at rest:</span> derived, not a published minimum. In 12 patients with response fluctuations given 100 mg of immediate-release levodopa, the level giving half the maximum motor effect was 495 ng/mL and the peak level 1714 ng/mL (citation #22): 29% of the peak. That study's controlled-release arm gives 69% of its own peak, which is why the CR line here is not set lower than the others. A later study by the same authors gives half-maximal levels of 346 to 711 ng/mL across disease stages (#28); divided by the 1995 peak, which that study does not report, those are about 20% to 41% &mdash; a ratio across two studies, so read it as a rough span. An extended-release model gives 810 ng/mL for the motor score (#26), 34% of that study's immediate-release peak of 2360 ng/mL, a figure it cites to an earlier report. A half-maximal level is not a minimum: a real minimum would be lower, and it differs from person to person. The rise of this line with activity demand is our assumption, below.<br>
                 <span style="color:#888;">DYSKINESIA line, 75&ndash;80%:</span> our assumption, not a published figure, and the studies disagree about whether a fixed higher level exists at all. Several put dyskinesia at the same level as the benefit or below it: the onset and offset of dyskinesia and of the motor response coincided in patients followed through their first four years on levodopa (#25), and the extended-release model gives a half-maximal level of 600 ng/mL for dyskinesia against 810 ng/mL for the motor score (#26). Others put it higher early and converging as the disease advances. In patients with persistent dyskinesia there may be no usable window at all (#27). Read the green band as a drawing aid, not as a measured safe range.<br>
                 <span style="color:#888;">Pump, brain levodopa during meals:</span> a meal without protein leaves the pump baseline alone here. What competes with levodopa for the transporter into the brain is protein's amino acids: in nine patients those amino acids rose 24% after a high-protein meal, fell 18% after a high-carbohydrate one, and stayed within 3% after a balanced one (#24). The prescribing information (#07) says separately that food does not change the pump's absorption or systemic exposure; it says nothing about the brain, and the pump baseline in the chart follows it except during a meal marked PROTEIN. A high-protein meal still dips the brain level: high-protein meals reversed the effect of infused levodopa without lowering its plasma level (#23). The 40% size of that dip is our assumption. We found no study that measures it in people; the percentages that exist are from monkeys.<br>
                 <span style="color:#888;">Activity demand:</span> our assumption, not a published figure. Higher demand raises the DEMAND MIN line, up to 70% of the dyskinesia line's value (about 53&ndash;56% on the chart). We found no study that shows a reliable size for this. In one small study, the blood level of levodopa needed for half the effect tended to be higher during exercise. That was not statistically significant, and exercise had no net effect (citation #14). Four small studies saw no significant change in motor response (#15, #16, #17, #18). One saw a better response with exercise (#19). One saw worse movement scores after exercise in advanced Parkinson's (#20). The dyskinesia line does not move with demand, because we found no study that shows such a change. In one small study, dyskinesia was worse during movement, speech and mental tasks than at rest (#21). The drug in that study was apomorphine, not levodopa.
