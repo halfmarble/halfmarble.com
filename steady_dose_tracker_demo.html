@@ -175,7 +175,7 @@
       <div>
         <h1 class="chart-title" style="margin:0"><span style="color:#a855f7;">SteadyDoseTracker</span> — Pharmacokinetic Visualizer</h1>
         <div class="chart-subtitle">Bateman model: C(t) = A(e<sup>-ke&middot;t</sup> - e<sup>-ka&middot;t</sup>) &mdash; click chart to set NOW, then add doses</div>
-        <div class="chart-subtitle" style="margin-top:2px;">Y-axis: 100% = peak concentration of one full dose taken fasting &middot; DEMAND MIN line <span style="white-space:nowrap">~20&ndash;25%</span> at zero activity demand, rising with demand (our assumption) &middot; DYSKINESIA line <span style="white-space:nowrap">~75&ndash;80%</span> at any demand &middot; both depend on medication</div>
+        <div class="chart-subtitle" style="margin-top:2px;">Y-axis: 100% = peak concentration of one full dose taken fasting &middot; DEMAND MIN line <span style="white-space:nowrap">~25%</span> at rest, rising with activity demand &middot; DYSKINESIA line <span style="white-space:nowrap">~75&ndash;80%</span> at any demand &middot; neither line is a published limit: see the Glass Box below for where each comes from</div>
         <div style="margin-top:8px;padding:6px 10px;border:1px solid #333;font-size:10px;color:#8a8a8a;font-family:'JetBrains Mono',monospace;line-height:1.5;">THIS TOOL VISUALIZES — IT DOES NOT PRESCRIBE. It mathematically models the decay of the medication schedule your doctor already prescribed. It does not account for individual physiology, drug interactions, or clinical context. No output is medical advice. Always consult your physician before making any changes to your medication schedule.</div>
       </div>
     </div>
@@ -313,7 +313,7 @@
         <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#d1d5db;margin-bottom:8px;">
           LOW <span style="color:#a855f7;">0.20</span> mL/hr  &middot;  BASE <span style="color:#a855f7;">0.25</span>  &middot;  HIGH <span style="color:#a855f7;">0.30</span>  &middot;  EXTRA DOSE <span style="color:#a855f7;">0.10</span> mL  &middot;  PUMP CYCLE <span style="color:#a855f7;">~20 min</span>
         </div>
-        Foslevodopa/foscarbidopa delivered subcutaneously via a wearable infusion pump in <strong style="color:#d1d5db;">discrete ~20-minute pulses</strong> — each cycle delivers a tiny SC bolus, summing to a near-flat baseline with visible saw-tooth oscillation at the 90-min systemic levodopa half-life. The chart shows the actual pulse pattern, not a smoothed line. <strong style="color:#d1d5db;">Protein meals still matter</strong>: even though SC delivery bypasses the gut, dietary LNAAs (leucine, isoleucine, valine, phenylalanine, tyrosine…) compete with levodopa at the LAT1 transporter on the blood-brain barrier. Plasma stays at the pulse-summed baseline, but <em>effective brain</em> levodopa dips during and after protein meals — many patients on continuous infusion still report slowing down at meal time. The chart shows this as a dip in the baseline during meals marked PROTEIN. Bolus doses you add (manual EXTRA DOSE on the pump) appear as larger Bateman peaks layered on top.
+        Foslevodopa/foscarbidopa delivered subcutaneously via a wearable infusion pump in <strong style="color:#d1d5db;">discrete ~20-minute pulses</strong> — each cycle delivers a tiny SC bolus, summing to a near-flat baseline with visible saw-tooth oscillation at the 90-min systemic levodopa half-life. The chart shows the actual pulse pattern, not a smoothed line. <strong style="color:#d1d5db;">Protein meals still matter</strong>: even though SC delivery bypasses the gut, dietary LNAAs (leucine, isoleucine, valine, phenylalanine, tyrosine…) compete with levodopa at the LAT1 transporter on the blood-brain barrier. Plasma stays at the pulse-summed baseline. A meal without protein leaves the chart alone, because what competes with levodopa is protein's amino acids. After a meal marked PROTEIN, <em>effective brain</em> levodopa dips — many patients on continuous infusion still report slowing down at meal time. The chart shows this as a dip in the baseline during meals marked PROTEIN. Bolus doses you add (manual EXTRA DOSE on the pump) appear as larger Bateman peaks layered on top.
         <div style="margin-top:8px;font-size:10px;color:#8a8a8a;">
           FDA approved Oct 2024 &middot;
           <a href="https://www.vyalev.com" target="_blank" rel="noopener" style="color:#a855f7;text-decoration:none;border-bottom:1px solid #5b2d8a;">vyalev.com</a> &middot;
@@ -329,12 +329,12 @@
           <div style="font-size:10px;color:#8a8a8a;margin-top:4px;line-height:1.5;">Personal calibration: where the SC infusion saw-tooth averages on the chart (y-axis units, same scale as everything else). Default 55% &mdash; drag lower if your morning routine peaks without dyskinesia suggest your real baseline is lower, higher if you feel close to dyskinesia on pump-only.</div>
         </div>
         <div style="margin-top:10px;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#a855f7;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Personal BBB Factor &mdash; brain levodopa multiplier with food</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#a855f7;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Personal BBB Factor &mdash; brain levodopa multiplier with a protein meal</div>
           <div style="display:flex;align-items:center;gap:10px;">
-            <input type="range" id="bbbSlider" min="50" max="100" value="80" step="1" oninput="updateBBBFactor()" class="pk-slider" style="flex:1;">
-            <span id="bbbVal" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#d1d5db;min-width:160px;text-align:right;">food <span style="color:#a855f7;">80%</span> &middot; protein <span style="color:#a855f7;">60%</span></span>
+            <input type="range" id="bbbSlider" min="50" max="100" value="60" step="1" oninput="updateBBBFactor()" class="pk-slider" style="flex:1;">
+            <span id="bbbVal" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#d1d5db;min-width:180px;text-align:right;">protein <span style="color:#a855f7;">60%</span> &middot; other meals <span style="color:#a855f7;">100%</span></span>
           </div>
-          <div style="font-size:10px;color:#8a8a8a;margin-top:4px;line-height:1.5;">Set how much your effective brain levodopa drops during meals. Default 80% (mild 20% dip with any food). Protein meals automatically double the reduction (LNAAs from protein compete much more strongly than carbs or fat for LAT1 transport).</div>
+          <div style="font-size:10px;color:#8a8a8a;margin-top:4px;line-height:1.5;">Set how much your effective brain levodopa drops during a high-protein meal. Default 60%, a 40% dip. We are guessing that 40%: no study we found measures the size in people. A meal marked without PROTEIN gets no dip: what competes with levodopa for LAT1 transport is protein's amino acids, and a carbohydrate meal lowers them (citations #23, #24). Slide to 100% if protein meals do not slow you down.</div>
         </div>
         </div>
       </details>
@@ -396,7 +396,7 @@
       <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(22,163,74,0.3);border:1px solid rgba(22,163,74,0.5)"></div> Therapeutic window (effective range without dyskinesia)</div>
       <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(74,222,128,0.10);border:1px solid rgba(74,222,128,0.3)"></div> Circadian zones — morning peak (best absorption), afternoon dip (wearing off risk), wind-down</div>
       <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(249,115,22,0.4);border:1px solid rgba(249,115,22,0.5)"></div> Activity demand — raises the DEMAND MIN line (our assumption, see the Glass Box below)</div>
-      <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.4)"></div> Eating window — reduced levodopa absorption (protein competes for LNAA transport)</div>
+      <div class="threshold-item"><div style="width:20px;height:10px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.4)"></div> Eating window — a meal marked PROTEIN reduces levodopa absorption (protein competes for LNAA transport); a meal without it is shaded only to show where it sits</div>
     </div>
   </div>
 
@@ -420,7 +420,7 @@ const profiles = {
     tmaxFastingMin: 120,
     bioavailability: 0.71,
     doseStrengthMg: 200,
-    therapeuticMin: 0.20,
+    therapeuticMin: 0.25,
     therapeuticMax: 0.75,
     isDualPhase: false,
     variability: 0.55,
@@ -477,8 +477,10 @@ let currentProfileId = 'levodopa_ir';
 let doses = []; // { timeMin, amount, fasting } — timeMin is minutes from chart start (5 AM)
 let vyalevPulses = []; // virtual pump pulses generated when vyalevActive is true
 let vyalevActive = false; // VYALEV background SC infusion runs alongside the selected oral profile
-let baseBBBFactor = 0.80; // personal BBB factor for any food (1 = no effect, lower = more reduction).
-                          // Protein meals double the reduction: proteinFactor = 2 × baseBBBFactor − 1.
+let proteinBBBFactor = 0.60; // personal BBB factor for a HIGH-PROTEIN meal (1 = no effect, lower =
+                             // more reduction). A meal without protein gets no reduction at all
+                             // (factor 1): the measured competition is with protein's amino acids,
+                             // and a carbohydrate meal lowers them instead (citations #23, #24).
 let vyalevBaselineTarget = 0.55; // personal calibration: chart-normalized value where the SC
                                  // infusion saw-tooth averages. Default 0.55 (mid-therapeutic);
                                  // drag lower if your morning routine suggests real baseline is
@@ -572,24 +574,6 @@ function isInMealZone(min) {
   return false;
 }
 
-// Returns 'protein' if queryMin is inside a protein-tagged meal zone (with
-// after-buffer), 'food' if inside a non-protein meal zone, or null otherwise.
-// Used by the BBB-competition multiplier so protein and non-protein meals can
-// apply different reduction factors. Protein wins on overlap.
-function mealZoneTypeAt(min) {
-  let type = null;
-  for (const mw of mealWindows) {
-    if (!mw.enabled) continue;
-    const start = mw.startMin - MEAL_BUFFER_BEFORE;
-    const end = mw.startMin + mw.durationMin + MEAL_BUFFER_AFTER;
-    if (min >= start && min <= end) {
-      if (mw.hasProtein) return 'protein';
-      type = 'food';
-    }
-  }
-  return type;
-}
-
 // Returns a smooth BBB multiplier at queryMin, modeling LNAA blood kinetics:
 // LNAAs rise gradually over ~30 min after eating starts, plateau through the
 // meal, then clear over ~60 min after eating stops. This replaces the
@@ -611,7 +595,8 @@ function mealFactorAt(min) {
     const zoneEnd   = mealEnd + RAMP_OUT;
     if (min < mealStart || min > zoneEnd) continue;
 
-    const targetFactor = mw.hasProtein ? (2 * baseBBBFactor - 1) : baseBBBFactor;
+    const targetFactor = mw.hasProtein ? proteinBBBFactor : 1.0;
+    if (targetFactor >= 1.0) continue;
     let localFactor;
     if (min < mealStart + RAMP_IN) {
       // Ramp from 1.0 down to targetFactor over RAMP_IN minutes
@@ -793,6 +778,8 @@ function therapeuticMinAt(min, profile) {
 }
 
 function therapeuticMaxAt(min, profile) {
+  // Assumption, no published size: see the Glass Box. Published half-maximal
+  // levels for dyskinesia often sit at or below those for the motor benefit.
   // Constant: no published study found that shows a change with activity
   return profile.therapeuticMax;
 }
@@ -907,10 +894,10 @@ function concentrationAt(queryMin, profile) {
   // Uses mealFactorAt() to produce a smooth trapezoid factor (ramp-in 30 min,
   // plateau, ramp-out 60 min) rather than the old hard-step boundaries that
   // produced visible cliffs at meal start and end-of-buffer. The plateau
-  // value comes from baseBBBFactor (default 0.80) for food meals and
-  // 2·baseBBBFactor−1 (default 0.60) for protein meals — protein roughly
-  // doubles the reduction because LNAAs from protein compete much more
-  // strongly than carbs/fats for LAT1.
+  // value comes from proteinBBBFactor (default 0.60) for meals marked PROTEIN.
+  // A meal without protein gets no dip (factor 1.0): the competition measured
+  // in people is with protein's amino acids, and a carbohydrate meal lowers
+  // them instead (citations #23, #24). The 40% size is our assumption.
   if (vyalevActive) {
     total *= mealFactorAt(queryMin);
   }
@@ -1085,9 +1072,10 @@ function drawChart() {
   // ===== EATING WINDOWS =====
   mealWindows.forEach((mw, i) => {
     if (!mw.enabled) return;
-    // Both protein and non-protein meals affect the BBB multiplier when VYALEV
-    // is active (protein factor is roughly double the food factor). Both shade
-    // the chart so the line dips have a visible cause.
+    // Only meals marked PROTEIN change anything in the model: they move the BBB
+    // multiplier when VYALEV is active (mealFactorAt) and they set a dose to fed
+    // rather than fasting (isInMealZone). A meal without protein is shaded so the
+    // visitor can see where it sits, and changes no curve.
     const s = Math.max(0, mw.startMin);
     const e = Math.min(WINDOW_MIN, mw.startMin + mw.durationMin);
     if (e <= 0 || s >= WINDOW_MIN) return;
@@ -1632,10 +1620,9 @@ function toggleVyalev() {
 
 function updateBBBFactor() {
   const v = parseInt(document.getElementById('bbbSlider').value);
-  baseBBBFactor = v / 100;
-  const proteinPct = Math.round((2 * baseBBBFactor - 1) * 100);
+  proteinBBBFactor = v / 100;
   document.getElementById('bbbVal').innerHTML =
-    `food <span style="color:#a855f7;">${v}%</span> &middot; protein <span style="color:#a855f7;">${proteinPct}%</span>`;
+    `protein <span style="color:#a855f7;">${v}%</span> &middot; other meals <span style="color:#a855f7;">100%</span>`;
   drawChart();
 }
 
@@ -2140,6 +2127,41 @@ document.fonts.ready.then(() => {
                 <a href="https://pubmed.ncbi.nlm.nih.gov/10091616/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Worsening of levodopa-induced dyskinesias by motor and mental tasks</a>
                 <span style="color:#8a8a8a;margin-left:8px;">Durif et al. — Movement Disorders, 1999</span>
             </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">22</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/7756097/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Concentration-effect relationship of levodopa in patients with Parkinson's disease after oral administration of an immediate release and a controlled release formulation</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Harder et al. — British Journal of Clinical Pharmacology, 1995</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">23</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/6694694/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">The "on-off" phenomenon in Parkinson's disease. Relation to levodopa absorption and transport</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Nutt et al. — New England Journal of Medicine, 1984</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">24</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/1866021/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">A balanced carbohydrate: protein diet in the management of Parkinson's disease</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Berry et al. — Neurology, 1991</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">25</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/20220120/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Dyskinesia and the antiparkinsonian response always temporally coincide: a retrospective study</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Nutt, Chung &amp; Holford — Neurology, 2010</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">26</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/23426902/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Population pharmacodynamics of IPX066: an oral extended-release capsule formulation of carbidopa-levodopa, and immediate-release carbidopa-levodopa in patients with advanced Parkinson's disease</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Mao et al. — Journal of Clinical Pharmacology, 2013</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">27</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/22094648/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Complexity of motor response to different doses of duodenal levodopa infusion in Parkinson disease</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Nyholm et al. — Clinical Neuropharmacology, 2012</span>
+            </div>
+            <div class="cite-row" style="display:flex;align-items:baseline;font-size:13px;color:#999;">
+                <span style="color:#a855f7;margin-right:10px;min-width:20px;" class="mono">28</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/9728899/" target="_blank" rel="noopener" style="color:#d1d5db;text-decoration:none;border-bottom:1px solid #333;" onmouseover="this.style.borderColor='#a855f7'" onmouseout="this.style.borderColor='#333'">Concentration-response relationship of levodopa in patients at different stages of Parkinson's disease</a>
+                <span style="color:#8a8a8a;margin-left:8px;">Harder &amp; Baas — Clinical Pharmacology &amp; Therapeutics, 1998</span>
+            </div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
@@ -2150,12 +2172,15 @@ document.fonts.ready.then(() => {
                 <span style="color:#888;">Levodopa ER (dual-phase):</span> 60% fast / 40% slow, Tmax 1h/4h — from Hauser et al. (2013) + FDA label<br>
                 <span style="color:#888;">Foslevodopa/foscarbidopa SC infusion:</span> continuous wearable pump, ~20-min cycles, F≈100% (subcutaneous, bypasses first-pass) — from prescribing info (citation #07)<br>
                 <span style="color:#888;">Food effect:</span> high-protein meals delay Tmax by ~30 min, reduce Cmax — from competitive amino acid transport literature<br>
+                <span style="color:#888;">DEMAND MIN line, 25% at rest:</span> derived, not a published minimum. In 12 patients with response fluctuations given 100 mg of immediate-release levodopa, the level giving half the maximum motor effect was 495 ng/mL and the peak level 1714 ng/mL (citation #22): 29% of the peak. That study's controlled-release arm gives 69% of its own peak, which is why the CR line here is not set lower than the others. A later study by the same authors gives half-maximal levels of 346 to 711 ng/mL across disease stages (#28); divided by the 1995 peak, which that study does not report, those are about 20% to 41% &mdash; a ratio across two studies, so read it as a rough span. An extended-release model gives 810 ng/mL for the motor score (#26), 34% of the 2360 ng/mL peak measured in the same patients. A half-maximal level is not a minimum: a real minimum would be lower, and it differs from person to person. The rise of this line with activity demand is our assumption, below.<br>
+                <span style="color:#888;">DYSKINESIA line, 75&ndash;80%:</span> our assumption, not a published figure, and the studies disagree about whether a fixed higher level exists at all. Several put dyskinesia at the same level as the benefit or below it: the onset and offset of dyskinesia and of the motor response coincided in patients followed through their first four years on levodopa (#25), and the extended-release model gives a half-maximal level of 600 ng/mL for dyskinesia against 810 ng/mL for the motor score (#26). Others put it higher early and converging as the disease advances. In patients with persistent dyskinesia there may be no usable window at all (#27). Read the green band as a drawing aid, not as a measured safe range.<br>
+                <span style="color:#888;">Pump, brain levodopa during meals:</span> a meal without protein leaves the pump baseline alone here. What competes with levodopa for the transporter into the brain is protein's amino acids: in nine patients those amino acids rose 24% after a high-protein meal, fell 18% after a high-carbohydrate one, and stayed within 3% after a balanced one (#24). The prescribing information (#07) says separately that food does not change the pump's absorption or systemic exposure; it says nothing about the brain, and the pump baseline in the chart follows it except during a meal marked PROTEIN. A high-protein meal still dips the brain level: high-protein meals reversed the effect of infused levodopa without lowering its plasma level (#23). The 40% size of that dip is our assumption. We found no study that measures it in people; the percentages that exist are from monkeys.<br>
                 <span style="color:#888;">Activity demand:</span> our assumption, not a published figure. Higher demand raises the DEMAND MIN line, up to 70% of the dyskinesia line's value (about 53&ndash;56% on the chart). We found no study that shows a reliable size for this. In one small study, the blood level of levodopa needed for half the effect tended to be higher during exercise. That was not statistically significant, and exercise had no net effect (citation #14). Four small studies saw no significant change in motor response (#15, #16, #17, #18). One saw a better response with exercise (#19). One saw worse movement scores after exercise in advanced Parkinson's (#20). The dyskinesia line does not move with demand, because we found no study that shows such a change. In one small study, dyskinesia was worse during movement, speech and mental tasks than at rest (#21). The drug in that study was apomorphine, not levodopa.
             </div>
         </div>
 
         <div style="border:1px solid #222;padding:12px 14px;font-size:11px;color:#8a8a8a;line-height:1.6;" class="mono">
-            <span style="color:#a855f7;">GLASS_BOX_POLICY:</span> Every pharmacokinetic parameter in this simulation traces to a published source. The effect of activity demand does not: it is our assumption, stated above. The Bateman equation is the standard one-compartment oral absorption model used in clinical pharmacology. No proprietary algorithms. No hidden tuning. No synthetic data.
+            <span style="color:#a855f7;">GLASS_BOX_POLICY:</span> Every pharmacokinetic parameter in this simulation traces to a published source. Four things do not, and each is marked above: the effect of activity demand, the dyskinesia line, the size of the pump's dip during a protein meal, and the DEMAND MIN line, which is derived from a published half-maximal level rather than taken from a published minimum. The Bateman equation is the standard one-compartment oral absorption model used in clinical pharmacology. No proprietary algorithms. No hidden tuning. No synthetic data.
         </div>
       </div>
     </div>
