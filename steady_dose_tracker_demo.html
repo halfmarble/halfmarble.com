@@ -372,7 +372,7 @@
         <span class="stat-label">DOSES TODAY</span>
         <span class="stat-value" id="statDoses" style="color:#fff;">0</span>
       </div>
-      <div class="stat" title="Estimated blood concentration at the NOW marker position on the chart. Green = in therapeutic range, red = below minimum or above dyskinesia threshold.">
+      <div class="stat" title="Estimated blood concentration at the NOW marker position on the chart. White = in therapeutic range, red = below minimum or above dyskinesia threshold.">
         <span class="stat-label">CURRENT LEVEL</span>
         <span class="stat-value" id="statLevel" style="color:#fff;">0%</span>
       </div>
@@ -1465,7 +1465,7 @@ function updateStats() {
   const levelEl = document.getElementById('statLevel');
   levelEl.textContent = pct + '%';
   levelEl.style.color = currentLevel <= therapeuticMinAt(nowMarkerMin, profile) ? '#e35d68'
-    : currentLevel > profile.therapeuticMax ? '#e35d68' : '#fff';
+    : currentLevel > therapeuticMaxAt(nowMarkerMin, profile) ? '#e35d68' : '#fff';
 
   // Time in therapeutic range (dynamic window)
   let inRange = 0, total = 0;
