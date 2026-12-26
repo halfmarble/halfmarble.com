@@ -1464,7 +1464,7 @@ function updateStats() {
   const pct = Math.round(currentLevel * 100);
   const levelEl = document.getElementById('statLevel');
   levelEl.textContent = pct + '%';
-  levelEl.style.color = currentLevel < profile.therapeuticMin ? '#e35d68'
+  levelEl.style.color = currentLevel <= therapeuticMinAt(nowMarkerMin, profile) ? '#e35d68'
     : currentLevel > profile.therapeuticMax ? '#e35d68' : '#fff';
 
   // Time in therapeutic range (dynamic window)
