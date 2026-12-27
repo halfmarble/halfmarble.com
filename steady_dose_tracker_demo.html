@@ -175,7 +175,7 @@
       <div>
         <h1 class="chart-title" style="margin:0"><span style="color:#a855f7;">SteadyDoseTracker</span> — Pharmacokinetic Visualizer</h1>
         <div class="chart-subtitle">Bateman model: C(t) = A(e<sup>-ke&middot;t</sup> - e<sup>-ka&middot;t</sup>) &mdash; click chart to set NOW, then add doses</div>
-        <div class="chart-subtitle" style="margin-top:2px;">Y-axis: 100% = peak concentration of one full dose taken fasting &middot; DEMAND MIN line <span style="white-space:nowrap">~25%</span> at rest, rising with activity demand &middot; DYSKINESIA line <span style="white-space:nowrap">~75&ndash;80%</span> at any demand &middot; neither line is a published limit: see the Glass Box below for where each comes from</div>
+        <div class="chart-subtitle" style="margin-top:2px;">Y-axis: 100% = peak concentration of one full dose taken fasting, at the profile's listed bioavailability &middot; DEMAND MIN line <span style="white-space:nowrap">~25%</span> at rest, rising with activity demand &middot; DYSKINESIA line <span style="white-space:nowrap">~75&ndash;80%</span> at any demand &middot; neither line is a published limit: see the Glass Box below for where each comes from</div>
         <div style="margin-top:8px;padding:6px 10px;border:1px solid #333;font-size:10px;color:#8a8a8a;font-family:'JetBrains Mono',monospace;line-height:1.5;">THIS TOOL VISUALIZES — IT DOES NOT PRESCRIBE. It mathematically models the decay of the medication schedule your doctor already prescribed. It does not account for individual physiology, drug interactions, or clinical context. No output is medical advice. Always consult your physician before making any changes to your medication schedule.</div>
       </div>
     </div>
@@ -355,6 +355,7 @@
           <input type="range" class="pk-slider" id="bioavailSlider" min="10" max="100" value="99" step="1" oninput="updateSliders()">
           <span class="slider-value" id="bioavailVal">0.99</span>
         </div>
+        <div style="font-size:10px;color:#8a8a8a;margin-top:4px;line-height:1.5;">The chart's 100% stays set at <span id="bioavailAnchor">F 0.99</span> for this profile. Lowering F lowers the whole curve rather than rescaling the chart.</div>
       </div>
 
       <div class="control-row" style="align-items:center;">
@@ -365,7 +366,7 @@
     <div style="border-top:1px solid #1a1a1a;margin-top:10px;padding:10px 20px 0;">
       <span class="mono" style="font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.1em;">Dose Log</span>
     </div>
-    <div class="dose-log" id="doseLog"></div>
+    <div class="dose-log" id="doseLog" role="status" aria-live="polite"></div>
 
     <div class="stats-bar" id="statsBar">
       <div class="stat" title="Total number of doses added to the chart. Does not count continuous pump infusion pulses.">
@@ -868,9 +869,13 @@ function kaFromTmax(tmaxMin, ke) {
   return ka;
 }
 
+// The ka = ke case is taken on the same relative test tmaxFromKa uses for its
+// series, so one function switches to its limit exactly where the other does. An
+// absolute threshold here left a band of ka values in which tmaxFromKa had already
+// gone over to the series while this still took the general branch.
 function batemanSingle(tMin, ka, ke, f) {
   if (tMin <= 0) return 0;
-  if (Math.abs(ka - ke) < 1e-10) {
+  if (Math.abs(ka - ke) < 1e-6 * ke) {
     // L'Hopital limit: C(t) = f * ka * t * exp(-ke*t)
     return f * ka * tMin * Math.exp(-ke * tMin);
   }
@@ -993,7 +998,13 @@ function concentrationAt(queryMin, profile) {
 // the profile changes. Per-pulse amount is derived from the steady-state
 // averaging identity for repeated dosing:
 //   average_ss = f × amount / (ke × pulseInterval)
-//   →  amount = baseline × ke × pulseInterval / f
+//   solving that for amount gives  amount = baseline × ke × pulseInterval / f,
+//   and the 1 / f is then dropped on purpose:
+//   →  amount = baseline × ke × pulseInterval
+// The drop is not an oversight. Each pulse is drawn through batemanNormalized,
+// which divides by a Cmax that carries the same f, so f cancels out of the
+// shape. Restoring the 1 / f would correct nothing, and would scale the whole
+// infusion baseline as 1 / f the moment the pump profile's f stopped being 1.0.
 function regenerateContinuousPulses() {
   vyalevPulses = [];
   if (!vyalevActive) return;
@@ -1006,7 +1017,7 @@ function regenerateContinuousPulses() {
   // at whatever the user's personal body response says the effective brain
   // level is.
   const baseline = vyalevBaselineTarget;
-  const perPulseAmount = baseline * ke * pulseInterval / vp.bioavailability;
+  const perPulseAmount = baseline * ke * pulseInterval;
   // Start well BEFORE the chart window so the steady state has already
   // established by t=0 (otherwise the first hour shows a startup ramp).
   for (let t = -pulseInterval * 30; t < WINDOW_MIN; t += pulseInterval) {
@@ -1683,6 +1694,7 @@ function changeProfile() {
   currentProfileId = document.getElementById('profileSelect').value;
   const sliders = document.getElementById('sliders');
   sliders.style.display = currentProfileId === 'generic' ? 'block' : 'none';
+  renderBioavailAnchor();
   drawChart();
 }
 
@@ -1749,6 +1761,18 @@ function setVyalevRate(rate) {
   drawChart();
 }
 
+// The chart's 100% is normalized at each profile's TABLE bioavailability
+// (bioavailabilityRef), not at whatever the slider currently reads, so the note
+// under the slider names that anchor. Without it a visitor who drags F to 0.50
+// sees 0.50 as the only F on the page and a curve that still peaks near 50%.
+function renderBioavailAnchor() {
+  const el = document.getElementById('bioavailAnchor');
+  if (!el) return;
+  const p = profiles[currentProfileId] || profiles.generic;
+  const ref = p.bioavailabilityRef != null ? p.bioavailabilityRef : p.bioavailability;
+  el.textContent = 'F ' + ref.toFixed(2);
+}
+
 function updateSliders() {
   const hl = parseInt(document.getElementById('halfLifeSlider').value);
   const tm = parseInt(document.getElementById('tmaxSlider').value);
@@ -1759,6 +1783,7 @@ function updateSliders() {
   profiles.generic.halfLifeMin = hl;
   profiles.generic.tmaxFastingMin = tm;
   profiles.generic.bioavailability = f;
+  renderBioavailAnchor();
   drawChart();
 }
 
@@ -2253,7 +2278,7 @@ document.fonts.ready.then(() => {
             <div style="font-size:11px;color:#8a8a8a;line-height:1.6;">
                 <span style="color:#888;">Levodopa IR:</span> t½ 90 min, Tmax 30-60 min, F=99% — from FDA prescribing label + Nutt &amp; Fellman (1984)<br>
                 <span style="color:#888;">Levodopa CR:</span> t½ 90 min, Tmax 120 min, F=71% — from FDA prescribing label + Yeh et al. (1989)<br>
-                <span style="color:#888;">Levodopa ER (dual-phase):</span> 60% fast / 40% slow, Tmax 1h/4h — from Hauser et al. (2013) + FDA label<br>
+                <span style="color:#888;">Levodopa ER (dual-phase):</span> 40% fast at Tmax 1h / 60% slow at Tmax 2.5h — the split between the two phases, and the slow phase's timing, are our modelling choices, not published figures. The prescribing label describes an initial peak at about one hour with levels then maintained for four to five hours, and gives no fast-and-slow fractions. Our two phases are set to spread the dose across that window: for a dose taken fasting the combined curve crests at about 1 hour 40 minutes and is still near three-quarters of its peak four hours after the dose.<br>
                 <span style="color:#888;">Foslevodopa/foscarbidopa SC infusion:</span> continuous wearable pump, ~20-min cycles, F≈100% (subcutaneous, bypasses first-pass) — from prescribing info (citation #07)<br>
                 <span style="color:#888;">Food effect:</span> high-protein meals delay Tmax by ~30 min, reduce Cmax — from competitive amino acid transport literature<br>
                 <span style="color:#888;">DEMAND MIN line, 25% at rest:</span> derived, not a published minimum. In 12 patients with response fluctuations given 100 mg of immediate-release levodopa, the level giving half the maximum motor effect was 495 ng/mL and the peak level 1714 ng/mL (citation #22): 29% of the peak. That study's controlled-release arm gives 69% of its own peak, which is why the CR line here is not set lower than the others. A later study by the same authors gives half-maximal levels of 346 to 711 ng/mL across disease stages (#28); divided by the 1995 peak, which that study does not report, those are about 20% to 41% &mdash; a ratio across two studies, so read it as a rough span. An extended-release model gives 810 ng/mL for the motor score (#26), 34% of that study's immediate-release peak of 2360 ng/mL, a figure it cites to an earlier report. A half-maximal level is not a minimum: a real minimum would be lower, and it differs from person to person. The rise of this line with activity demand is our assumption, below.<br>
@@ -2264,7 +2289,7 @@ document.fonts.ready.then(() => {
         </div>
 
         <div style="border:1px solid #222;padding:12px 14px;font-size:11px;color:#8a8a8a;line-height:1.6;" class="mono">
-            <span style="color:#a855f7;">GLASS_BOX_POLICY:</span> Every pharmacokinetic parameter in this simulation traces to a published source. Four things do not, and each is marked above: the effect of activity demand, the dyskinesia line, the size of the pump's dip during a protein meal, and the DEMAND MIN line, which is derived from a published half-maximal level rather than taken from a published minimum. The Bateman equation is the standard one-compartment oral absorption model used in clinical pharmacology. No proprietary algorithms. No hidden tuning. No synthetic data.
+            <span style="color:#a855f7;">GLASS_BOX_POLICY:</span> Every pharmacokinetic parameter in this simulation traces to a published source. Five things do not, and each is marked above: the effect of activity demand, the dyskinesia line, the size of the pump's dip during a protein meal, the split and timing of the extended-release fast and slow phases, and the DEMAND MIN line, which is derived from a published half-maximal level rather than taken from a published minimum. The Bateman equation is the standard one-compartment oral absorption model used in clinical pharmacology. No proprietary algorithms. No hidden tuning. No synthetic data.
         </div>
       </div>
     </div>
