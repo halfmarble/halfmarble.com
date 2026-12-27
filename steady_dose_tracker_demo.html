@@ -1173,6 +1173,7 @@ function drawChart() {
   });
 
   // ===== EATING WINDOWS =====
+  const mealNames = [], mealLines = [];
   mealWindows.forEach((mw, i) => {
     if (!mw.enabled) return;
     // Only meals marked PROTEIN change anything in the model: they move the BBB
@@ -1218,14 +1219,34 @@ function drawChart() {
     ctx.fillStyle = 'rgba(251, 191, 36, 0.5)';
     ctx.font = '8px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('MEAL ' + (i + 1), captionX('MEAL ' + (i + 1), 2), a.y + 12);
+    const span = (text, x) => ({ x, left: x - ctx.measureText(text).width / 2, right: x + ctx.measureText(text).width / 2 });
+    const name = 'MEAL ' + (i + 1);
+    const nameX = captionX(name, 2);
+    ctx.fillText(name, nameX, a.y + 12);
+    mealNames.push({ meal: i, ...span(name, nameX) });
     if (mw.hasProtein) {
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.3)';
       ctx.font = '7px "JetBrains Mono", monospace';
-      ctx.fillText('reduced absorption', captionX('reduced absorption', 44), a.y + 22); // 44: clear of the 125% label
+      const lineX = captionX('reduced absorption', 44); // 44: clear of the 125% label
+      mealLines.push({ meal: i, moved: lineX !== midX, ...span('reduced absorption', lineX) });
     }
-    ctx.font = '8px "JetBrains Mono", monospace';
   });
+
+  // On a narrow chart two of these lines can land on each other, and one moved in from the
+  // edge can leave its own meal's name and land under another's. Draw only the ones that
+  // fit; a line centred on its own meal goes ahead of one that was moved.
+  const overlaps = (p, q) => p.left < q.right && q.left < p.right;
+  const drawnLines = [];
+  ctx.fillStyle = 'rgba(251, 191, 36, 0.3)';
+  ctx.font = '7px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  mealLines.sort((p, q) => p.moved - q.moved).forEach(line => {
+    if (drawnLines.some(d => overlaps(line, d))) return;
+    const under = mealNames.filter(n => overlaps(line, n));
+    if (under.length && !under.some(n => n.meal === line.meal)) return;
+    ctx.fillText('reduced absorption', line.x, a.y + 22);
+    drawnLines.push(line);
+  });
+  ctx.font = '8px "JetBrains Mono", monospace';
 
   // X-axis: clock time
   ctx.textAlign = 'center';
