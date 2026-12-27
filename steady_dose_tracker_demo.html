@@ -144,6 +144,7 @@
   .cite-row > a { max-width: calc(100% - 30px); }
   .slider-label { font-size: 11px; color: #8a8a8a; font-family: 'JetBrains Mono', monospace; min-width: 90px; }
   .slider-value { font-size: 12px; color: #d1d5db; font-family: 'JetBrains Mono', monospace; min-width: 200px; width: 200px; text-align: right; white-space: nowrap; }
+  @media (max-width: 600px) { .slider-value { min-width: 60px; width: 60px; } .meal-row { flex-wrap: wrap; } }
 
   /* Activity demand bar */
   .demand-section { padding: 0 20px; margin-top: 8px; }
@@ -430,7 +431,7 @@ const profiles = {
     name: 'Levodopa ER',
     halfLifeMin: 90,
     tmaxFastingMin: 60,
-    bioavailability: 0.99,
+    bioavailability: 0.70,   // relative to immediate-release, from the prescribing label
     doseStrengthMg: 100,
     therapeuticMin: 0.25,
     therapeuticMax: 0.80,
@@ -574,10 +575,17 @@ function updateMealWindows() {
     // Update range label
     const startClockMin = CHART_START_HOUR * 60 + mealWindows[i].startMin;
     const endClockMin = startClockMin + mealWindows[i].durationMin;
-    document.getElementById('mealRange' + i).textContent = formatClockRange(startClockMin, endClockMin);
+    document.getElementById('mealRange' + i).textContent = formatClockRange(startClockMin, endClockMin)
+      + chartEndNote(mealWindows[i].startMin, mealWindows[i].durationMin);
   }
   buildDoseLog();
   drawChart();
+}
+
+// The chart is one 5 AM to 5 AM day, so an entry that runs past its end is cut there
+// and never wrapped to the left edge, which would draw it 24 hours early. Its row says so.
+function chartEndNote(startMin, durationMin) {
+  return startMin + durationMin > WINDOW_MIN ? ' · chart ends at 5 AM' : '';
 }
 
 function formatClockRange(startMin, endMin) {
@@ -781,7 +789,7 @@ function renderCalendarEvents() {
     return `<div class="cal-event">
       <div class="cal-dot" style="background:${info.color}"></div>
       ${time} · ${durLabel} · ${info.label}
-      <span style="color:#8a8a8a;font-size:10px;">(demand ${Math.round(info.demand * 100)}%)</span>
+      <span style="color:#8a8a8a;font-size:10px;">(demand ${Math.round(info.demand * 100)}%)${chartEndNote(ev.timeMin, ev.durationMin)}</span>
       <span class="cal-remove" onclick="removeCalendarEvent(${i})">remove</span>
     </div>`;
   }).join('');
@@ -1201,15 +1209,21 @@ function drawChart() {
       ctx.fillRect(bx1, a.y, bx2 - bx1, a.h);
     }
 
-    // Label
+    // Label, moved inward when centring it on a narrow strip would cut it off at the edge
     const midX = (x1 + x2) / 2;
+    const captionX = (text, rightInset) => {
+      const half = ctx.measureText(text).width / 2;
+      return Math.max(a.x + 2 + half, Math.min(a.x + a.w - rightInset - half, midX));
+    };
     ctx.fillStyle = 'rgba(251, 191, 36, 0.5)';
     ctx.font = '8px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('MEAL ' + (i + 1), midX, a.y + 12);
-    ctx.fillStyle = 'rgba(251, 191, 36, 0.3)';
-    ctx.font = '7px "JetBrains Mono", monospace';
-    ctx.fillText('reduced absorption', midX, a.y + 22);
+    ctx.fillText('MEAL ' + (i + 1), captionX('MEAL ' + (i + 1), 2), a.y + 12);
+    if (mw.hasProtein) {
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.3)';
+      ctx.font = '7px "JetBrains Mono", monospace';
+      ctx.fillText('reduced absorption', captionX('reduced absorption', 44), a.y + 22); // 44: clear of the 125% label
+    }
     ctx.font = '8px "JetBrains Mono", monospace';
   });
 
@@ -2278,7 +2292,7 @@ document.fonts.ready.then(() => {
             <div style="font-size:11px;color:#8a8a8a;line-height:1.6;">
                 <span style="color:#888;">Levodopa IR:</span> t½ 90 min, Tmax 30-60 min, F=99% — from FDA prescribing label + Nutt &amp; Fellman (1984)<br>
                 <span style="color:#888;">Levodopa CR:</span> t½ 90 min, Tmax 120 min, F=71% — from FDA prescribing label + Yeh et al. (1989)<br>
-                <span style="color:#888;">Levodopa ER (dual-phase):</span> 40% fast at Tmax 1h / 60% slow at Tmax 2.5h — the split between the two phases, and the slow phase's timing, are our modelling choices, not published figures. The prescribing label describes an initial peak at about one hour with levels then maintained for four to five hours, and gives no fast-and-slow fractions. Our two phases are set to spread the dose across that window: for a dose taken fasting the combined curve crests at about 1 hour 40 minutes and is still near three-quarters of its peak four hours after the dose.<br>
+                <span style="color:#888;">Levodopa ER (dual-phase):</span> 40% fast at Tmax 1h / 60% slow at Tmax 2.5h; F≈70% relative to immediate-release, from the prescribing label — the split between the two phases, and the slow phase's timing, are our modelling choices, not published figures. The prescribing label describes an initial peak at about one hour with levels then maintained for four to five hours, and gives no fast-and-slow fractions. Our two phases are set to spread the dose across that window: for a dose taken fasting the combined curve crests at about 1 hour 40 minutes and is still near three-quarters of its peak four hours after the dose.<br>
                 <span style="color:#888;">Foslevodopa/foscarbidopa SC infusion:</span> continuous wearable pump, ~20-min cycles, F≈100% (subcutaneous, bypasses first-pass) — from prescribing info (citation #07)<br>
                 <span style="color:#888;">Food effect:</span> high-protein meals delay Tmax by ~30 min, reduce Cmax — from competitive amino acid transport literature<br>
                 <span style="color:#888;">DEMAND MIN line, 25% at rest:</span> derived, not a published minimum. In 12 patients with response fluctuations given 100 mg of immediate-release levodopa, the level giving half the maximum motor effect was 495 ng/mL and the peak level 1714 ng/mL (citation #22): 29% of the peak. That study's controlled-release arm gives 69% of its own peak, which is why the CR line here is not set lower than the others. A later study by the same authors gives half-maximal levels of 346 to 711 ng/mL across disease stages (#28); divided by the 1995 peak, which that study does not report, those are about 20% to 41% &mdash; a ratio across two studies, so read it as a rough span. An extended-release model gives 810 ng/mL for the motor score (#26), 34% of that study's immediate-release peak of 2360 ng/mL, a figure it cites to an earlier report. A half-maximal level is not a minimum: a real minimum would be lower, and it differs from person to person. The rise of this line with activity demand is our assumption, below.<br>
@@ -2289,7 +2303,7 @@ document.fonts.ready.then(() => {
         </div>
 
         <div style="border:1px solid #222;padding:12px 14px;font-size:11px;color:#8a8a8a;line-height:1.6;" class="mono">
-            <span style="color:#a855f7;">GLASS_BOX_POLICY:</span> Every pharmacokinetic parameter in this simulation traces to a published source. Five things do not, and each is marked above: the effect of activity demand, the dyskinesia line, the size of the pump's dip during a protein meal, the split and timing of the extended-release fast and slow phases, and the DEMAND MIN line, which is derived from a published half-maximal level rather than taken from a published minimum. The Bateman equation is the standard one-compartment oral absorption model used in clinical pharmacology. No proprietary algorithms. No hidden tuning. No synthetic data.
+            <span style="color:#a855f7;">GLASS_BOX_POLICY:</span> Every pharmacokinetic parameter in this simulation traces to a published source. Five things do not, and each is marked above: the effect of activity demand, the dyskinesia line, the size of the pump's dip during a protein meal, the split between the extended-release fast and slow phases and the timing of the slow one, and the DEMAND MIN line, which is derived from a published half-maximal level rather than taken from a published minimum. The Bateman equation is the standard one-compartment oral absorption model used in clinical pharmacology. No proprietary algorithms. No hidden tuning. No synthetic data.
         </div>
       </div>
     </div>
